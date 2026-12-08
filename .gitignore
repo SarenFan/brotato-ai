@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Game install & binaries (NEVER commit Brotato game files or Steam userdata)
+Brotato/
+*.exe
+*.pck
+*.dll
+*.zip
+
+# Secrets, credentials, and private environment files
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+*credentials*
+
+# Raw media, scratch logs & large binary checkpoints
+stages/02_dataset/raw/
+_archive/
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.pt
+*.pth
+*.onnx
+*.npz
+*.parquet
+*.log
+
+# Local generated graph/html (reproducible via _tools/links.py & _tools/viz.py)
+_tools/graph.jsonl
+_tools/viz.html
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,64 @@
+# Development Changelog & Engineering Log
+
+Chronological record of architecture milestones, root-cause fixes, and measured RL progress on real Brotato.
+
+---
+
+## v0.5 — Self-Learned Enemy Stats, Dueling `CardValueNet`, Early-Death Shaping & ICM Sync
+
+### Added
+- **Full 16-Stat Live Telemetry & Live Enemy Stats (`mod/BrotatoAI-StateBridge/mod_main.gd`):**
+  - Exported all 16 player stats from `/root/RunData` (`max_hp`, `armor`, `dodge`, `life_steal`, `hp_regen`, `attack_speed`, `melee_damage`, `ranged_damage`, `elemental_damage`, `percent_damage`, `crit_chance`, `engineering`, `range`, `speed`, `luck`, `harvesting`).
+  - Exported per-enemy live telemetry (`max_hp`, `damage`, `proj_damage`, `speed`, `is_elite`) alongside existing combat coordinates.
+  - Fixed crate item ID extraction to read the visible `ItemDescription`'s `item_data.my_id` instead of a hidden `"Item Name"` placeholder label.
+- **Self-Learned Enemy & Wave Codex (`src/enemy_codex.py`):**
+  - Learns per-wave (`avg_hp`, `max_hp`, `avg_damage`, actual `max_hit_taken`, `avg_speed`, `peak_enemies`, `peak_projectiles`, `elite_rate`, empirical `death_rate`) and per-species stats directly from live combat packets (`stages/03_train/output/enemy_codex.json`).
+  - Produces a 6-float `log1p`-scaled forecast of `wave + 1` (with smooth extrapolation for unseen waves) that replaces hardcoded spike-wave flags once observed.
+- **Dueling Stat- & Enemy-Aware `CardValueNet` (`src/card_value_net.py`):**
+  - Zero-centered Dueling MLP $Q(s, c) = V(s) + (A(s, c) - A(s, 0))$ taking 36 purely objective floats: 16 player stats + 6 learned enemy forecast floats + 14 signed card stat deltas.
+  - Trained via persistent 6,000-step Experience Replay (`card_replay.npz`) on real discounted future-wave returns $G_w$, smoothly handing over card scoring (`blend_alpha: 0.0 -> 0.85`) and printing counterfactual `Stat Needs` after every run.
+- **Stronger Early-Death Penalties (Below Wave 7):**
+  - Scaled death punishment linearly for Wave 1–6 deaths across Combat PPO (`-10.1` on Wave 1 → `-5.0` at Wave 7+), discounted wave returns $G_{w-1}$ (`-2.75` on Wave 2 death → `+1.0` at Wave 7+), and character/weapon UCB1 credit.
+- **ICM Workspace Sync:** Updated `_shared/state-schema.md`, `_shared/constraints.md`, `AGENTS.md`, `CONTEXT.md`, and all `stages/01–04/CONTEXT.md` contracts (`python -I _tools/links.py`: 0 broken).
+
+---
+
+## v0.4 — 7-Action Shop Replay DQN, Escalating Mistake Penalties & Game Feature Coverage
+
+### Added & Fixed
+- **7-Action Contextual Replay DQN (`src/shop_agent.py`):** Replaced hardcoded economy rules with a 14-dim → 7-action neural Q-network (`BUY`, `REROLL`, `LOCK`, `SAVE_GO`, `COMBINE`, `RECYCLE`, `BAN`) backed by a 4,000-step persistent Experience Replay buffer and discounted future-wave credit assignment ($G_w$, $\gamma = 0.85$).
+- **Full Native Shop & UI Feature Coverage (`mod_main.gd` + `src/build_bandit.py`):**
+  - Native weapon `COMBINE` & `RECYCLE` via `WeaponsContainer` → `ItemPopup`, `BAN` via `ShopItem.ban_item()`, crate `take` vs. `recycle` UCB1 arms, level-up `RerollButton`, and learned weapon-set breakpoints (`primitive_2/4`, etc.).
+- **Critical Economy Bug Fixes:**
+  - Checked `price <= shop_gold` explicitly (Brotato keeps `BuyButton.disabled == false` with red text when unaffordable) and 6/6 weapon slot auto-combine legality.
+  - Read `max_weapon_tier` from `RunData` (e.g., Wildling caps weapons at Tier 2) + failed-combine circuit breaker to prevent infinite combine loops.
+  - Fixed `_locks_this_shop` reset timing (once per wave instead of mid-shop) and added escalating `1.0x -> 3.0x` repeat-mistake penalties for hoarding, junk buys, and bad rerolls.
+  - Fixed Brotato spaced-`%` stat parsing (`+5 % Attack Speed`) and weapon ID normalization (`weapon_spear_1` vs. `spear_ii`).
+
+---
+
+## v0.3 — 177-Float Spatial Radar, Active-Wave Reward Shaping & Online 4x Live PPO
+
+### Added & Fixed
+- **16-Sector Compass Radar (`src/state_bridge.py`):** Expanded combat observation from 129 → **177 floats** (7 self + 48 enemies + 32 projectiles + 18 spawns/`FirePuddles` + 24 pickups + 48 compass radar for threat, wall raycast, and pickups).
+- **Exact Arena Bounds & Hazard Export:** Exported `TileMap` `min_x/min_y` world origin and `FirePuddles` ground hazards; added escalating corner-trap penalties (`1.0x -> 2.5x`), strong hit penalties (`-1.5 - 3 * dhp/max_hp`), and fruit/crate approach & pickup rewards gated on active wave (`time_left > 0.25s`) to prevent post-wave auto-vacuum reward leakage.
+- **Reliable Hands-Free Menu Navigation:** Fixed `InventoryElement` (`element_pressed`), Danger 0 BFS traversal with padlock filtering, preview-panel skipping (Mage/Diver description panels), and 3-repeat screen blacklist failsafe.
+
+---
+
+## v0.1–v0.2 — ICM Foundation, Bidirectional Godot 3.7 Bridge & Sim-to-Real Baseline
+
+- Scaffolded 4-stage **ICM (Interpretable Context Methodology)** workspace (`stages/01–04`, `_shared/`, `_templates/`, `_tools/`).
+- Built native Godot 3.7 `override.cfg` autoload bridge (`mod/BrotatoAI-StateBridge/mod_main.gd` + `mod/pack_mod.py`) streaming state on UDP `5055` (**29.6 Hz**, **0.289 ms** p95 parse latency, **0** schema errors) and executing native inputs + `Engine.time_scale` on UDP `5056` with global `F8` panic-stop.
+- Distilled movement, kiting, and economy priors from 8 Danger 5 pro Brotato runs into `_shared/tactics.md`.
+- Built fast Python Gymnasium-compatible mini-Brotato simulator (`src/sim_env.py`) and BC + PPO warm-start trainer (`src/train_ppo.py`: `0.251 ms` CUDA p95 latency on GTX 1660 Super; mean survival `6.3s` Random → `13.4s` Heuristic → `14.6s` IL+PPO).
+
+---
+
+## Measured Live Training Progress (Snapshot)
+
+| Milestone | Runs | Mean Wave | Best Wave | Notes |
+|---|---:|---:|---:|---|
+| Early Live PPO (Runs 1–25) | 25 | `2.76` | `6` | Initial post-sim transfer |
+| Mid Live RL (Runs 150–250) | 100 | `6.8+` | `12` | 177-dim radar + 7-action Shop DQN + active-wave shaping |
+| Recent Live RL (Last 25 of 311 runs) | 25 | **`8.16`** | **`14`** | 446 PPO updates, 162 Shop DQN updates (4,000 replay), `EnemyCodex` + `CardValueNet` live |

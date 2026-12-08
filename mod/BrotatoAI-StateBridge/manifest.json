@@ -1,0 +1,21 @@
+{
+  "name": "StateBridge",
+  "namespace": "BrotatoAI",
+  "version_number": "0.1.0",
+  "description": "Exports real-time Brotato entity coordinates and game state over localhost UDP for AI training and evaluation.",
+  "website_url": "",
+  "dependencies": [],
+  "extra": {
+    "godot": {
+      "authors": ["BrotatoAI"],
+      "tags": ["utility", "ai"],
+      "description_rich": "",
+      "optional_dependencies": [],
+      "load_before": [],
+      "incompatibilities": [],
+      "compatible_mod_loader_version": ["6.0.0", "6.1.0", "6.2.0", "6.3.0"],
+      "compatible_game_version": ["1.2.0.6"],
+      "config_schema": {}
+    }
+  }
+}

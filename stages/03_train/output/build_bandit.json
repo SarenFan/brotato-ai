@@ -1,0 +1,7598 @@
+{
+  "arch_item": {
+    "elemental+alien_tongue": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 262.73154701233216,
+      "total_wave": 3.0506756756756754
+    },
+    "elemental+beanie": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 117.78952781967335,
+      "total_wave": 1.0
+    },
+    "elemental+black_belt": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 317.36999796561065,
+      "total_wave": 3.375
+    },
+    "elemental+black_flag": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 210.82936492912717,
+      "total_wave": 1.0
+    },
+    "elemental+blood_leech": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 233.58101976268568,
+      "total_wave": 5.393750000000001
+    },
+    "elemental+boiling_water": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 211.10106395169117,
+      "total_wave": 2.678225806451613
+    },
+    "elemental+broken_mouth": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 188.53010591374118,
+      "total_wave": 1.0
+    },
+    "elemental+cacti_club": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.61471282668792,
+      "total_wave": 5.0
+    },
+    "elemental+cake": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 124.5404785293486,
+      "total_wave": 3.0220588235294117
+    },
+    "elemental+campfire": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 444.41038469181285,
+      "total_wave": 6.613414634146341
+    },
+    "elemental+candle": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 203.39955858556436,
+      "total_wave": 4.0
+    },
+    "elemental+chameleon": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 262.73154701233216,
+      "total_wave": 4.584740990990991
+    },
+    "elemental+charcoal": {
+      "best_wave": 14,
+      "pulls": 1,
+      "total_reward": 479.7758908158911,
+      "total_wave": 10.0
+    },
+    "elemental+clockwork_wasp": {
+      "best_wave": 14,
+      "pulls": 1,
+      "total_reward": 479.7758908158911,
+      "total_wave": 3.0
+    },
+    "elemental+coffee": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 105.29519870330019,
+      "total_wave": 3.0
+    },
+    "elemental+cog": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 105.09736920883063,
+      "total_wave": 1.0
+    },
+    "elemental+coral": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 200.2588579432067,
+      "total_wave": 1.0
+    },
+    "elemental+cyclops_worm": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 210.82936492912717,
+      "total_wave": 6.220897046289012
+    },
+    "elemental+energy_bracelet": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 233.58101976268568,
+      "total_wave": 3.375
+    },
+    "elemental+feather": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 113.55026905163527,
+      "total_wave": 2.975
+    },
+    "elemental+fertilizer": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 141.51596904094677,
+      "total_wave": 1.0
+    },
+    "elemental+fish_hook": {
+      "best_wave": 14,
+      "pulls": 2,
+      "total_reward": 697.685387033809,
+      "total_wave": 13.0
+    },
+    "elemental+gentle_alien": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 462.06258097264856,
+      "total_wave": 4.375
+    },
+    "elemental+glasses": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 211.10106395169117,
+      "total_wave": 1.0
+    },
+    "elemental+handcuffs": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 211.10106395169117,
+      "total_wave": 4.3748252688172045
+    },
+    "elemental+hedgehog": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.61471282668792,
+      "total_wave": 4.0
+    },
+    "elemental+helmet": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 262.73154701233216,
+      "total_wave": 3.0506756756756754
+    },
+    "elemental+icicle": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 144.6925830070379,
+      "total_wave": 5.33
+    },
+    "elemental+item_acid": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 117.26358507395418,
+      "total_wave": 1.0
+    },
+    "elemental+item_alien_tongue": {
+      "best_wave": 8,
+      "pulls": 4,
+      "total_reward": 544.2109690512192,
+      "total_wave": 21.591928588164777
+    },
+    "elemental+item_alien_worm": {
+      "best_wave": 14,
+      "pulls": 7,
+      "total_reward": 1777.8502953038899,
+      "total_wave": 44.23570492294313
+    },
+    "elemental+item_baby_elephant": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 350.84460483663986,
+      "total_wave": 11.961691468253967
+    },
+    "elemental+item_baby_gecko": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 249.62236079304293,
+      "total_wave": 4.059848484848485
+    },
+    "elemental+item_bag": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 378.32761366061607,
+      "total_wave": 3.9386363636363635
+    },
+    "elemental+item_bait": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -22.830054165234348,
+      "total_wave": 1.0
+    },
+    "elemental+item_banner": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 148.58193822159092,
+      "total_wave": 1.0
+    },
+    "elemental+item_bat": {
+      "best_wave": 14,
+      "pulls": 3,
+      "total_reward": 695.6353300280647,
+      "total_wave": 23.86514903846154
+    },
+    "elemental+item_beanie": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 554.460277171338,
+      "total_wave": 13.05375
+    },
+    "elemental+item_blindfold": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.08735713343683,
+      "total_wave": 4.0
+    },
+    "elemental+item_blood_donation": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 217.90949621791785,
+      "total_wave": 5.0
+    },
+    "elemental+item_blood_leech": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 310.8254471487686,
+      "total_wave": 2.0
+    },
+    "elemental+item_boiling_water": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 777.7641892934319,
+      "total_wave": 14.029118924405857
+    },
+    "elemental+item_bone_dice": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 282.97144304901235,
+      "total_wave": 1.0
+    },
+    "elemental+item_book": {
+      "best_wave": 8,
+      "pulls": 4,
+      "total_reward": 407.48095343341674,
+      "total_wave": 16.56612762237762
+    },
+    "elemental+item_boxing_glove": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 637.0765188008382,
+      "total_wave": 20.9722951027033
+    },
+    "elemental+item_broken_mouth": {
+      "best_wave": 10,
+      "pulls": 7,
+      "total_reward": 1061.577753917951,
+      "total_wave": 31.559598115943814
+    },
+    "elemental+item_butterfly": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 281.20113536221737,
+      "total_wave": 7.168601478494624
+    },
+    "elemental+item_cake": {
+      "best_wave": 14,
+      "pulls": 3,
+      "total_reward": 709.0912627158089,
+      "total_wave": 20.121196754563897
+    },
+    "elemental+item_campfire": {
+      "best_wave": 14,
+      "pulls": 4,
+      "total_reward": 992.6188290901969,
+      "total_wave": 18.66841463414634
+    },
+    "elemental+item_candle": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 203.39955858556436,
+      "total_wave": 4.0
+    },
+    "elemental+item_charcoal": {
+      "best_wave": 14,
+      "pulls": 4,
+      "total_reward": 978.7174496118712,
+      "total_wave": 21.915032845345344
+    },
+    "elemental+item_claw_tree": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 616.4973299279166,
+      "total_wave": 17.93648861930112
+    },
+    "elemental+item_clockwork_wasp": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 467.9338349715824,
+      "total_wave": 14.719855049260849
+    },
+    "elemental+item_coffee": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 298.1623955200422,
+      "total_wave": 6.041705498602051
+    },
+    "elemental+item_coral": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 131.24472638548573,
+      "total_wave": 3.0365384615384614
+    },
+    "elemental+item_corrupted_shard": {
+      "best_wave": 14,
+      "pulls": 6,
+      "total_reward": 1177.3469255590862,
+      "total_wave": 34.143601478494624
+    },
+    "elemental+item_coupon": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 746.1122312337804,
+      "total_wave": 5.375
+    },
+    "elemental+item_cute_monkey": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 203.39955858556436,
+      "total_wave": 6.0
+    },
+    "elemental+item_cyberball": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 123.130592494974,
+      "total_wave": 1.0
+    },
+    "elemental+item_cyclops_worm": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 501.8431154057599,
+      "total_wave": 7.117887931034483
+    },
+    "elemental+item_defective_steroids": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 338.491849751579,
+      "total_wave": 18.747725595238094
+    },
+    "elemental+item_duct_tape": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 326.8665082710529,
+      "total_wave": 11.062664835164835
+    },
+    "elemental+item_dynamite": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 644.0078953575531,
+      "total_wave": 19.230481030042156
+    },
+    "elemental+item_energy_bracelet": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 305.9134771137894,
+      "total_wave": 4.375
+    },
+    "elemental+item_eyes_surgery": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 191.09391740148456,
+      "total_wave": 6.059848484848485
+    },
+    "elemental+item_feather": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 324.37963398076243,
+      "total_wave": 6.213414634146341
+    },
+    "elemental+item_fertilizer": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 350.3643386132159,
+      "total_wave": 3.8211538461538463
+    },
+    "elemental+item_fish_hook": {
+      "best_wave": 14,
+      "pulls": 2,
+      "total_reward": 563.863247949328,
+      "total_wave": 12.0
+    },
+    "elemental+item_fuel_tank": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 233.58101976268568,
+      "total_wave": 7.1096875
+    },
+    "elemental+item_gambling_token": {
+      "best_wave": 14,
+      "pulls": 1,
+      "total_reward": 479.7758908158911,
+      "total_wave": 5.0
+    },
+    "elemental+item_gentle_alien": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 589.6376441501365,
+      "total_wave": 13.943234375
+    },
+    "elemental+item_glasses": {
+      "best_wave": 14,
+      "pulls": 4,
+      "total_reward": 954.544920279762,
+      "total_wave": 19.852003968253968
+    },
+    "elemental+item_goat_skull": {
+      "best_wave": 14,
+      "pulls": 5,
+      "total_reward": 1395.050517085706,
+      "total_wave": 34.549881444045326
+    },
+    "elemental+item_gummy_berserker": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 473.537447729431,
+      "total_wave": 18.5781551506864
+    },
+    "elemental+item_head_injury": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 426.96852191215874,
+      "total_wave": 2.0
+    },
+    "elemental+item_hedgehog": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 278.002214976161,
+      "total_wave": 14.244601233822781
+    },
+    "elemental+item_helmet": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 528.8052594397093,
+      "total_wave": 20.858674894425675
+    },
+    "elemental+item_ice_cube": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 148.58193822159092,
+      "total_wave": 3.1692857142857145
+    },
+    "elemental+item_injection": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 693.4214171697462,
+      "total_wave": 17.585392156862746
+    },
+    "elemental+item_knot": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 238.50576747334154,
+      "total_wave": 1.0
+    },
+    "elemental+item_landmines": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 378.2736027697236,
+      "total_wave": 8.0555
+    },
+    "elemental+item_leather_vest": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 850.5123230397738,
+      "total_wave": 19.1915353865406
+    },
+    "elemental+item_lemonade": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 193.38750214947305,
+      "total_wave": 1.0
+    },
+    "elemental+item_lens": {
+      "best_wave": 14,
+      "pulls": 4,
+      "total_reward": 797.5015717745139,
+      "total_wave": 20.593892857142855
+    },
+    "elemental+item_little_frog": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 357.23374536735275,
+      "total_wave": 15.81276248934566
+    },
+    "elemental+item_little_muscley_dude": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 282.97144304901235,
+      "total_wave": 1.0
+    },
+    "elemental+item_lost_duck": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 428.738861147045,
+      "total_wave": 9.238414634146341
+    },
+    "elemental+item_lumberjack_shirt": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 115.59606664828388,
+      "total_wave": 4.497840909090909
+    },
+    "elemental+item_mastery": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 113.55026905163527,
+      "total_wave": 1.0
+    },
+    "elemental+item_medal": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 334.90347119041985,
+      "total_wave": 7.941923173173173
+    },
+    "elemental+item_metal_detector": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 317.36999796561065,
+      "total_wave": 1.0
+    },
+    "elemental+item_metal_plate": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 287.4869157190012,
+      "total_wave": 7.0
+    },
+    "elemental+item_missile": {
+      "best_wave": 14,
+      "pulls": 1,
+      "total_reward": 479.7758908158911,
+      "total_wave": 6.0
+    },
+    "elemental+item_mouse": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 217.90949621791785,
+      "total_wave": 3.0
+    },
+    "elemental+item_mushroom": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 87.56069173537806,
+      "total_wave": 1.0
+    },
+    "elemental+item_mutation": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 688.5010508985364,
+      "total_wave": 24.331607142857145
+    },
+    "elemental+item_nail": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 115.59606664828388,
+      "total_wave": 1.0
+    },
+    "elemental+item_name": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 930.706933639044,
+      "total_wave": 19.80123203310026
+    },
+    "elemental+item_peaceful_bee": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 428.738861147045,
+      "total_wave": 14.81276248934566
+    },
+    "elemental+item_pencil": {
+      "best_wave": 11,
+      "pulls": 6,
+      "total_reward": 834.123316510597,
+      "total_wave": 30.82913529304747
+    },
+    "elemental+item_penguin": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 404.2168670786002,
+      "total_wave": 5.787329858379229
+    },
+    "elemental+item_pile_of_books": {
+      "best_wave": 14,
+      "pulls": 1,
+      "total_reward": 479.7758908158911,
+      "total_wave": 11.0
+    },
+    "elemental+item_plant": {
+      "best_wave": 14,
+      "pulls": 7,
+      "total_reward": 1657.356773899091,
+      "total_wave": 48.39368072344185
+    },
+    "elemental+item_propeller_hat": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 262.73154701233216,
+      "total_wave": 7.822672734412043
+    },
+    "elemental+item_recycling_machine": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 228.77994014047474,
+      "total_wave": 6.0
+    },
+    "elemental+item_reinforced_steel": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.61471282668792,
+      "total_wave": 6.0
+    },
+    "elemental+item_riposte": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 68.4325535824928,
+      "total_wave": 1.0
+    },
+    "elemental+item_scar": {
+      "best_wave": 14,
+      "pulls": 7,
+      "total_reward": 1169.182957583655,
+      "total_wave": 31.374825268817204
+    },
+    "elemental+item_scared_sausage": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 108.41467222025139,
+      "total_wave": 6.106057692307692
+    },
+    "elemental+item_scope": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.08735713343683,
+      "total_wave": 5.0
+    },
+    "elemental+item_shady_potion": {
+      "best_wave": 14,
+      "pulls": 2,
+      "total_reward": 624.3008824001034,
+      "total_wave": 5.0
+    },
+    "elemental+item_sharp_bullet": {
+      "best_wave": 14,
+      "pulls": 5,
+      "total_reward": 1021.2669660183974,
+      "total_wave": 29.042245866284368
+    },
+    "elemental+item_shmoop": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 217.90949621791785,
+      "total_wave": 5.0
+    },
+    "elemental+item_silver_bullet": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 104.77489337056912,
+      "total_wave": 1.0
+    },
+    "elemental+item_small_fish": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 144.6925830070379,
+      "total_wave": 1.0
+    },
+    "elemental+item_snake": {
+      "best_wave": 14,
+      "pulls": 3,
+      "total_reward": 847.2823311987923,
+      "total_wave": 24.27340975528472
+    },
+    "elemental+item_snowball": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 161.42763846319744,
+      "total_wave": 5.219387065637065
+    },
+    "elemental+item_tardigrade": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 208.84836957226915,
+      "total_wave": 1.0
+    },
+    "elemental+item_terrified_onion": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 426.757865790187,
+      "total_wave": 9.0
+    },
+    "elemental+item_toxic_sludge": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 473.3267916074592,
+      "total_wave": 10.821153846153846
+    },
+    "elemental+item_tree": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 855.4785200046736,
+      "total_wave": 20.312842485368293
+    },
+    "elemental+item_turret": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 324.100616824164,
+      "total_wave": 12.288461538461538
+    },
+    "elemental+item_turret_flame": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 466.1311055978965,
+      "total_wave": 7.0
+    },
+    "elemental+item_turret_healing": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 444.68208371437686,
+      "total_wave": 3.678225806451613
+    },
+    "elemental+item_weird_food": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 343.28066084391065,
+      "total_wave": 8.30556135902637
+    },
+    "elemental+item_weird_ghost": {
+      "best_wave": 11,
+      "pulls": 6,
+      "total_reward": 1179.892320834665,
+      "total_wave": 23.71094753977768
+    },
+    "elemental+item_wheelbarrow": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 478.8172005014371,
+      "total_wave": 9.500871212121211
+    },
+    "elemental+item_whistle": {
+      "best_wave": 11,
+      "pulls": 6,
+      "total_reward": 852.5168352577199,
+      "total_wave": 32.76180611993496
+    },
+    "elemental+item_white_flag": {
+      "best_wave": 12,
+      "pulls": 3,
+      "total_reward": 524.4738844658876,
+      "total_wave": 13.267380266295707
+    },
+    "elemental+javelin": {
+      "best_wave": 8,
+      "pulls": 5,
+      "total_reward": 614.2208074319641,
+      "total_wave": 35.054791069849166
+    },
+    "elemental+javelin_ii": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 77.83225406589385,
+      "total_wave": 3.375
+    },
+    "elemental+lens": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 161.42763846319744,
+      "total_wave": 3.2236486486486484
+    },
+    "elemental+lightning_shiv": {
+      "best_wave": 7,
+      "pulls": 3,
+      "total_reward": 256.51744844071186,
+      "total_wave": 16.16071739130435
+    },
+    "elemental+little_muscley_dude": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 203.39955858556436,
+      "total_wave": 5.0
+    },
+    "elemental+metal_detector": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 317.36999796561065,
+      "total_wave": 1.0
+    },
+    "elemental+metal_plate": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.08735713343683,
+      "total_wave": 3.0
+    },
+    "elemental+missile": {
+      "best_wave": 14,
+      "pulls": 1,
+      "total_reward": 479.7758908158911,
+      "total_wave": 4.0
+    },
+    "elemental+mutation": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 87.56069173537806,
+      "total_wave": 1.0
+    },
+    "elemental+ricochet": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 317.36999796561065,
+      "total_wave": 3.375
+    },
+    "elemental+riposte": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 131.24472638548573,
+      "total_wave": 1.0
+    },
+    "elemental+rock": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 507.96772775108354,
+      "total_wave": 26.84249400870346
+    },
+    "elemental+scar": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 117.78952781967335,
+      "total_wave": 1.0
+    },
+    "elemental+shady_potion": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 195.16121350548414,
+      "total_wave": 1.0
+    },
+    "elemental+sharp_bullet": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 210.82936492912717,
+      "total_wave": 4.787329858379229
+    },
+    "elemental+sharp_tooth": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.08735713343683,
+      "total_wave": 6.0
+    },
+    "elemental+sickle": {
+      "best_wave": 14,
+      "pulls": 2,
+      "total_reward": 580.4870799704302,
+      "total_wave": 18.357386363636365
+    },
+    "elemental+sickle_ii": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 131.24472638548573,
+      "total_wave": 8.246090968406593
+    },
+    "elemental+silver_bullet": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 104.77489337056912,
+      "total_wave": 1.0
+    },
+    "elemental+slingshot": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 161.42763846319744,
+      "total_wave": 1.0
+    },
+    "elemental+small_magazine": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 117.78952781967335,
+      "total_wave": 2.8607142857142858
+    },
+    "elemental+snowball": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 193.38750214947305,
+      "total_wave": 1.0
+    },
+    "elemental+stick": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 258.2428520586732,
+      "total_wave": 10.017461693548388
+    },
+    "elemental+taser": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 70.92284838851394,
+      "total_wave": 7.1096875
+    },
+    "elemental+taser_iii": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": 8.195837240174848,
+      "total_wave": 1.0
+    },
+    "elemental+torch": {
+      "best_wave": 10,
+      "pulls": 9,
+      "total_reward": 1074.5652749775888,
+      "total_wave": 70.5937246084078
+    },
+    "elemental+torch_ii": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 46.56892581727225,
+      "total_wave": 5.0
+    },
+    "elemental+toxic_sludge": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 255.4172953895414,
+      "total_wave": 5.821153846153846
+    },
+    "elemental+wand": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": 8.195837240174848,
+      "total_wave": 6.520547654338415
+    },
+    "elemental+weapon_brick_1": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 460.2395025669398,
+      "total_wave": 21.97615874135945
+    },
+    "elemental+weapon_cacti_club_1": {
+      "best_wave": 14,
+      "pulls": 5,
+      "total_reward": 864.9512997692722,
+      "total_wave": 32.3312106092437
+    },
+    "elemental+weapon_double_barrel_shotgun_1": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 323.20469492121805,
+      "total_wave": 10.0
+    },
+    "elemental+weapon_fireball_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 117.78952781967335,
+      "total_wave": 1.0
+    },
+    "elemental+weapon_fist_1": {
+      "best_wave": 14,
+      "pulls": 3,
+      "total_reward": 757.778105792052,
+      "total_wave": 18.915032845345344
+    },
+    "elemental+weapon_flaming_brass_knuckles_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 333.5055628662017,
+      "total_wave": 14.119593344155845
+    },
+    "elemental+weapon_ghost_axe_1": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.61471282668792,
+      "total_wave": 7.0
+    },
+    "elemental+weapon_ghost_axe_2": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 211.10106395169117,
+      "total_wave": 1.0
+    },
+    "elemental+weapon_ghost_flint_1": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 199.6834237817207,
+      "total_wave": 6.9386363636363635
+    },
+    "elemental+weapon_ghost_scepter_1": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 296.85707615469533,
+      "total_wave": 14.817911796536796
+    },
+    "elemental+weapon_hand_1": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 510.7575001150837,
+      "total_wave": 11.667956468857248
+    },
+    "elemental+weapon_hiking_stick_1": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 210.82936492912717,
+      "total_wave": 6.220897046289012
+    },
+    "elemental+weapon_icicle_1": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 484.9782142914223,
+      "total_wave": 17.624918343173963
+    },
+    "elemental+weapon_icicle_2": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 203.39955858556436,
+      "total_wave": 3.0
+    },
+    "elemental+weapon_javelin_1": {
+      "best_wave": 14,
+      "pulls": 13,
+      "total_reward": 2209.5342154049445,
+      "total_wave": 73.80128300802542
+    },
+    "elemental+weapon_javelin_2": {
+      "best_wave": 14,
+      "pulls": 5,
+      "total_reward": 1016.4249988568906,
+      "total_wave": 27.196153846153848
+    },
+    "elemental+weapon_knife_1": {
+      "best_wave": 14,
+      "pulls": 1,
+      "total_reward": 479.7758908158911,
+      "total_wave": 8.0
+    },
+    "elemental+weapon_lightning_shiv_1": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 474.4269446586296,
+      "total_wave": 17.055
+    },
+    "elemental+weapon_lightning_shiv_2": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 262.73154701233216,
+      "total_wave": 1.0
+    },
+    "elemental+weapon_lute_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -22.830054165234348,
+      "total_wave": 1.0
+    },
+    "elemental+weapon_medical_gun_2": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 70.92284838851394,
+      "total_wave": 3.375
+    },
+    "elemental+weapon_pistol_1": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 210.82936492912717,
+      "total_wave": 6.220897046289012
+    },
+    "elemental+weapon_pistol_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 104.77489337056912,
+      "total_wave": 5.095267241379311
+    },
+    "elemental+weapon_plank_1": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 640.9774362900503,
+      "total_wave": 24.683261666956927
+    },
+    "elemental+weapon_plank_2": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 317.36999796561065,
+      "total_wave": 5.117887931034483
+    },
+    "elemental+weapon_revolver_2": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 233.58101976268568,
+      "total_wave": 1.0
+    },
+    "elemental+weapon_rock_1": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 1002.8584368372753,
+      "total_wave": 32.668098493157046
+    },
+    "elemental+weapon_scissors_1": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.08735713343683,
+      "total_wave": 4.0
+    },
+    "elemental+weapon_screwdriver_2": {
+      "best_wave": 14,
+      "pulls": 1,
+      "total_reward": 479.7758908158911,
+      "total_wave": 5.0
+    },
+    "elemental+weapon_sharp_tooth_1": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 610.6916106402193,
+      "total_wave": 26.0
+    },
+    "elemental+weapon_sharp_tooth_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 421.30905480348224,
+      "total_wave": 10.0
+    },
+    "elemental+weapon_shuriken_2": {
+      "best_wave": 14,
+      "pulls": 2,
+      "total_reward": 697.685387033809,
+      "total_wave": 15.0
+    },
+    "elemental+weapon_slingshot_1": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 292.6723648486832,
+      "total_wave": 6.106057692307692
+    },
+    "elemental+weapon_smg_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 48.09390013643643,
+      "total_wave": 1.0
+    },
+    "elemental+weapon_spear_1": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 233.58101976268568,
+      "total_wave": 8.568234375
+    },
+    "elemental+weapon_stick_1": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 598.4973407993376,
+      "total_wave": 21.92298076923077
+    },
+    "elemental+weapon_stick_2": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 307.832018901423,
+      "total_wave": 13.219387065637065
+    },
+    "elemental+weapon_taser_1": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 709.9555084443627,
+      "total_wave": 28.32296067491878
+    },
+    "elemental+weapon_torch_1": {
+      "best_wave": 11,
+      "pulls": 14,
+      "total_reward": 2117.8536600454786,
+      "total_wave": 84.90099530374586
+    },
+    "elemental+weapon_torch_2": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 160.11919486890753,
+      "total_wave": 13.234842439516129
+    },
+    "elemental+weapon_wand_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 89.38925247452279,
+      "total_wave": 1.0
+    },
+    "elemental+weapon_wrench_2": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 203.39955858556436,
+      "total_wave": 9.0
+    },
+    "elemental+weird_ghost": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 113.55026905163527,
+      "total_wave": 1.0
+    },
+    "elemental+white_flag": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 238.50576747334154,
+      "total_wave": 3.2102941176470585
+    },
+    "melee+acid": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 432.4960749789251,
+      "total_wave": 2.0
+    },
+    "melee+adrenaline": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 362.71190452256457,
+      "total_wave": 3.375
+    },
+    "melee+alien_eyes": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 228.7115720887099,
+      "total_wave": 1.0
+    },
+    "melee+alien_magic": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.35160136198272,
+      "total_wave": 3.029054054054054
+    },
+    "melee+alien_tongue": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 233.62835899424434,
+      "total_wave": 7.003798611111112
+    },
+    "melee+alien_worm": {
+      "best_wave": 12,
+      "pulls": 3,
+      "total_reward": 566.4580442321982,
+      "total_wave": 6.690291214500116
+    },
+    "melee+anchor_ii": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 202.4198485550579,
+      "total_wave": 1.0
+    },
+    "melee+baby_elephant": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 642.7941664824027,
+      "total_wave": 11.17894310515873
+    },
+    "melee+baby_gecko": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 831.5882424882417,
+      "total_wave": 16.924248877583977
+    },
+    "melee+banner": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 188.53010591374118,
+      "total_wave": 3.3083333333333336
+    },
+    "melee+barricade": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 104.18906837356403,
+      "total_wave": 1.0
+    },
+    "melee+bat": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 308.90953379096015,
+      "total_wave": 4.679940476190476
+    },
+    "melee+beanie": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 51.71801970835148,
+      "total_wave": 3.0
+    },
+    "melee+blood_leech": {
+      "best_wave": 12,
+      "pulls": 3,
+      "total_reward": 683.3734663125736,
+      "total_wave": 16.737702270074696
+    },
+    "melee+book": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 200.2588579432067,
+      "total_wave": 6.784631944444444
+    },
+    "melee+brick": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": -4.940048214300813,
+      "total_wave": 14.555039148351648
+    },
+    "melee+brick_ii": {
+      "best_wave": 9,
+      "pulls": 3,
+      "total_reward": 434.34684132610823,
+      "total_wave": 21.65250758587873
+    },
+    "melee+broken_mouth": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 177.98204484892253,
+      "total_wave": 5.266249999999999
+    },
+    "melee+butterfly": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 248.59757387266313,
+      "total_wave": 3.1305555555555555
+    },
+    "melee+cacti_club": {
+      "best_wave": 12,
+      "pulls": 22,
+      "total_reward": 3250.945599555059,
+      "total_wave": 189.63490121767208
+    },
+    "melee+cacti_club_ii": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 394.75269694938663,
+      "total_wave": 19.047786351601925
+    },
+    "melee+charcoal": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 912.7544644118234,
+      "total_wave": 18.758422273724083
+    },
+    "melee+circular_saw_ii": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 86.6075068442043,
+      "total_wave": 7.074657196969698
+    },
+    "melee+claw_tree": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 242.74309932186705,
+      "total_wave": 5.93375
+    },
+    "melee+coral": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 111.62127095705993,
+      "total_wave": 3.375
+    },
+    "melee+corrupted_shard": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 779.6620965375777,
+      "total_wave": 10.4790293613274
+    },
+    "melee+coupon": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 380.67634932539545,
+      "total_wave": 4.93047525439408
+    },
+    "melee+crown": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 186.13728312740696,
+      "total_wave": 6.81716450258398
+    },
+    "melee+cute_monkey": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 144.45249394109274,
+      "total_wave": 1.0
+    },
+    "melee+cyberball": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 240.2215254651425,
+      "total_wave": 4.685142931392932
+    },
+    "melee+cyclops_worm": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 343.56947808081276,
+      "total_wave": 1.0
+    },
+    "melee+defective_steroids": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 384.8632045707591,
+      "total_wave": 10.64965467575188
+    },
+    "melee+duct_tape": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 101.83294864146468,
+      "total_wave": 3.0
+    },
+    "melee+explosive_turret": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 222.58925510081696,
+      "total_wave": 1.0
+    },
+    "melee+eyes_surgery": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 121.29142242015375,
+      "total_wave": 1.0
+    },
+    "melee+feather": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 379.1692749662487,
+      "total_wave": 5.716460027100271
+    },
+    "melee+fish_hook": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 121.80079079037498,
+      "total_wave": 3.375
+    },
+    "melee+fist": {
+      "best_wave": 7,
+      "pulls": 3,
+      "total_reward": 101.03549938131883,
+      "total_wave": 11.868416666666667
+    },
+    "melee+fist_ii": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 103.62454675027142,
+      "total_wave": 1.0
+    },
+    "melee+fuel_tank": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 299.7828356392975,
+      "total_wave": 4.225
+    },
+    "melee+gentle_alien": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 262.29568123878414,
+      "total_wave": 4.375
+    },
+    "melee+ghost_axe": {
+      "best_wave": 8,
+      "pulls": 4,
+      "total_reward": 453.98591986933616,
+      "total_wave": 31.539205321785996
+    },
+    "melee+ghost_axe_ii": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 242.4761764988981,
+      "total_wave": 5.025416666666667
+    },
+    "melee+ghost_flint": {
+      "best_wave": 7,
+      "pulls": 3,
+      "total_reward": -12.568487811506401,
+      "total_wave": 18.61847313179348
+    },
+    "melee+ghost_flint_ii": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 232.60134917744276,
+      "total_wave": 12.39375
+    },
+    "melee+glass_cannon": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 193.79644502485564,
+      "total_wave": 6.0
+    },
+    "melee+glasses": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 158.35336420625438,
+      "total_wave": 1.0
+    },
+    "melee+goat_skull": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 200.2588579432067,
+      "total_wave": 1.0
+    },
+    "melee+goldfish": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 312.65607088799226,
+      "total_wave": 1.0
+    },
+    "melee+gummy_berserker": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 188.53010591374118,
+      "total_wave": 1.0
+    },
+    "melee+hand": {
+      "best_wave": 8,
+      "pulls": 4,
+      "total_reward": 138.72894741757324,
+      "total_wave": 15.11
+    },
+    "melee+hand_ii": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 305.71614280814305,
+      "total_wave": 10.35384116559294
+    },
+    "melee+head_injury": {
+      "best_wave": 12,
+      "pulls": 3,
+      "total_reward": 885.517019457352,
+      "total_wave": 15.227223820120274
+    },
+    "melee+hedgehog": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 308.90953379096015,
+      "total_wave": 3.2607142857142857
+    },
+    "melee+helmet": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 600.0372418034075,
+      "total_wave": 19.741978989008977
+    },
+    "melee+hiking_pole": {
+      "best_wave": 10,
+      "pulls": 10,
+      "total_reward": 1078.0733806122148,
+      "total_wave": 80.58662728983799
+    },
+    "melee+hiking_pole_ii": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": -60.71528774007725,
+      "total_wave": 3.0
+    },
+    "melee+ice_cube": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": -32.01738887357047,
+      "total_wave": 3.0
+    },
+    "melee+item_acid": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 1008.3336378098046,
+      "total_wave": 15.924728501147326
+    },
+    "melee+item_adrenaline": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 362.71190452256457,
+      "total_wave": 3.375
+    },
+    "melee+item_alien_baby": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 388.66721248323284,
+      "total_wave": 1.0
+    },
+    "melee+item_alien_eyes": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 834.0676565934765,
+      "total_wave": 18.80992109375
+    },
+    "melee+item_alien_magic": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 193.97705437057692,
+      "total_wave": 6.044054054054055
+    },
+    "melee+item_alien_tongue": {
+      "best_wave": 12,
+      "pulls": 12,
+      "total_reward": 1952.2227012697424,
+      "total_wave": 57.31102564816345
+    },
+    "melee+item_alien_worm": {
+      "best_wave": 12,
+      "pulls": 14,
+      "total_reward": 2427.265184957426,
+      "total_wave": 56.84325868460269
+    },
+    "melee+item_alloy": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": 60.859882175049734,
+      "total_wave": 3.375
+    },
+    "melee+item_baby_elephant": {
+      "best_wave": 12,
+      "pulls": 6,
+      "total_reward": 809.8614722668776,
+      "total_wave": 22.205520451770454
+    },
+    "melee+item_baby_gecko": {
+      "best_wave": 12,
+      "pulls": 11,
+      "total_reward": 2181.2016080829144,
+      "total_wave": 57.08562015232521
+    },
+    "melee+item_baby_squid": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 312.65607088799226,
+      "total_wave": 3.3539473684210526
+    },
+    "melee+item_bag": {
+      "best_wave": 13,
+      "pulls": 19,
+      "total_reward": 3275.332151216876,
+      "total_wave": 136.263589923985
+    },
+    "melee+item_bait": {
+      "best_wave": 12,
+      "pulls": 7,
+      "total_reward": 1416.178122560523,
+      "total_wave": 21.164914008755474
+    },
+    "melee+item_ball_and_chain": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 108.34045158308538,
+      "total_wave": 7.0
+    },
+    "melee+item_bandana": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 222.58925510081696,
+      "total_wave": 3.2633720930232557
+    },
+    "melee+item_banner": {
+      "best_wave": 11,
+      "pulls": 6,
+      "total_reward": 950.0517064372634,
+      "total_wave": 31.88227841376212
+    },
+    "melee+item_bat": {
+      "best_wave": 13,
+      "pulls": 8,
+      "total_reward": 1506.123877434111,
+      "total_wave": 43.5894140927517
+    },
+    "melee+item_beanie": {
+      "best_wave": 12,
+      "pulls": 11,
+      "total_reward": 1277.691145462589,
+      "total_wave": 53.802537138989344
+    },
+    "melee+item_black_belt": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 240.81045711202307,
+      "total_wave": 8.76875
+    },
+    "melee+item_blindfold": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 687.1341082648462,
+      "total_wave": 7.263372093023255
+    },
+    "melee+item_blood_leech": {
+      "best_wave": 13,
+      "pulls": 4,
+      "total_reward": 815.9266846112126,
+      "total_wave": 18.16070388712165
+    },
+    "melee+item_boiling_water": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 1118.0788089414605,
+      "total_wave": 31.02962795333852
+    },
+    "melee+item_bone_dice": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 398.0772853769632,
+      "total_wave": 9.474441271551724
+    },
+    "melee+item_book": {
+      "best_wave": 11,
+      "pulls": 6,
+      "total_reward": 1048.4973253197215,
+      "total_wave": 23.75792375089571
+    },
+    "melee+item_boxing_glove": {
+      "best_wave": 10,
+      "pulls": 7,
+      "total_reward": 1401.8157290850943,
+      "total_wave": 31.46708581639413
+    },
+    "melee+item_broken_mouth": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 478.9844501840605,
+      "total_wave": 21.768560146733112
+    },
+    "melee+item_butterfly": {
+      "best_wave": 13,
+      "pulls": 9,
+      "total_reward": 2193.7746585555105,
+      "total_wave": 52.5976858475258
+    },
+    "melee+item_cake": {
+      "best_wave": 13,
+      "pulls": 7,
+      "total_reward": 1199.9453414769143,
+      "total_wave": 40.72536159036578
+    },
+    "melee+item_campfire": {
+      "best_wave": 13,
+      "pulls": 6,
+      "total_reward": 1901.0997875325406,
+      "total_wave": 34.46940361807959
+    },
+    "melee+item_candle": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 273.71631452511934,
+      "total_wave": 1.0
+    },
+    "melee+item_chameleon": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 242.99552812704832,
+      "total_wave": 1.0
+    },
+    "melee+item_charcoal": {
+      "best_wave": 13,
+      "pulls": 9,
+      "total_reward": 1449.9738832484275,
+      "total_wave": 63.22325280412205
+    },
+    "melee+item_claw_tree": {
+      "best_wave": 12,
+      "pulls": 14,
+      "total_reward": 2325.6634393791956,
+      "total_wave": 80.59046146901706
+    },
+    "melee+item_clockwork_wasp": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 389.1455297308454,
+      "total_wave": 5.0
+    },
+    "melee+item_clover": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 161.44125399165966,
+      "total_wave": 5.024519230769231
+    },
+    "melee+item_coffee": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 1016.6067834490033,
+      "total_wave": 22.26624705147283
+    },
+    "melee+item_coil": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 235.30930160874243,
+      "total_wave": 5.202500000000001
+    },
+    "melee+item_coral": {
+      "best_wave": 13,
+      "pulls": 9,
+      "total_reward": 1587.0847849928093,
+      "total_wave": 44.3406191567043
+    },
+    "melee+item_corrupted_shard": {
+      "best_wave": 11,
+      "pulls": 16,
+      "total_reward": 2908.4307885013422,
+      "total_wave": 98.88992863423017
+    },
+    "melee+item_coupon": {
+      "best_wave": 13,
+      "pulls": 10,
+      "total_reward": 1998.5327685292266,
+      "total_wave": 47.92974557941747
+    },
+    "melee+item_crown": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 236.6360313853035,
+      "total_wave": 3.375
+    },
+    "melee+item_cute_monkey": {
+      "best_wave": 12,
+      "pulls": 9,
+      "total_reward": 1728.12654547691,
+      "total_wave": 39.09597592457491
+    },
+    "melee+item_cyberball": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 628.8887379483754,
+      "total_wave": 11.576648613211113
+    },
+    "melee+item_cyclops_worm": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 289.8522918401593,
+      "total_wave": 6.4157142857142855
+    },
+    "melee+item_dangerous_bunny": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 463.8384024142198,
+      "total_wave": 8.058074596774194
+    },
+    "melee+item_defective_steroids": {
+      "best_wave": 11,
+      "pulls": 17,
+      "total_reward": 2758.416686972789,
+      "total_wave": 108.59643955524713
+    },
+    "melee+item_duct_tape": {
+      "best_wave": 12,
+      "pulls": 11,
+      "total_reward": 1833.4288827259456,
+      "total_wave": 63.9408796157991
+    },
+    "melee+item_dynamite": {
+      "best_wave": 12,
+      "pulls": 8,
+      "total_reward": 1204.0944467908096,
+      "total_wave": 36.25602866721825
+    },
+    "melee+item_energy_bracelet": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 635.6005414405606,
+      "total_wave": 2.0
+    },
+    "melee+item_eyes_surgery": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 121.29142242015375,
+      "total_wave": 1.0
+    },
+    "melee+item_feather": {
+      "best_wave": 13,
+      "pulls": 10,
+      "total_reward": 2242.8699713450465,
+      "total_wave": 52.866223822127616
+    },
+    "melee+item_fertilizer": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 228.7115720887099,
+      "total_wave": 3.015
+    },
+    "melee+item_fish_hook": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 411.4196945777002,
+      "total_wave": 1.0
+    },
+    "melee+item_fried_rice": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 551.6502413841556,
+      "total_wave": 2.0
+    },
+    "melee+item_frozen_heart": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 62.980864735756555,
+      "total_wave": 5.0
+    },
+    "melee+item_fuel_tank": {
+      "best_wave": 9,
+      "pulls": 3,
+      "total_reward": 475.2514032201316,
+      "total_wave": 9.78948275862069
+    },
+    "melee+item_gambling_token": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 580.5433790971864,
+      "total_wave": 6.25375
+    },
+    "melee+item_garden": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 454.6260306543115,
+      "total_wave": 4.375
+    },
+    "melee+item_gentle_alien": {
+      "best_wave": 10,
+      "pulls": 7,
+      "total_reward": 628.8384740906899,
+      "total_wave": 28.279214285714286
+    },
+    "melee+item_glasses": {
+      "best_wave": 12,
+      "pulls": 15,
+      "total_reward": 2408.673046935837,
+      "total_wave": 93.75814912970502
+    },
+    "melee+item_goat_skull": {
+      "best_wave": 13,
+      "pulls": 19,
+      "total_reward": 3999.6168712654926,
+      "total_wave": 125.44192600830324
+    },
+    "melee+item_gummy_berserker": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 959.9515859800812,
+      "total_wave": 24.603772310129745
+    },
+    "melee+item_handcuffs": {
+      "best_wave": 12,
+      "pulls": 3,
+      "total_reward": 732.0231763234826,
+      "total_wave": 10.107084375
+    },
+    "melee+item_head_injury": {
+      "best_wave": 12,
+      "pulls": 10,
+      "total_reward": 1738.847032195478,
+      "total_wave": 50.29492116617485
+    },
+    "melee+item_hedgehog": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 791.2847989757673,
+      "total_wave": 24.75326197668651
+    },
+    "melee+item_helmet": {
+      "best_wave": 13,
+      "pulls": 9,
+      "total_reward": 1315.2237284587818,
+      "total_wave": 33.85563795755061
+    },
+    "melee+item_honey": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 248.59757387266313,
+      "total_wave": 1.0
+    },
+    "melee+item_ice_cube": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 271.0128638429117,
+      "total_wave": 5.783534791965566
+    },
+    "melee+item_injection": {
+      "best_wave": 11,
+      "pulls": 7,
+      "total_reward": 1118.843771174359,
+      "total_wave": 34.37582743194306
+    },
+    "melee+item_insanity": {
+      "best_wave": 10,
+      "pulls": 7,
+      "total_reward": 961.7269661986516,
+      "total_wave": 27.20919480994152
+    },
+    "melee+item_jerky": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 380.67634932539545,
+      "total_wave": 1.0
+    },
+    "melee+item_knot": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 140.54795585818223,
+      "total_wave": 3.0
+    },
+    "melee+item_landmines": {
+      "best_wave": 12,
+      "pulls": 9,
+      "total_reward": 1754.600847339207,
+      "total_wave": 51.68297570797973
+    },
+    "melee+item_leather_vest": {
+      "best_wave": 13,
+      "pulls": 6,
+      "total_reward": 1285.4650476491206,
+      "total_wave": 37.33003954324843
+    },
+    "melee+item_lemonade": {
+      "best_wave": 13,
+      "pulls": 14,
+      "total_reward": 2761.3743500493865,
+      "total_wave": 72.25703440000235
+    },
+    "melee+item_lens": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 717.8087930951034,
+      "total_wave": 14.079593713906213
+    },
+    "melee+item_little_frog": {
+      "best_wave": 12,
+      "pulls": 6,
+      "total_reward": 679.8543384944882,
+      "total_wave": 37.72485383744074
+    },
+    "melee+item_little_muscley_dude": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 390.99055397903885,
+      "total_wave": 6.285483870967742
+    },
+    "melee+item_lost_duck": {
+      "best_wave": 13,
+      "pulls": 8,
+      "total_reward": 1613.2340883040165,
+      "total_wave": 35.70454253448655
+    },
+    "melee+item_lumberjack_shirt": {
+      "best_wave": 12,
+      "pulls": 12,
+      "total_reward": 1572.9358514373857,
+      "total_wave": 65.2187052774641
+    },
+    "melee+item_mastery": {
+      "best_wave": 13,
+      "pulls": 6,
+      "total_reward": 1150.420595827703,
+      "total_wave": 29.030353337345154
+    },
+    "melee+item_medal": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 731.6952338998944,
+      "total_wave": 16.74875
+    },
+    "melee+item_metal_detector": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 90.91849199458585,
+      "total_wave": 1.0
+    },
+    "melee+item_metal_plate": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 428.63535237054896,
+      "total_wave": 7.15
+    },
+    "melee+item_mirror": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 161.44125399165966,
+      "total_wave": 1.0
+    },
+    "melee+item_missile": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 373.16460306422,
+      "total_wave": 11.058074596774194
+    },
+    "melee+item_mouse": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 343.56947808081276,
+      "total_wave": 3.2276315789473684
+    },
+    "melee+item_mushroom": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 966.1925265718685,
+      "total_wave": 21.459879301077912
+    },
+    "melee+item_mutation": {
+      "best_wave": 12,
+      "pulls": 7,
+      "total_reward": 1362.2978387708836,
+      "total_wave": 33.368383932985736
+    },
+    "melee+item_nail": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 342.03761162384484,
+      "total_wave": 5.393750000000001
+    },
+    "melee+item_name": {
+      "best_wave": 13,
+      "pulls": 39,
+      "total_reward": 7023.092539634639,
+      "total_wave": 250.54636108989664
+    },
+    "melee+item_peaceful_bee": {
+      "best_wave": 9,
+      "pulls": 6,
+      "total_reward": 649.8274522767929,
+      "total_wave": 20.07880592105263
+    },
+    "melee+item_pencil": {
+      "best_wave": 13,
+      "pulls": 11,
+      "total_reward": 1803.2422281956046,
+      "total_wave": 45.65016402643558
+    },
+    "melee+item_penguin": {
+      "best_wave": 12,
+      "pulls": 10,
+      "total_reward": 1168.8708867318849,
+      "total_wave": 55.157673882409725
+    },
+    "melee+item_piggy_bank": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 914.6169664405732,
+      "total_wave": 13.16481950844854
+    },
+    "melee+item_pile_of_books": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 996.3296795002518,
+      "total_wave": 15.416497309945482
+    },
+    "melee+item_plant": {
+      "best_wave": 13,
+      "pulls": 15,
+      "total_reward": 3020.3640379155495,
+      "total_wave": 67.75153670021064
+    },
+    "melee+item_pocket_factory": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 572.7021171341426,
+      "total_wave": 6.922469635627531
+    },
+    "melee+item_poisonous_tonic": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 169.0966944836731,
+      "total_wave": 5.064053030303031
+    },
+    "melee+item_power_generator": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 352.1329194393981,
+      "total_wave": 9.075770206766917
+    },
+    "melee+item_propeller_hat": {
+      "best_wave": 13,
+      "pulls": 4,
+      "total_reward": 579.8839973070341,
+      "total_wave": 15.407459677419356
+    },
+    "melee+item_pumpkin": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 342.03761162384484,
+      "total_wave": 5.393750000000001
+    },
+    "melee+item_recycling_machine": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 612.0730497920279,
+      "total_wave": 12.830102561743951
+    },
+    "melee+item_reinforced_steel": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 200.2588579432067,
+      "total_wave": 2.9527777777777775
+    },
+    "melee+item_riposte": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 1149.0006551266108,
+      "total_wave": 17.673394260460796
+    },
+    "melee+item_sad_tomato": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 409.1658074881584,
+      "total_wave": 10.263430934963473
+    },
+    "melee+item_saltwater": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 1010.8192557246593,
+      "total_wave": 22.697042508793288
+    },
+    "melee+item_scar": {
+      "best_wave": 12,
+      "pulls": 8,
+      "total_reward": 1441.0531027622874,
+      "total_wave": 36.27886383361555
+    },
+    "melee+item_scared_sausage": {
+      "best_wave": 12,
+      "pulls": 3,
+      "total_reward": 610.362623746424,
+      "total_wave": 11.821153846153846
+    },
+    "melee+item_scope": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 465.58458510384907,
+      "total_wave": 8.0
+    },
+    "melee+item_shackles": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 788.0617398267564,
+      "total_wave": 11.880298631931502
+    },
+    "melee+item_shady_potion": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 549.3204224559968,
+      "total_wave": 2.0
+    },
+    "melee+item_sharp_bullet": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 199.61834919918505,
+      "total_wave": 4.013709677419355
+    },
+    "melee+item_shmoop": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 617.3787845719428,
+      "total_wave": 4.015000000000001
+    },
+    "melee+item_small_fish": {
+      "best_wave": 12,
+      "pulls": 5,
+      "total_reward": 958.3526710145463,
+      "total_wave": 27.66221551301129
+    },
+    "melee+item_small_magazine": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 424.3295661924026,
+      "total_wave": 8.505596153846154
+    },
+    "melee+item_snake": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 875.1638496307553,
+      "total_wave": 18.54538740403524
+    },
+    "melee+item_snowball": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 302.1647042468155,
+      "total_wave": 7.476367803030303
+    },
+    "melee+item_spyglass": {
+      "best_wave": 11,
+      "pulls": 6,
+      "total_reward": 1152.3439360116479,
+      "total_wave": 23.77182182941569
+    },
+    "melee+item_strange_book": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 491.59310199971145,
+      "total_wave": 4.375
+    },
+    "melee+item_sunglasses": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 506.9227525287755,
+      "total_wave": 9.966004573170732
+    },
+    "melee+item_sunken_bell": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 200.2588579432067,
+      "total_wave": 6.784631944444444
+    },
+    "melee+item_tardigrade": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 144.45249394109274,
+      "total_wave": 2.833823529411765
+    },
+    "melee+item_terrified_onion": {
+      "best_wave": 10,
+      "pulls": 8,
+      "total_reward": 721.7556743222267,
+      "total_wave": 31.106301386827678
+    },
+    "melee+item_toxic_sludge": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 592.5652383285378,
+      "total_wave": 5.15
+    },
+    "melee+item_tractor": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 42.17763346027357,
+      "total_wave": 4.0
+    },
+    "melee+item_tree": {
+      "best_wave": 12,
+      "pulls": 9,
+      "total_reward": 1782.4283287167739,
+      "total_wave": 47.52786943214489
+    },
+    "melee+item_triangle_of_power": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 491.209731826404,
+      "total_wave": 4.375
+    },
+    "melee+item_turret": {
+      "best_wave": 13,
+      "pulls": 8,
+      "total_reward": 1247.1659304939521,
+      "total_wave": 38.746889438580844
+    },
+    "melee+item_turret_flame": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 498.62777448966426,
+      "total_wave": 11.689808467741937
+    },
+    "melee+item_turret_healing": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 495.57962056048524,
+      "total_wave": 15.540101540616247
+    },
+    "melee+item_turret_laser": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 188.53010591374118,
+      "total_wave": 1.0
+    },
+    "melee+item_tyler": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 771.8777120107229,
+      "total_wave": 15.821801107020065
+    },
+    "melee+item_ugly_tooth": {
+      "best_wave": 13,
+      "pulls": 9,
+      "total_reward": 1765.3540664345514,
+      "total_wave": 34.83518727362536
+    },
+    "melee+item_vigilante_ring": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": -32.01738887357047,
+      "total_wave": 3.0
+    },
+    "melee+item_warrior_helmet": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 101.69675031669426,
+      "total_wave": 3.2724358974358974
+    },
+    "melee+item_weird_food": {
+      "best_wave": 11,
+      "pulls": 10,
+      "total_reward": 1950.3348873632267,
+      "total_wave": 50.03062662292448
+    },
+    "melee+item_weird_ghost": {
+      "best_wave": 12,
+      "pulls": 13,
+      "total_reward": 2914.377993435728,
+      "total_wave": 72.80356830592919
+    },
+    "melee+item_whistle": {
+      "best_wave": 13,
+      "pulls": 8,
+      "total_reward": 1187.2134094437915,
+      "total_wave": 39.85840739087301
+    },
+    "melee+item_white_flag": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 290.75647429728554,
+      "total_wave": 12.047201013513513
+    },
+    "melee+item_wings": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 263.31847288092183,
+      "total_wave": 1.0
+    },
+    "melee+javelin": {
+      "best_wave": 14,
+      "pulls": 56,
+      "total_reward": 9958.73372761505,
+      "total_wave": 553.8454384786014
+    },
+    "melee+javelin_ii": {
+      "best_wave": 12,
+      "pulls": 5,
+      "total_reward": 986.6230828799742,
+      "total_wave": 39.0137021693988
+    },
+    "melee+jerky": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 238.50576747334154,
+      "total_wave": 5.25375
+    },
+    "melee+jousting_lance": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": 15.50918948291504,
+      "total_wave": 5.0
+    },
+    "melee+knife": {
+      "best_wave": 8,
+      "pulls": 4,
+      "total_reward": 272.9313021946357,
+      "total_wave": 28.91346782206309
+    },
+    "melee+knife_ii": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 331.9189643750186,
+      "total_wave": 18.57331084516989
+    },
+    "melee+landmines": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 141.1943064499411,
+      "total_wave": 2.991
+    },
+    "melee+laser_turret": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 173.51997182690357,
+      "total_wave": 1.0
+    },
+    "melee+lemonade": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 151.14841730153293,
+      "total_wave": 1.0
+    },
+    "melee+little_muscley_dude": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 721.1281846815448,
+      "total_wave": 7.677272727272728
+    },
+    "melee+lost_duck": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 162.98876593419138,
+      "total_wave": 1.0
+    },
+    "melee+lumberjack_shirt": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 179.19446802469415,
+      "total_wave": 1.0
+    },
+    "melee+lute": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 209.8011170617253,
+      "total_wave": 15.705310887482083
+    },
+    "melee+lute_ii": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 380.67634932539545,
+      "total_wave": 3.0345744680851063
+    },
+    "melee+mastery": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 173.51997182690357,
+      "total_wave": 5.135019841269841
+    },
+    "melee+medal": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 272.3601962204102,
+      "total_wave": 2.0
+    },
+    "melee+metal_detector": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 512.2220819984609,
+      "total_wave": 7.567158088235294
+    },
+    "melee+metal_plate": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 342.03761162384484,
+      "total_wave": 1.0
+    },
+    "melee+mushroom": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 133.42392937584188,
+      "total_wave": 1.0
+    },
+    "melee+mutation": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 521.071711333958,
+      "total_wave": 13.874066751102355
+    },
+    "melee+pencil": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 537.0347874060412,
+      "total_wave": 8.180592105263159
+    },
+    "melee+pile_of_books": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 252.42773971664352,
+      "total_wave": 3.9178571428571427
+    },
+    "melee+plant": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 775.1258403606453,
+      "total_wave": 15.861999623700054
+    },
+    "melee+pocket_factory": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 233.62835899424434,
+      "total_wave": 8.089657390873015
+    },
+    "melee+pruner": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 590.0794324923183,
+      "total_wave": 28.23381697923787
+    },
+    "melee+pruner_ii": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 101.83294864146468,
+      "total_wave": 5.0
+    },
+    "melee+riposte": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 370.5927865210257,
+      "total_wave": 9.0
+    },
+    "melee+rock": {
+      "best_wave": 10,
+      "pulls": 17,
+      "total_reward": 2136.2826991619827,
+      "total_wave": 136.60648710984367
+    },
+    "melee+rock_ii": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 406.0848491164656,
+      "total_wave": 13.55641499973472
+    },
+    "melee+scared_sausage": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 400.29123983181813,
+      "total_wave": 2.8211538461538463
+    },
+    "melee+scissors": {
+      "best_wave": 13,
+      "pulls": 7,
+      "total_reward": 1274.7004996788562,
+      "total_wave": 55.182701647168784
+    },
+    "melee+scissors_ii": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 784.7619193722801,
+      "total_wave": 23.022929924804888
+    },
+    "melee+scope": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 95.95430610558543,
+      "total_wave": 1.0
+    },
+    "melee+screwdriver": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 140.54131249786764,
+      "total_wave": 11.916772222222223
+    },
+    "melee+sharp_tooth": {
+      "best_wave": 13,
+      "pulls": 21,
+      "total_reward": 3447.1256876086613,
+      "total_wave": 182.42619023167524
+    },
+    "melee+sharp_tooth_ii": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 983.8747304759437,
+      "total_wave": 35.6771499253125
+    },
+    "melee+shuriken": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 66.18530230636463,
+      "total_wave": 5.393750000000001
+    },
+    "melee+sickle": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 76.91045098384109,
+      "total_wave": 17.321022727272727
+    },
+    "melee+sickle_ii": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 212.56588275467593,
+      "total_wave": 9.506487432280656
+    },
+    "melee+small_magazine": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 158.35336420625438,
+      "total_wave": 2.8988095238095237
+    },
+    "melee+spear": {
+      "best_wave": 12,
+      "pulls": 23,
+      "total_reward": 3352.1561061954335,
+      "total_wave": 220.89211263118509
+    },
+    "melee+spear_ii": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 283.4869539389002,
+      "total_wave": 17.0
+    },
+    "melee+spyglass": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 411.4196945777002,
+      "total_wave": 7.879382473966428
+    },
+    "melee+stick": {
+      "best_wave": 13,
+      "pulls": 23,
+      "total_reward": 2496.6917988390683,
+      "total_wave": 199.8042962414377
+    },
+    "melee+stick_ii": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 672.9735835811499,
+      "total_wave": 28.695837230027156
+    },
+    "melee+terrified_onion": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 158.34488010005342,
+      "total_wave": 1.0
+    },
+    "melee+thief_dagger": {
+      "best_wave": 7,
+      "pulls": 3,
+      "total_reward": 182.1447678751419,
+      "total_wave": 15.0
+    },
+    "melee+thief_dagger_ii": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 259.78025987881404,
+      "total_wave": 16.199748852449634
+    },
+    "melee+toxic_sludge": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 220.99767166006714,
+      "total_wave": 1.0
+    },
+    "melee+tree": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 140.54795585818223,
+      "total_wave": 4.0
+    },
+    "melee+trident_ii": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 159.35273757787851,
+      "total_wave": 2.985810810810811
+    },
+    "melee+turret": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": -153.24153029196873,
+      "total_wave": 3.0
+    },
+    "melee+ugly_tooth": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 468.3277925795985,
+      "total_wave": 7.327339648664344
+    },
+    "melee+vigilante_ring": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 281.09172380154223,
+      "total_wave": 5.375855263157895
+    },
+    "melee+weapon_anchor_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 111.14689004563974,
+      "total_wave": 1.0
+    },
+    "melee+weapon_brick_1": {
+      "best_wave": 10,
+      "pulls": 7,
+      "total_reward": 387.1069351250504,
+      "total_wave": 38.45321196594874
+    },
+    "melee+weapon_brick_2": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 283.64501247940177,
+      "total_wave": 15.005178571428571
+    },
+    "melee+weapon_cacti_club_1": {
+      "best_wave": 12,
+      "pulls": 24,
+      "total_reward": 3620.813376222363,
+      "total_wave": 211.07620263631452
+    },
+    "melee+weapon_cacti_club_2": {
+      "best_wave": 13,
+      "pulls": 7,
+      "total_reward": 2083.154189260059,
+      "total_wave": 50.92590613104953
+    },
+    "melee+weapon_crossbow_1": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 42.17763346027357,
+      "total_wave": 6.0
+    },
+    "melee+weapon_crossbow_2": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 240.2215254651425,
+      "total_wave": 1.0
+    },
+    "melee+weapon_dagger_1": {
+      "best_wave": 10,
+      "pulls": 7,
+      "total_reward": 484.19613183534295,
+      "total_wave": 37.69733882297203
+    },
+    "melee+weapon_dagger_2": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 144.45249394109274,
+      "total_wave": 2.833823529411765
+    },
+    "melee+weapon_double_barrel_shotgun_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 16.248858148807802,
+      "total_wave": 5.300357341490545
+    },
+    "melee+weapon_fist_1": {
+      "best_wave": 8,
+      "pulls": 6,
+      "total_reward": 354.8885729763545,
+      "total_wave": 30.862227943788405
+    },
+    "melee+weapon_fist_2": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 187.71190388370826,
+      "total_wave": 8.0
+    },
+    "melee+weapon_ghost_axe_1": {
+      "best_wave": 8,
+      "pulls": 4,
+      "total_reward": 417.58342555908894,
+      "total_wave": 24.69054956896552
+    },
+    "melee+weapon_ghost_axe_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 363.76759891905186,
+      "total_wave": 11.995586925287355
+    },
+    "melee+weapon_ghost_flint_1": {
+      "best_wave": 9,
+      "pulls": 9,
+      "total_reward": 554.5232918580377,
+      "total_wave": 43.67877603632239
+    },
+    "melee+weapon_ghost_flint_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 232.60134917744276,
+      "total_wave": 12.39375
+    },
+    "melee+weapon_ghost_scepter_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 99.30691530459274,
+      "total_wave": 3.375
+    },
+    "melee+weapon_hammer_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 123.58654118796491,
+      "total_wave": 1.0
+    },
+    "melee+weapon_hand_1": {
+      "best_wave": 11,
+      "pulls": 8,
+      "total_reward": 1008.732784199415,
+      "total_wave": 46.12630418178662
+    },
+    "melee+weapon_hand_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 121.80079079037498,
+      "total_wave": 7.0155698529411765
+    },
+    "melee+weapon_hiking_stick_1": {
+      "best_wave": 11,
+      "pulls": 10,
+      "total_reward": 1019.9202421880387,
+      "total_wave": 79.15690073858617
+    },
+    "melee+weapon_hiking_stick_2": {
+      "best_wave": 7,
+      "pulls": 2,
+      "total_reward": 38.591627564515484,
+      "total_wave": 8.050892857142857
+    },
+    "melee+weapon_icicle_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.08735713343683,
+      "total_wave": 8.0
+    },
+    "melee+weapon_javelin_1": {
+      "best_wave": 14,
+      "pulls": 110,
+      "total_reward": 19241.715116991225,
+      "total_wave": 1088.3658723612007
+    },
+    "melee+weapon_javelin_2": {
+      "best_wave": 12,
+      "pulls": 7,
+      "total_reward": 1665.434456182051,
+      "total_wave": 36.947416207842494
+    },
+    "melee+weapon_jousting_lance_1": {
+      "best_wave": 7,
+      "pulls": 2,
+      "total_reward": 123.84964106600043,
+      "total_wave": 12.0
+    },
+    "melee+weapon_knife_1": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 577.0501296451159,
+      "total_wave": 33.14298172378663
+    },
+    "melee+weapon_knife_2": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 621.9060238853747,
+      "total_wave": 21.46362334516989
+    },
+    "melee+weapon_lightning_shiv_1": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 584.7741129606015,
+      "total_wave": 29.16071739130435
+    },
+    "melee+weapon_lute_1": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 602.0519847520163,
+      "total_wave": 42.00156371201086
+    },
+    "melee+weapon_lute_2": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 526.3276549916624,
+      "total_wave": 20.35960884308511
+    },
+    "melee+weapon_medical_gun_2": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 193.79644502485564,
+      "total_wave": 4.0
+    },
+    "melee+weapon_pistol_1": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 148.29400613519334,
+      "total_wave": 16.255549335937502
+    },
+    "melee+weapon_plank_1": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 188.53010591374118,
+      "total_wave": 1.0
+    },
+    "melee+weapon_pruner_1": {
+      "best_wave": 13,
+      "pulls": 12,
+      "total_reward": 1422.6307278408722,
+      "total_wave": 82.70177015255693
+    },
+    "melee+weapon_pruner_2": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 337.1422502502071,
+      "total_wave": 11.947125
+    },
+    "melee+weapon_revolver_1": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": 24.869532705753567,
+      "total_wave": 5.0
+    },
+    "melee+weapon_rock_1": {
+      "best_wave": 13,
+      "pulls": 34,
+      "total_reward": 3665.441228474855,
+      "total_wave": 247.7202141200853
+    },
+    "melee+weapon_rock_2": {
+      "best_wave": 12,
+      "pulls": 5,
+      "total_reward": 1100.8956322115032,
+      "total_wave": 23.42744287689632
+    },
+    "melee+weapon_scissors_1": {
+      "best_wave": 12,
+      "pulls": 10,
+      "total_reward": 1497.8308574057667,
+      "total_wave": 83.25238291423625
+    },
+    "melee+weapon_scissors_2": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 300.66358041846945,
+      "total_wave": 16.353592641129033
+    },
+    "melee+weapon_screwdriver_1": {
+      "best_wave": 8,
+      "pulls": 5,
+      "total_reward": 344.19321671658713,
+      "total_wave": 26.366090735082803
+    },
+    "melee+weapon_sharp_tooth_1": {
+      "best_wave": 13,
+      "pulls": 42,
+      "total_reward": 7146.2882593501345,
+      "total_wave": 403.63796454043467
+    },
+    "melee+weapon_sharp_tooth_2": {
+      "best_wave": 11,
+      "pulls": 6,
+      "total_reward": 1145.0030198947015,
+      "total_wave": 29.466130753843046
+    },
+    "melee+weapon_shredder_1": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 86.6075068442043,
+      "total_wave": 1.0
+    },
+    "melee+weapon_shuriken_1": {
+      "best_wave": 10,
+      "pulls": 7,
+      "total_reward": 894.1797747359633,
+      "total_wave": 40.444163280512
+    },
+    "melee+weapon_sickle_1": {
+      "best_wave": 10,
+      "pulls": 9,
+      "total_reward": 640.1318850618577,
+      "total_wave": 63.689431088493635
+    },
+    "melee+weapon_sickle_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 134.21054977209363,
+      "total_wave": 1.0
+    },
+    "melee+weapon_slingshot_1": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 289.3883805381991,
+      "total_wave": 13.960511909226192
+    },
+    "melee+weapon_slingshot_2": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 23.573507204044763,
+      "total_wave": 3.375
+    },
+    "melee+weapon_spear_1": {
+      "best_wave": 12,
+      "pulls": 23,
+      "total_reward": 3162.603978222105,
+      "total_wave": 188.50635677130794
+    },
+    "melee+weapon_spear_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 249.11814786316353,
+      "total_wave": 9.81716450258398
+    },
+    "melee+weapon_stick_1": {
+      "best_wave": 13,
+      "pulls": 44,
+      "total_reward": 6063.727193189901,
+      "total_wave": 392.9768655726584
+    },
+    "melee+weapon_stick_2": {
+      "best_wave": 12,
+      "pulls": 5,
+      "total_reward": 764.5118486348114,
+      "total_wave": 20.825755500214402
+    },
+    "melee+weapon_taser_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 100.71118915453911,
+      "total_wave": 9.785667400568181
+    },
+    "melee+weapon_torch_1": {
+      "best_wave": 14,
+      "pulls": 21,
+      "total_reward": 3337.365848638134,
+      "total_wave": 175.4900257260916
+    },
+    "melee+weapon_torch_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 275.30235936977647,
+      "total_wave": 12.813251676507296
+    },
+    "melee+weapon_trident_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 253.26103937546895,
+      "total_wave": 2.0
+    },
+    "melee+weapon_wand_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 141.1943064499411,
+      "total_wave": 1.0
+    },
+    "melee+weapon_wrench_1": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 704.889393785331,
+      "total_wave": 45.03005905766439
+    },
+    "melee+weapon_wrench_2": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 459.3075412360972,
+      "total_wave": 18.105587177482356
+    },
+    "melee+weird_food": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 414.82616865151897,
+      "total_wave": 9.0
+    },
+    "melee+weird_ghost": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 411.4196945777002,
+      "total_wave": 3.0257042253521127
+    },
+    "melee+wings": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 79.79885879287907,
+      "total_wave": 1.0
+    },
+    "melee+wrench": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": -4.573621512509652,
+      "total_wave": 6.0
+    },
+    "melee+wrench_ii": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 103.62454675027142,
+      "total_wave": 5.218892857142857
+    },
+    "ranged+alien_worm": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 101.42689567255964,
+      "total_wave": 1.0
+    },
+    "ranged+baby_squid": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 123.130592494974,
+      "total_wave": 1.0
+    },
+    "ranged+beanie": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 700.211882659346,
+      "total_wave": 12.192195990566038
+    },
+    "ranged+blood_leech": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 48.09390013643643,
+      "total_wave": 1.0
+    },
+    "ranged+broken_mouth": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 331.46709818909443,
+      "total_wave": 1.0
+    },
+    "ranged+coffee": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 195.29111033234025,
+      "total_wave": 2.815
+    },
+    "ranged+crossbow": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 101.42689567255964,
+      "total_wave": 6.865149038461539
+    },
+    "ranged+crossbow_ii": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 161.42763846319744,
+      "total_wave": 8.44225715492278
+    },
+    "ranged+double_barrel_shotgun": {
+      "best_wave": 9,
+      "pulls": 3,
+      "total_reward": 252.7433045040416,
+      "total_wave": 20.90536966284083
+    },
+    "ranged+dynamite": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 218.9770084860744,
+      "total_wave": 3.375
+    },
+    "ranged+ghost_scepter": {
+      "best_wave": 4,
+      "pulls": 1,
+      "total_reward": -46.42872780640217,
+      "total_wave": 5.0
+    },
+    "ranged+glass_cannon": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 195.29111033234025,
+      "total_wave": 4.277749999999999
+    },
+    "ranged+ice_cube": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 234.04738234020562,
+      "total_wave": 3.0673076923076925
+    },
+    "ranged+injection": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 84.49693996207832,
+      "total_wave": 1.0
+    },
+    "ranged+item_acid": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 509.1434838573106,
+      "total_wave": 7.797292257515598
+    },
+    "ranged+item_alien_tongue": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 384.470679540462,
+      "total_wave": 8.0
+    },
+    "ranged+item_alien_worm": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 875.5061153432677,
+      "total_wave": 17.259151087685993
+    },
+    "ranged+item_baby_elephant": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 673.4521175817671,
+      "total_wave": 11.0
+    },
+    "ranged+item_baby_squid": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 123.130592494974,
+      "total_wave": 1.0
+    },
+    "ranged+item_banner": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 82.1087038288287,
+      "total_wave": 1.0
+    },
+    "ranged+item_barricade": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 151.26970100080948,
+      "total_wave": 1.0
+    },
+    "ranged+item_bat": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 279.78805029441855,
+      "total_wave": 11.528170833333334
+    },
+    "ranged+item_beanie": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 1282.3125097512586,
+      "total_wave": 29.473354527151404
+    },
+    "ranged+item_blood_leech": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 96.75764706242522,
+      "total_wave": 1.0
+    },
+    "ranged+item_book": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 559.8548280281052,
+      "total_wave": 13.373744456031748
+    },
+    "ranged+item_boxing_glove": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 288.98143804130507,
+      "total_wave": 8.108531699940992
+    },
+    "ranged+item_broken_mouth": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 379.5609983255309,
+      "total_wave": 9.603969680647705
+    },
+    "ranged+item_butterfly": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 270.87338998680013,
+      "total_wave": 3.254245283018868
+    },
+    "ranged+item_charcoal": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 347.27702610790686,
+      "total_wave": 6.728947368421053
+    },
+    "ranged+item_claw_tree": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 934.9147862156308,
+      "total_wave": 20.23723966600529
+    },
+    "ranged+item_coffee": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 410.8795346358362,
+      "total_wave": 6.8149999999999995
+    },
+    "ranged+item_cog": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 242.4761764988981,
+      "total_wave": 1.0
+    },
+    "ranged+item_coral": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 82.65364148339177,
+      "total_wave": 1.0
+    },
+    "ranged+item_corrupted_shard": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 218.9770084860744,
+      "total_wave": 1.0
+    },
+    "ranged+item_coupon": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 178.86635089125392,
+      "total_wave": 16.51308671875
+    },
+    "ranged+item_cute_monkey": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 151.26970100080948,
+      "total_wave": 5.092797619047619
+    },
+    "ranged+item_cyberball": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 682.9854205230793,
+      "total_wave": 11.002684352871754
+    },
+    "ranged+item_dangerous_bunny": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 297.6212939912871,
+      "total_wave": 6.393750000000001
+    },
+    "ranged+item_duct_tape": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 385.7390851037303,
+      "total_wave": 9.442684352871755
+    },
+    "ranged+item_dynamite": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 218.9770084860744,
+      "total_wave": 1.0
+    },
+    "ranged+item_feather": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 586.6470512410629,
+      "total_wave": 27.146623107761812
+    },
+    "ranged+item_fertilizer": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": -4.573621512509652,
+      "total_wave": 4.0
+    },
+    "ranged+item_garden": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 98.3575619776365,
+      "total_wave": 8.69133064516129
+    },
+    "ranged+item_gentle_alien": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 836.3878705161001,
+      "total_wave": 14.578546366896258
+    },
+    "ranged+item_glasses": {
+      "best_wave": 13,
+      "pulls": 4,
+      "total_reward": 785.6110293699899,
+      "total_wave": 20.815
+    },
+    "ranged+item_gummy_berserker": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 516.1777384731164,
+      "total_wave": 4.0
+    },
+    "ranged+item_head_injury": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 96.75764706242522,
+      "total_wave": 6.7050875
+    },
+    "ranged+item_hedgehog": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 226.60020258667487,
+      "total_wave": 7.321022727272727
+    },
+    "ranged+item_helmet": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 531.4576145402032,
+      "total_wave": 4.296951219512195
+    },
+    "ranged+item_ice_cube": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 949.9851600697621,
+      "total_wave": 8.067307692307693
+    },
+    "ranged+item_injection": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 466.5793833692907,
+      "total_wave": 8.375
+    },
+    "ranged+item_landmines": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 625.5694745547489,
+      "total_wave": 14.394389357282503
+    },
+    "ranged+item_leather_vest": {
+      "best_wave": 13,
+      "pulls": 4,
+      "total_reward": 900.1656940314364,
+      "total_wave": 19.31428846153846
+    },
+    "ranged+item_lemonade": {
+      "best_wave": 13,
+      "pulls": 5,
+      "total_reward": 1162.2131002839947,
+      "total_wave": 18.533350772436858
+    },
+    "ranged+item_lens": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 85.27833112625223,
+      "total_wave": 6.989814814814815
+    },
+    "ranged+item_little_frog": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 270.87338998680013,
+      "total_wave": 8.259151087685995
+    },
+    "ranged+item_little_muscley_dude": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 384.470679540462,
+      "total_wave": 7.0
+    },
+    "ranged+item_lost_duck": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 587.3180068656255,
+      "total_wave": 5.8149999999999995
+    },
+    "ranged+item_lumberjack_shirt": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 151.26970100080948,
+      "total_wave": 5.092797619047619
+    },
+    "ranged+item_mastery": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 195.29111033234025,
+      "total_wave": 7.739257708333334
+    },
+    "ranged+item_medal": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 151.26970100080948,
+      "total_wave": 1.0
+    },
+    "ranged+item_metal_detector": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 331.46709818909443,
+      "total_wave": 1.0
+    },
+    "ranged+item_mouse": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 288.98143804130507,
+      "total_wave": 1.0
+    },
+    "ranged+item_mushroom": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 195.29111033234025,
+      "total_wave": 1.0
+    },
+    "ranged+item_mutation": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 331.46709818909443,
+      "total_wave": 6.279105489417989
+    },
+    "ranged+item_name": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 881.9016266565388,
+      "total_wave": 24.469940466867506
+    },
+    "ranged+item_peaceful_bee": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 331.46709818909443,
+      "total_wave": 7.862239666005291
+    },
+    "ranged+item_pencil": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 439.13905430207996,
+      "total_wave": 11.148421126233263
+    },
+    "ranged+item_penguin": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 82.65364148339177,
+      "total_wave": 2.871296296296296
+    },
+    "ranged+item_pile_of_books": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 384.470679540462,
+      "total_wave": 3.0
+    },
+    "ranged+item_plant": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 647.201753737594,
+      "total_wave": 17.9214659767316
+    },
+    "ranged+item_poisonous_tonic": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 331.46709818909443,
+      "total_wave": 6.279105489417989
+    },
+    "ranged+item_reinforced_steel": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 84.49693996207832,
+      "total_wave": 1.0
+    },
+    "ranged+item_riposte": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 84.49693996207832,
+      "total_wave": 5.393750000000001
+    },
+    "ranged+item_sad_tomato": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 715.9377777295565,
+      "total_wave": 7.917857142857143
+    },
+    "ranged+item_saltwater": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 201.57892176189523,
+      "total_wave": 11.943234375
+    },
+    "ranged+item_scar": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 580.5181282329579,
+      "total_wave": 15.941666666666666
+    },
+    "ranged+item_scared_sausage": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 203.96715789514485,
+      "total_wave": 4.375
+    },
+    "ranged+item_shady_potion": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 270.87338998680013,
+      "total_wave": 5.0577751572327045
+    },
+    "ranged+item_sharp_bullet": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 380.9466305717714,
+      "total_wave": 7.1899999999999995
+    },
+    "ranged+item_silver_bullet": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 288.98143804130507,
+      "total_wave": 3.296951219512195
+    },
+    "ranged+item_small_fish": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 270.87338998680013,
+      "total_wave": 6.746060103159993
+    },
+    "ranged+item_small_magazine": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 832.7208678066422,
+      "total_wave": 16.03245379538568
+    },
+    "ranged+item_snowball": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 218.9770084860744,
+      "total_wave": 6.721808712121212
+    },
+    "ranged+item_spyglass": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 96.75764706242522,
+      "total_wave": 4.91775
+    },
+    "ranged+item_sunglasses": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 579.7617898728023,
+      "total_wave": 6.0
+    },
+    "ranged+item_terrified_onion": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 131.7070589326544,
+      "total_wave": 2.9898148148148147
+    },
+    "ranged+item_toxic_sludge": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 384.470679540462,
+      "total_wave": 7.0
+    },
+    "ranged+item_tree": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 532.4265966219242,
+      "total_wave": 17.060474961891813
+    },
+    "ranged+item_turret": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 23.573507204044763,
+      "total_wave": 1.0
+    },
+    "ranged+item_ugly_tooth": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 74.14218056453312,
+      "total_wave": 7.0
+    },
+    "ranged+item_weird_food": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 218.9770084860744,
+      "total_wave": 1.0
+    },
+    "ranged+item_weird_ghost": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 775.8559882405115,
+      "total_wave": 19.800534060846562
+    },
+    "ranged+item_whistle": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 535.4342560842392,
+      "total_wave": 7.75
+    },
+    "ranged+item_wisdom": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 281.09172380154223,
+      "total_wave": 3.3539473684210526
+    },
+    "ranged+javelin": {
+      "best_wave": 13,
+      "pulls": 5,
+      "total_reward": 1304.8446080158135,
+      "total_wave": 26.407605896396714
+    },
+    "ranged+javelin_ii": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 78.64428550521265,
+      "total_wave": 3.375
+    },
+    "ranged+laser_gun": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 162.94294936878987,
+      "total_wave": 14.25736966284083
+    },
+    "ranged+lost_duck": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 96.75764706242522,
+      "total_wave": 2.815
+    },
+    "ranged+medical_gun": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 170.89982762695834,
+      "total_wave": 16.51567571875
+    },
+    "ranged+metal_plate": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 220.16204581600556,
+      "total_wave": 2.9098837209302326
+    },
+    "ranged+missile": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 218.9770084860744,
+      "total_wave": 5.393750000000001
+    },
+    "ranged+mouse": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 420.68849697395945,
+      "total_wave": 3.9898148148148147
+    },
+    "ranged+mutation": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 220.16204581600556,
+      "total_wave": 1.0
+    },
+    "ranged+pistol": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -17.767218703195795,
+      "total_wave": 3.0
+    },
+    "ranged+plastic_explosive": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 331.46709818909443,
+      "total_wave": 2.9178571428571427
+    },
+    "ranged+revolver": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": -4.573621512509652,
+      "total_wave": 3.0
+    },
+    "ranged+rock_ii": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 101.42689567255964,
+      "total_wave": 5.106057692307692
+    },
+    "ranged+sharp_tooth": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 151.26970100080948,
+      "total_wave": 6.735359457671958
+    },
+    "ranged+shredder": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -16.988037753723216,
+      "total_wave": 1.0
+    },
+    "ranged+shuriken": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -11.294954368919607,
+      "total_wave": 1.0
+    },
+    "ranged+shuriken_ii": {
+      "best_wave": 4,
+      "pulls": 1,
+      "total_reward": -46.42872780640217,
+      "total_wave": 3.0
+    },
+    "ranged+slingshot": {
+      "best_wave": 10,
+      "pulls": 7,
+      "total_reward": 1020.7063094542519,
+      "total_wave": 59.61289256719707
+    },
+    "ranged+slingshot_ii": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 514.9546699333894,
+      "total_wave": 22.476002301105183
+    },
+    "ranged+small_magazine": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 501.2537696175478,
+      "total_wave": 6.824550079281184
+    },
+    "ranged+snowball": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 218.9770084860744,
+      "total_wave": 6.721808712121212
+    },
+    "ranged+stick": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 384.470679540462,
+      "total_wave": 9.0
+    },
+    "ranged+stick_ii": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 161.42763846319744,
+      "total_wave": 5.219387065637065
+    },
+    "ranged+turret": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 23.573507204044763,
+      "total_wave": 1.0
+    },
+    "ranged+weapon_brick_2": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 218.9770084860744,
+      "total_wave": 1.0
+    },
+    "ranged+weapon_cacti_club_1": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 365.75444127286005,
+      "total_wave": 14.485282713361745
+    },
+    "ranged+weapon_cacti_club_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 123.130592494974,
+      "total_wave": 3.375
+    },
+    "ranged+weapon_crossbow_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 82.65364148339177,
+      "total_wave": 1.0
+    },
+    "ranged+weapon_crossbow_2": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 281.09172380154223,
+      "total_wave": 1.0
+    },
+    "ranged+weapon_dagger_1": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 384.470679540462,
+      "total_wave": 4.0
+    },
+    "ranged+weapon_double_barrel_shotgun_1": {
+      "best_wave": 9,
+      "pulls": 3,
+      "total_reward": 161.12000708401033,
+      "total_wave": 10.815
+    },
+    "ranged+weapon_fist_1": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 123.130592494974,
+      "total_wave": 5.393750000000001
+    },
+    "ranged+weapon_ghost_flint_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 16.248858148807802,
+      "total_wave": 3.2975806451612906
+    },
+    "ranged+weapon_ghost_scepter_1": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 179.411288545817,
+      "total_wave": 13.189926226851853
+    },
+    "ranged+weapon_hand_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 78.64428550521265,
+      "total_wave": 3.375
+    },
+    "ranged+weapon_harpoon_gun_2": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 81.84347687708325,
+      "total_wave": 1.0
+    },
+    "ranged+weapon_javelin_1": {
+      "best_wave": 13,
+      "pulls": 11,
+      "total_reward": 2611.6865326817774,
+      "total_wave": 62.88399712723465
+    },
+    "ranged+weapon_javelin_2": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 74.14218056453312,
+      "total_wave": 7.0
+    },
+    "ranged+weapon_knife_1": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 277.39981416116893,
+      "total_wave": 14.08574921875
+    },
+    "ranged+weapon_laser_gun_1": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 261.0935694438521,
+      "total_wave": 4.375
+    },
+    "ranged+weapon_laser_gun_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 151.26970100080948,
+      "total_wave": 5.092797619047619
+    },
+    "ranged+weapon_lute_1": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 195.29111033234025,
+      "total_wave": 4.277749999999999
+    },
+    "ranged+weapon_medical_gun_1": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 502.3669258160528,
+      "total_wave": 28.88014193868014
+    },
+    "ranged+weapon_pistol_1": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 491.1255282499747,
+      "total_wave": 21.576905080213905
+    },
+    "ranged+weapon_pistol_2": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 66.18530230636463,
+      "total_wave": 3.375
+    },
+    "ranged+weapon_plank_1": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 384.470679540462,
+      "total_wave": 10.0
+    },
+    "ranged+weapon_pruner_1": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 384.470679540462,
+      "total_wave": 5.0
+    },
+    "ranged+weapon_revolver_1": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 379.89705802795237,
+      "total_wave": 9.0
+    },
+    "ranged+weapon_revolver_2": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 481.22832660288725,
+      "total_wave": 12.705087500000001
+    },
+    "ranged+weapon_rock_1": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 218.9770084860744,
+      "total_wave": 8.23853740530303
+    },
+    "ranged+weapon_rock_2": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 101.42689567255964,
+      "total_wave": 5.106057692307692
+    },
+    "ranged+weapon_scissors_1": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 384.470679540462,
+      "total_wave": 8.0
+    },
+    "ranged+weapon_sharp_tooth_1": {
+      "best_wave": 13,
+      "pulls": 6,
+      "total_reward": 1140.65824881798,
+      "total_wave": 36.099000747354495
+    },
+    "ranged+weapon_shredder_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 84.49693996207832,
+      "total_wave": 3.375
+    },
+    "ranged+weapon_shuriken_1": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 185.65552023943116,
+      "total_wave": 6.75
+    },
+    "ranged+weapon_shuriken_2": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 384.470679540462,
+      "total_wave": 3.0
+    },
+    "ranged+weapon_slingshot_1": {
+      "best_wave": 10,
+      "pulls": 9,
+      "total_reward": 1356.534616288507,
+      "total_wave": 70.24111281146
+    },
+    "ranged+weapon_slingshot_2": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 816.7717079904596,
+      "total_wave": 17.215724288810375
+    },
+    "ranged+weapon_smg_1": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 129.93737701351967,
+      "total_wave": 10.064568115942029
+    },
+    "ranged+weapon_smg_2": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 220.16204581600556,
+      "total_wave": 8.506487432280656
+    },
+    "ranged+weapon_spear_1": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 270.87338998680013,
+      "total_wave": 9.521749012768389
+    },
+    "ranged+weapon_spear_2": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 213.8157627614831,
+      "total_wave": 8.1096875
+    },
+    "ranged+weapon_stick_1": {
+      "best_wave": 13,
+      "pulls": 5,
+      "total_reward": 970.0859104652567,
+      "total_wave": 28.63184066008283
+    },
+    "ranged+weapon_stick_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 282.14128247664206,
+      "total_wave": 17.708636088089968
+    },
+    "ranged+weapon_torch_1": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": -4.573621512509652,
+      "total_wave": 4.0
+    },
+    "ranged+weird_ghost": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 624.586287239702,
+      "total_wave": 16.65410548941799
+    }
+  },
+  "char_weapon": {
+    "character_builder+weapon_double_barrel_shotgun_1": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 96.75764706242522,
+      "total_wave": 9.0
+    },
+    "character_captain+weapon_ghost_axe_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -18.093751761919485,
+      "total_wave": 2.0
+    },
+    "character_captain+weapon_javelin_1": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": -4.573621512509652,
+      "total_wave": 5.0
+    },
+    "character_chunky+weapon_pruner_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -18.265538561745643,
+      "total_wave": 2.0
+    },
+    "character_chunky+weapon_stick_1": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": 15.50918948291504,
+      "total_wave": 5.0
+    },
+    "character_crazy+weapon_sharp_tooth_1": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 73.45313215810565,
+      "total_wave": 8.0
+    },
+    "character_diver+weapon_shuriken_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -11.294954368919607,
+      "total_wave": 2.0
+    },
+    "character_explorer+weapon_hiking_stick_1": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": 27.408584195058005,
+      "total_wave": 6.0
+    },
+    "character_fisherman+weapon_javelin_1": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": 7.253349041561437,
+      "total_wave": 5.0
+    },
+    "character_fisherman+weapon_plank_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -22.830054165234348,
+      "total_wave": 2.0
+    },
+    "character_gladiator+weapon_cacti_club_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -8.503148620775072,
+      "total_wave": 2.0
+    },
+    "character_hiker+weapon_dagger_1": {
+      "best_wave": 1,
+      "pulls": 1,
+      "total_reward": -39.571565686269565,
+      "total_wave": 1.0
+    },
+    "character_hiker+weapon_fist_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 38.60725588770431,
+      "total_wave": 7.0
+    },
+    "character_hiker+weapon_hand_1": {
+      "best_wave": 3,
+      "pulls": 1,
+      "total_reward": -8.404260002485515,
+      "total_wave": 3.0
+    },
+    "character_hiker+weapon_lute_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -47.81215249944701,
+      "total_wave": 2.0
+    },
+    "character_hiker+weapon_pistol_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 74.14218056453312,
+      "total_wave": 7.0
+    },
+    "character_lucky+weapon_stick_1": {
+      "best_wave": 4,
+      "pulls": 1,
+      "total_reward": -1.397189151668778,
+      "total_wave": 4.0
+    },
+    "character_mage+weapon_torch_1": {
+      "best_wave": 3,
+      "pulls": 1,
+      "total_reward": -12.987282031334892,
+      "total_wave": 3.0
+    },
+    "character_mutant+weapon_wand_1": {
+      "best_wave": 3,
+      "pulls": 1,
+      "total_reward": -2.0180063049695733,
+      "total_wave": 3.0
+    },
+    "character_old+weapon_wrench_1": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 78.41660491427875,
+      "total_wave": 8.0
+    },
+    "character_pacifist+weapon_hand_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -10.597034327378037,
+      "total_wave": 2.0
+    },
+    "character_renegade+weapon_crossbow_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -12.63541615076214,
+      "total_wave": 2.0
+    },
+    "character_renegade+weapon_icicle_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -13.588771752389183,
+      "total_wave": 2.0
+    },
+    "character_renegade+weapon_pistol_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -16.988037753723216,
+      "total_wave": 2.0
+    },
+    "character_renegade+weapon_shredder_1": {
+      "best_wave": 3,
+      "pulls": 1,
+      "total_reward": -9.779820542948022,
+      "total_wave": 3.0
+    },
+    "character_renegade+weapon_taser_1": {
+      "best_wave": 3,
+      "pulls": 1,
+      "total_reward": -11.833830798372771,
+      "total_wave": 3.0
+    },
+    "character_sailor+weapon_blunderbuss_2": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -7.596163061329635,
+      "total_wave": 2.0
+    },
+    "character_saver+weapon_pistol_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -17.767218703195795,
+      "total_wave": 2.0
+    },
+    "character_sick+weapon_medical_gun_1": {
+      "best_wave": 1,
+      "pulls": 1,
+      "total_reward": -49.71462393950333,
+      "total_wave": 1.0
+    },
+    "character_sick+weapon_slingshot_1": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 48.09390013643643,
+      "total_wave": 8.0
+    },
+    "character_well_rounded+weapon_wand_1": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": 8.195837240174848,
+      "total_wave": 6.0
+    },
+    "character_wildling+weapon_cacti_club_1": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 615.6264188489974,
+      "total_wave": 40.0
+    },
+    "character_wildling+weapon_javelin_1": {
+      "best_wave": 14,
+      "pulls": 140,
+      "total_reward": 23537.27202849687,
+      "total_wave": 1221.0
+    },
+    "character_wildling+weapon_rock_1": {
+      "best_wave": 12,
+      "pulls": 17,
+      "total_reward": 1982.4036634756587,
+      "total_wave": 139.0
+    },
+    "character_wildling+weapon_sharp_tooth_1": {
+      "best_wave": 10,
+      "pulls": 8,
+      "total_reward": 1173.7403285486814,
+      "total_wave": 63.0
+    },
+    "character_wildling+weapon_slingshot_1": {
+      "best_wave": 10,
+      "pulls": 9,
+      "total_reward": 1390.284193029154,
+      "total_wave": 72.0
+    },
+    "character_wildling+weapon_spear_1": {
+      "best_wave": 10,
+      "pulls": 8,
+      "total_reward": 1047.2331166981367,
+      "total_wave": 59.0
+    },
+    "character_wildling+weapon_stick_1": {
+      "best_wave": 11,
+      "pulls": 9,
+      "total_reward": 90.68881472229492,
+      "total_wave": 67.0
+    },
+    "character_wildling+weapon_torch_1": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 601.9762398005228,
+      "total_wave": 40.0
+    }
+  },
+  "character": {
+    "character_brawler": {
+      "best_wave": 4,
+      "pulls": 3,
+      "total_reward": 59.171030548398576,
+      "total_wave": 10.0
+    },
+    "character_builder": {
+      "best_wave": 9,
+      "pulls": 7,
+      "total_reward": 330.14527745619876,
+      "total_wave": 34.0
+    },
+    "character_captain": {
+      "best_wave": 5,
+      "pulls": 3,
+      "total_reward": -20.097373274429174,
+      "total_wave": 9.0
+    },
+    "character_chunky": {
+      "best_wave": 5,
+      "pulls": 4,
+      "total_reward": 7.407898030269287,
+      "total_wave": 12.0
+    },
+    "character_crazy": {
+      "best_wave": 8,
+      "pulls": 5,
+      "total_reward": 187.29042819540211,
+      "total_wave": 23.0
+    },
+    "character_creature": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -3.495555555555551,
+      "total_wave": 2.0
+    },
+    "character_curious": {
+      "best_wave": 3,
+      "pulls": 3,
+      "total_reward": 29.861964285714013,
+      "total_wave": 7.0
+    },
+    "character_diver": {
+      "best_wave": 3,
+      "pulls": 2,
+      "total_reward": 11.12701532804997,
+      "total_wave": 5.0
+    },
+    "character_explorer": {
+      "best_wave": 6,
+      "pulls": 2,
+      "total_reward": 22.228584195058005,
+      "total_wave": 7.0
+    },
+    "character_fisherman": {
+      "best_wave": 5,
+      "pulls": 2,
+      "total_reward": -15.57670512367291,
+      "total_wave": 7.0
+    },
+    "character_generalist": {
+      "best_wave": 2,
+      "pulls": 2,
+      "total_reward": 13.835324675324532,
+      "total_wave": 4.0
+    },
+    "character_gladiator": {
+      "best_wave": 2,
+      "pulls": 2,
+      "total_reward": -13.00314862077507,
+      "total_wave": 3.0
+    },
+    "character_glutton": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": 2.3163636363635867,
+      "total_wave": 2.0
+    },
+    "character_golem": {
+      "best_wave": 7,
+      "pulls": 26,
+      "total_reward": 858.2163410521979,
+      "total_wave": 118.0
+    },
+    "character_hiker": {
+      "best_wave": 7,
+      "pulls": 6,
+      "total_reward": 36.37964008221694,
+      "total_wave": 24.0
+    },
+    "character_loud": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": 2.264545454545404,
+      "total_wave": 2.0
+    },
+    "character_lucky": {
+      "best_wave": 4,
+      "pulls": 5,
+      "total_reward": 75.12978054530083,
+      "total_wave": 18.0
+    },
+    "character_mage": {
+      "best_wave": 3,
+      "pulls": 2,
+      "total_reward": -10.678393142446055,
+      "total_wave": 5.0
+    },
+    "character_multitasker": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": 3.6636363636363036,
+      "total_wave": 2.0
+    },
+    "character_mutant": {
+      "best_wave": 3,
+      "pulls": 2,
+      "total_reward": 1.6295694526061246,
+      "total_wave": 5.0
+    },
+    "character_old": {
+      "best_wave": 8,
+      "pulls": 4,
+      "total_reward": 136.23822329589694,
+      "total_wave": 17.0
+    },
+    "character_pacifist": {
+      "best_wave": 2,
+      "pulls": 2,
+      "total_reward": -1.2288525091962867,
+      "total_wave": 4.0
+    },
+    "character_ranger": {
+      "best_wave": 3,
+      "pulls": 2,
+      "total_reward": 20.65845238095219,
+      "total_wave": 5.0
+    },
+    "character_renegade": {
+      "best_wave": 4,
+      "pulls": 6,
+      "total_reward": -35.976209166027225,
+      "total_wave": 16.0
+    },
+    "character_sailor": {
+      "best_wave": 2,
+      "pulls": 4,
+      "total_reward": -7.107072152238839,
+      "total_wave": 7.0
+    },
+    "character_saver": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -17.767218703195795,
+      "total_wave": 2.0
+    },
+    "character_sick": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": -1.6207238030669018,
+      "total_wave": 9.0
+    },
+    "character_vagabond": {
+      "best_wave": 4,
+      "pulls": 2,
+      "total_reward": 35.43502776793146,
+      "total_wave": 6.0
+    },
+    "character_well_rounded": {
+      "best_wave": 6,
+      "pulls": 3,
+      "total_reward": 25.81896073518663,
+      "total_wave": 11.0
+    },
+    "character_wildling": {
+      "best_wave": 14,
+      "pulls": 196,
+      "total_reward": 27870.268052172672,
+      "total_wave": 1614.0
+    }
+  },
+  "crate_choice": {
+    "recycle_broken_mouth": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 123.604942963349,
+      "total_wave": 7.045465277777778
+    },
+    "recycle_item_name": {
+      "best_wave": 13,
+      "pulls": 37,
+      "total_reward": 7455.234877540872,
+      "total_wave": 211.14591661469578
+    },
+    "take_item_name": {
+      "best_wave": 13,
+      "pulls": 48,
+      "total_reward": 8518.33110196461,
+      "total_wave": 289.69964565883
+    }
+  },
+  "shop_item": {
+    "acid": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 432.4960749789251,
+      "total_wave": 2.0
+    },
+    "adrenaline": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 362.71190452256457,
+      "total_wave": 3.375
+    },
+    "alien_eyes": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 228.7115720887099,
+      "total_wave": 1.0
+    },
+    "alien_magic": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 84.35160136198272,
+      "total_wave": 3.029054054054054
+    },
+    "alien_tongue": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 496.35990600657647,
+      "total_wave": 10.054474286786787
+    },
+    "alien_worm": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 667.8849399047579,
+      "total_wave": 7.690291214500116
+    },
+    "anchor_ii": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 202.4198485550579,
+      "total_wave": 1.0
+    },
+    "baby_elephant": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 642.7941664824027,
+      "total_wave": 11.17894310515873
+    },
+    "baby_gecko": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 831.5882424882417,
+      "total_wave": 16.924248877583977
+    },
+    "baby_squid": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 123.130592494974,
+      "total_wave": 1.0
+    },
+    "banner": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 188.53010591374118,
+      "total_wave": 3.3083333333333336
+    },
+    "barricade": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 104.18906837356403,
+      "total_wave": 1.0
+    },
+    "bat": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 308.90953379096015,
+      "total_wave": 4.679940476190476
+    },
+    "beanie": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 869.7194301873708,
+      "total_wave": 16.192195990566038
+    },
+    "black_belt": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 317.36999796561065,
+      "total_wave": 3.375
+    },
+    "black_flag": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 210.82936492912717,
+      "total_wave": 1.0
+    },
+    "blood_leech": {
+      "best_wave": 12,
+      "pulls": 5,
+      "total_reward": 965.0483862116959,
+      "total_wave": 23.131452270074696
+    },
+    "boiling_water": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 211.10106395169117,
+      "total_wave": 2.678225806451613
+    },
+    "book": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 200.2588579432067,
+      "total_wave": 6.784631944444444
+    },
+    "brick": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": -4.940048214300813,
+      "total_wave": 14.555039148351648
+    },
+    "brick_ii": {
+      "best_wave": 9,
+      "pulls": 3,
+      "total_reward": 434.34684132610823,
+      "total_wave": 21.65250758587873
+    },
+    "broken_mouth": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 697.9792489517581,
+      "total_wave": 7.266249999999999
+    },
+    "butterfly": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 248.59757387266313,
+      "total_wave": 3.1305555555555555
+    },
+    "cacti_club": {
+      "best_wave": 12,
+      "pulls": 23,
+      "total_reward": 3335.560312381747,
+      "total_wave": 194.63490121767205
+    },
+    "cacti_club_ii": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 394.75269694938663,
+      "total_wave": 19.047786351601925
+    },
+    "cake": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 124.5404785293486,
+      "total_wave": 3.0220588235294117
+    },
+    "campfire": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 444.41038469181285,
+      "total_wave": 6.613414634146341
+    },
+    "candle": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 203.39955858556436,
+      "total_wave": 4.0
+    },
+    "chameleon": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 262.73154701233216,
+      "total_wave": 4.584740990990991
+    },
+    "charcoal": {
+      "best_wave": 14,
+      "pulls": 4,
+      "total_reward": 1392.5303552277146,
+      "total_wave": 28.758422273724086
+    },
+    "circular_saw_ii": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 86.6075068442043,
+      "total_wave": 7.074657196969698
+    },
+    "claw_tree": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 242.74309932186705,
+      "total_wave": 5.93375
+    },
+    "clockwork_wasp": {
+      "best_wave": 14,
+      "pulls": 1,
+      "total_reward": 479.7758908158911,
+      "total_wave": 3.0
+    },
+    "coffee": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 300.58630903564045,
+      "total_wave": 5.8149999999999995
+    },
+    "cog": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 105.09736920883063,
+      "total_wave": 1.0
+    },
+    "coral": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 311.88012890026664,
+      "total_wave": 4.375
+    },
+    "corrupted_shard": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 779.6620965375777,
+      "total_wave": 10.4790293613274
+    },
+    "coupon": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 380.67634932539545,
+      "total_wave": 4.93047525439408
+    },
+    "crossbow": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 101.42689567255964,
+      "total_wave": 6.865149038461539
+    },
+    "crossbow_ii": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 161.42763846319744,
+      "total_wave": 8.44225715492278
+    },
+    "crown": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 186.13728312740696,
+      "total_wave": 6.81716450258398
+    },
+    "cute_monkey": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 144.45249394109274,
+      "total_wave": 1.0
+    },
+    "cyberball": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 240.2215254651425,
+      "total_wave": 4.685142931392932
+    },
+    "cyclops_worm": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 554.3988430099399,
+      "total_wave": 7.220897046289012
+    },
+    "defective_steroids": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 384.8632045707591,
+      "total_wave": 10.64965467575188
+    },
+    "double_barrel_shotgun": {
+      "best_wave": 9,
+      "pulls": 3,
+      "total_reward": 252.7433045040416,
+      "total_wave": 20.90536966284083
+    },
+    "duct_tape": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 101.83294864146468,
+      "total_wave": 3.0
+    },
+    "dynamite": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 218.9770084860744,
+      "total_wave": 3.375
+    },
+    "energy_bracelet": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 233.58101976268568,
+      "total_wave": 3.375
+    },
+    "explosive_turret": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 222.58925510081696,
+      "total_wave": 1.0
+    },
+    "eyes_surgery": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 121.29142242015375,
+      "total_wave": 1.0
+    },
+    "feather": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 492.71954401788395,
+      "total_wave": 8.691460027100272
+    },
+    "fertilizer": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 141.51596904094677,
+      "total_wave": 1.0
+    },
+    "fish_hook": {
+      "best_wave": 14,
+      "pulls": 3,
+      "total_reward": 819.486177824184,
+      "total_wave": 16.375
+    },
+    "fist": {
+      "best_wave": 7,
+      "pulls": 3,
+      "total_reward": 101.03549938131883,
+      "total_wave": 11.868416666666667
+    },
+    "fist_ii": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 103.62454675027142,
+      "total_wave": 1.0
+    },
+    "fuel_tank": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 299.7828356392975,
+      "total_wave": 4.225
+    },
+    "gentle_alien": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 724.3582622114327,
+      "total_wave": 8.75
+    },
+    "ghost_axe": {
+      "best_wave": 8,
+      "pulls": 4,
+      "total_reward": 453.98591986933616,
+      "total_wave": 31.539205321785996
+    },
+    "ghost_axe_ii": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 242.4761764988981,
+      "total_wave": 5.025416666666667
+    },
+    "ghost_flint": {
+      "best_wave": 7,
+      "pulls": 3,
+      "total_reward": -12.568487811506401,
+      "total_wave": 18.61847313179348
+    },
+    "ghost_flint_ii": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 232.60134917744276,
+      "total_wave": 12.39375
+    },
+    "ghost_scepter": {
+      "best_wave": 4,
+      "pulls": 1,
+      "total_reward": -46.42872780640217,
+      "total_wave": 5.0
+    },
+    "glass_cannon": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 389.0875553571959,
+      "total_wave": 10.27775
+    },
+    "glasses": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 369.4544281579456,
+      "total_wave": 2.0
+    },
+    "goat_skull": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 200.2588579432067,
+      "total_wave": 1.0
+    },
+    "goldfish": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 312.65607088799226,
+      "total_wave": 1.0
+    },
+    "gummy_berserker": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 188.53010591374118,
+      "total_wave": 1.0
+    },
+    "hand": {
+      "best_wave": 8,
+      "pulls": 5,
+      "total_reward": 232.13105526331236,
+      "total_wave": 22.11
+    },
+    "hand_ii": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 305.71614280814305,
+      "total_wave": 10.35384116559294
+    },
+    "handcuffs": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 211.10106395169117,
+      "total_wave": 4.3748252688172045
+    },
+    "head_injury": {
+      "best_wave": 12,
+      "pulls": 3,
+      "total_reward": 885.517019457352,
+      "total_wave": 15.227223820120274
+    },
+    "hedgehog": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 393.5242466176481,
+      "total_wave": 7.260714285714286
+    },
+    "helmet": {
+      "best_wave": 12,
+      "pulls": 5,
+      "total_reward": 862.7687888157396,
+      "total_wave": 22.792654664684655
+    },
+    "hiking_pole": {
+      "best_wave": 10,
+      "pulls": 11,
+      "total_reward": 1134.5601363564724,
+      "total_wave": 86.58662728983799
+    },
+    "hiking_pole_ii": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": -60.71528774007725,
+      "total_wave": 3.0
+    },
+    "ice_cube": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 202.02999346663515,
+      "total_wave": 6.0673076923076925
+    },
+    "icicle": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 144.6925830070379,
+      "total_wave": 5.33
+    },
+    "injection": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 84.49693996207832,
+      "total_wave": 1.0
+    },
+    "item_acid": {
+      "best_wave": 11,
+      "pulls": 7,
+      "total_reward": 1634.7407067410693,
+      "total_wave": 24.72202075866292
+    },
+    "item_adrenaline": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 362.71190452256457,
+      "total_wave": 3.375
+    },
+    "item_alien_baby": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 388.66721248323284,
+      "total_wave": 1.0
+    },
+    "item_alien_eyes": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 834.0676565934765,
+      "total_wave": 18.80992109375
+    },
+    "item_alien_magic": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 193.97705437057692,
+      "total_wave": 6.044054054054055
+    },
+    "item_alien_tongue": {
+      "best_wave": 13,
+      "pulls": 17,
+      "total_reward": 2880.904349861423,
+      "total_wave": 86.90295423632823
+    },
+    "item_alien_worm": {
+      "best_wave": 14,
+      "pulls": 24,
+      "total_reward": 5080.6215956045835,
+      "total_wave": 118.33811469523181
+    },
+    "item_alloy": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": 60.859882175049734,
+      "total_wave": 3.375
+    },
+    "item_baby_elephant": {
+      "best_wave": 13,
+      "pulls": 10,
+      "total_reward": 1834.1581946852846,
+      "total_wave": 45.167211920024414
+    },
+    "item_baby_gecko": {
+      "best_wave": 12,
+      "pulls": 13,
+      "total_reward": 2430.8239688759572,
+      "total_wave": 61.1454686371737
+    },
+    "item_baby_squid": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 435.78666338296625,
+      "total_wave": 4.353947368421053
+    },
+    "item_bag": {
+      "best_wave": 13,
+      "pulls": 21,
+      "total_reward": 3653.6597648774914,
+      "total_wave": 140.20222628762136
+    },
+    "item_bait": {
+      "best_wave": 12,
+      "pulls": 8,
+      "total_reward": 1393.3480683952887,
+      "total_wave": 22.164914008755474
+    },
+    "item_ball_and_chain": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 108.34045158308538,
+      "total_wave": 7.0
+    },
+    "item_bandana": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 222.58925510081696,
+      "total_wave": 3.2633720930232557
+    },
+    "item_banner": {
+      "best_wave": 11,
+      "pulls": 8,
+      "total_reward": 1180.742348487683,
+      "total_wave": 33.882278413762116
+    },
+    "item_barricade": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 151.26970100080948,
+      "total_wave": 1.0
+    },
+    "item_bat": {
+      "best_wave": 14,
+      "pulls": 13,
+      "total_reward": 2481.5472577565943,
+      "total_wave": 78.98273396454658
+    },
+    "item_beanie": {
+      "best_wave": 12,
+      "pulls": 20,
+      "total_reward": 2875.9581649118445,
+      "total_wave": 95.32964166614074
+    },
+    "item_black_belt": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 240.81045711202307,
+      "total_wave": 8.76875
+    },
+    "item_blindfold": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 771.221465398283,
+      "total_wave": 11.263372093023255
+    },
+    "item_blood_donation": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 217.90949621791785,
+      "total_wave": 5.0
+    },
+    "item_blood_leech": {
+      "best_wave": 13,
+      "pulls": 7,
+      "total_reward": 1223.5097788224061,
+      "total_wave": 21.16070388712165
+    },
+    "item_boiling_water": {
+      "best_wave": 11,
+      "pulls": 9,
+      "total_reward": 1895.8429982348925,
+      "total_wave": 45.058746877744376
+    },
+    "item_bone_dice": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 681.0487284259755,
+      "total_wave": 10.474441271551724
+    },
+    "item_book": {
+      "best_wave": 11,
+      "pulls": 12,
+      "total_reward": 2015.8331067812437,
+      "total_wave": 53.69779582930507
+    },
+    "item_boxing_glove": {
+      "best_wave": 10,
+      "pulls": 12,
+      "total_reward": 2327.8736859272376,
+      "total_wave": 60.547912619038414
+    },
+    "item_broken_mouth": {
+      "best_wave": 10,
+      "pulls": 14,
+      "total_reward": 1920.123202427542,
+      "total_wave": 62.93212794332463
+    },
+    "item_butterfly": {
+      "best_wave": 13,
+      "pulls": 12,
+      "total_reward": 2745.849183904528,
+      "total_wave": 63.0205326090393
+    },
+    "item_cake": {
+      "best_wave": 14,
+      "pulls": 10,
+      "total_reward": 1909.036604192723,
+      "total_wave": 60.846558344929676
+    },
+    "item_campfire": {
+      "best_wave": 14,
+      "pulls": 10,
+      "total_reward": 2893.718616622737,
+      "total_wave": 53.13781825222593
+    },
+    "item_candle": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 477.1158731106837,
+      "total_wave": 5.0
+    },
+    "item_chameleon": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 242.99552812704832,
+      "total_wave": 1.0
+    },
+    "item_charcoal": {
+      "best_wave": 14,
+      "pulls": 15,
+      "total_reward": 2775.9683589682054,
+      "total_wave": 91.86723301788845
+    },
+    "item_claw_tree": {
+      "best_wave": 13,
+      "pulls": 21,
+      "total_reward": 3877.0755555227433,
+      "total_wave": 118.76418975432347
+    },
+    "item_clockwork_wasp": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 857.0793647024278,
+      "total_wave": 19.71985504926085
+    },
+    "item_clover": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 161.44125399165966,
+      "total_wave": 5.024519230769231
+    },
+    "item_coffee": {
+      "best_wave": 12,
+      "pulls": 9,
+      "total_reward": 1725.6487136048813,
+      "total_wave": 35.122952550074885
+    },
+    "item_cog": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 242.4761764988981,
+      "total_wave": 1.0
+    },
+    "item_coil": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 235.30930160874243,
+      "total_wave": 5.202500000000001
+    },
+    "item_coral": {
+      "best_wave": 13,
+      "pulls": 11,
+      "total_reward": 1800.9831528616871,
+      "total_wave": 48.37715761824276
+    },
+    "item_corrupted_shard": {
+      "best_wave": 14,
+      "pulls": 23,
+      "total_reward": 4304.754722546502,
+      "total_wave": 134.0335301127248
+    },
+    "item_coupon": {
+      "best_wave": 13,
+      "pulls": 15,
+      "total_reward": 2923.511350654261,
+      "total_wave": 69.81783229816747
+    },
+    "item_crown": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 236.6360313853035,
+      "total_wave": 3.375
+    },
+    "item_cute_monkey": {
+      "best_wave": 12,
+      "pulls": 10,
+      "total_reward": 1879.3962464777194,
+      "total_wave": 44.18877354362253
+    },
+    "item_cyberball": {
+      "best_wave": 13,
+      "pulls": 5,
+      "total_reward": 1311.8741584714546,
+      "total_wave": 22.579332966082866
+    },
+    "item_cyclops_worm": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 791.6954072459191,
+      "total_wave": 13.533602216748768
+    },
+    "item_dangerous_bunny": {
+      "best_wave": 13,
+      "pulls": 4,
+      "total_reward": 761.4596964055069,
+      "total_wave": 14.451824596774195
+    },
+    "item_defective_steroids": {
+      "best_wave": 11,
+      "pulls": 21,
+      "total_reward": 3153.395292468626,
+      "total_wave": 133.34416515048522
+    },
+    "item_duct_tape": {
+      "best_wave": 12,
+      "pulls": 16,
+      "total_reward": 2546.0344761007286,
+      "total_wave": 84.44622880383568
+    },
+    "item_dynamite": {
+      "best_wave": 12,
+      "pulls": 12,
+      "total_reward": 2067.079350634437,
+      "total_wave": 56.48650969726041
+    },
+    "item_energy_bracelet": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 941.51401855435,
+      "total_wave": 6.375
+    },
+    "item_eyes_surgery": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 312.3853398216383,
+      "total_wave": 7.059848484848485
+    },
+    "item_feather": {
+      "best_wave": 13,
+      "pulls": 17,
+      "total_reward": 3153.8966565668725,
+      "total_wave": 86.22626156403575
+    },
+    "item_fertilizer": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 574.5022891894162,
+      "total_wave": 10.836153846153847
+    },
+    "item_fish_hook": {
+      "best_wave": 14,
+      "pulls": 3,
+      "total_reward": 975.2829425270281,
+      "total_wave": 13.0
+    },
+    "item_fried_rice": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 551.6502413841556,
+      "total_wave": 2.0
+    },
+    "item_frozen_heart": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 62.980864735756555,
+      "total_wave": 5.0
+    },
+    "item_fuel_tank": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 708.8324229828173,
+      "total_wave": 16.89917025862069
+    },
+    "item_gambling_token": {
+      "best_wave": 14,
+      "pulls": 3,
+      "total_reward": 1060.3192699130775,
+      "total_wave": 11.25375
+    },
+    "item_garden": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 552.983592631948,
+      "total_wave": 13.06633064516129
+    },
+    "item_gentle_alien": {
+      "best_wave": 11,
+      "pulls": 14,
+      "total_reward": 2054.863988756926,
+      "total_wave": 56.80099502761053
+    },
+    "item_glasses": {
+      "best_wave": 14,
+      "pulls": 23,
+      "total_reward": 4148.828996585588,
+      "total_wave": 134.42515309795897
+    },
+    "item_goat_skull": {
+      "best_wave": 14,
+      "pulls": 24,
+      "total_reward": 5394.6673883512,
+      "total_wave": 159.99180745234858
+    },
+    "item_gummy_berserker": {
+      "best_wave": 13,
+      "pulls": 10,
+      "total_reward": 1949.6667721826286,
+      "total_wave": 47.18192746081614
+    },
+    "item_handcuffs": {
+      "best_wave": 12,
+      "pulls": 3,
+      "total_reward": 732.0231763234826,
+      "total_wave": 10.107084375
+    },
+    "item_head_injury": {
+      "best_wave": 12,
+      "pulls": 13,
+      "total_reward": 2262.573201170062,
+      "total_wave": 59.00000866617485
+    },
+    "item_hedgehog": {
+      "best_wave": 10,
+      "pulls": 11,
+      "total_reward": 1295.8872165386033,
+      "total_wave": 46.31888593778202
+    },
+    "item_helmet": {
+      "best_wave": 13,
+      "pulls": 15,
+      "total_reward": 2375.486602438694,
+      "total_wave": 59.01126407148848
+    },
+    "item_honey": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 248.59757387266313,
+      "total_wave": 1.0
+    },
+    "item_ice_cube": {
+      "best_wave": 13,
+      "pulls": 6,
+      "total_reward": 1369.5799621342646,
+      "total_wave": 17.020128198558975
+    },
+    "item_injection": {
+      "best_wave": 13,
+      "pulls": 14,
+      "total_reward": 2060.935075495478,
+      "total_wave": 54.336219588805804
+    },
+    "item_insanity": {
+      "best_wave": 10,
+      "pulls": 7,
+      "total_reward": 961.7269661986516,
+      "total_wave": 27.20919480994152
+    },
+    "item_jerky": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 380.67634932539545,
+      "total_wave": 1.0
+    },
+    "item_knot": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 379.05372333152377,
+      "total_wave": 4.0
+    },
+    "item_landmines": {
+      "best_wave": 12,
+      "pulls": 15,
+      "total_reward": 2758.44392466368,
+      "total_wave": 74.13286506526225
+    },
+    "item_leather_vest": {
+      "best_wave": 13,
+      "pulls": 14,
+      "total_reward": 3036.143064720331,
+      "total_wave": 75.83586339132748
+    },
+    "item_lemonade": {
+      "best_wave": 13,
+      "pulls": 20,
+      "total_reward": 4116.974952482854,
+      "total_wave": 91.79038517243922
+    },
+    "item_lens": {
+      "best_wave": 14,
+      "pulls": 10,
+      "total_reward": 1600.5886959958696,
+      "total_wave": 41.66330138586388
+    },
+    "item_little_frog": {
+      "best_wave": 12,
+      "pulls": 9,
+      "total_reward": 1307.961473848641,
+      "total_wave": 61.79676741447239
+    },
+    "item_little_muscley_dude": {
+      "best_wave": 13,
+      "pulls": 4,
+      "total_reward": 1058.4326765685132,
+      "total_wave": 14.285483870967742
+    },
+    "item_lost_duck": {
+      "best_wave": 13,
+      "pulls": 14,
+      "total_reward": 2629.290956316687,
+      "total_wave": 50.75795716863289
+    },
+    "item_lumberjack_shirt": {
+      "best_wave": 12,
+      "pulls": 14,
+      "total_reward": 1839.8016190864791,
+      "total_wave": 74.80934380560262
+    },
+    "item_mastery": {
+      "best_wave": 13,
+      "pulls": 8,
+      "total_reward": 1459.2619752116784,
+      "total_wave": 37.76961104567848
+    },
+    "item_medal": {
+      "best_wave": 12,
+      "pulls": 7,
+      "total_reward": 1217.8684060911237,
+      "total_wave": 25.69067317317317
+    },
+    "item_metal_detector": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 739.7555881492908,
+      "total_wave": 3.0
+    },
+    "item_metal_plate": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 716.1222680895502,
+      "total_wave": 14.15
+    },
+    "item_mirror": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 161.44125399165966,
+      "total_wave": 1.0
+    },
+    "item_missile": {
+      "best_wave": 14,
+      "pulls": 3,
+      "total_reward": 852.940493880111,
+      "total_wave": 17.058074596774194
+    },
+    "item_mouse": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 850.4604123400356,
+      "total_wave": 7.227631578947369
+    },
+    "item_mushroom": {
+      "best_wave": 11,
+      "pulls": 7,
+      "total_reward": 1249.0443286395869,
+      "total_wave": 23.459879301077912
+    },
+    "item_mutation": {
+      "best_wave": 12,
+      "pulls": 14,
+      "total_reward": 2382.2659878585146,
+      "total_wave": 63.979096565260875
+    },
+    "item_nail": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 457.6336782721287,
+      "total_wave": 6.393750000000001
+    },
+    "item_name": {
+      "best_wave": 13,
+      "pulls": 48,
+      "total_reward": 8518.33110196461,
+      "total_wave": 289.69964565883
+    },
+    "item_peaceful_bee": {
+      "best_wave": 10,
+      "pulls": 9,
+      "total_reward": 1410.0334116129325,
+      "total_wave": 42.75380807640359
+    },
+    "item_pencil": {
+      "best_wave": 13,
+      "pulls": 19,
+      "total_reward": 3076.504599008282,
+      "total_wave": 87.62772044571632
+    },
+    "item_penguin": {
+      "best_wave": 12,
+      "pulls": 13,
+      "total_reward": 1655.7413952938766,
+      "total_wave": 63.81630003708525
+    },
+    "item_piggy_bank": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 914.6169664405732,
+      "total_wave": 13.16481950844854
+    },
+    "item_pile_of_books": {
+      "best_wave": 14,
+      "pulls": 6,
+      "total_reward": 1860.576249856605,
+      "total_wave": 29.416497309945484
+    },
+    "item_plant": {
+      "best_wave": 14,
+      "pulls": 25,
+      "total_reward": 5324.922565552236,
+      "total_wave": 134.06668340038408
+    },
+    "item_pocket_factory": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 572.7021171341426,
+      "total_wave": 6.922469635627531
+    },
+    "item_poisonous_tonic": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 500.56379267276753,
+      "total_wave": 11.343158519721019
+    },
+    "item_power_generator": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 352.1329194393981,
+      "total_wave": 9.075770206766917
+    },
+    "item_propeller_hat": {
+      "best_wave": 13,
+      "pulls": 5,
+      "total_reward": 842.6155443193662,
+      "total_wave": 23.2301324118314
+    },
+    "item_pumpkin": {
+      "best_wave": 13,
+      "pulls": 1,
+      "total_reward": 342.03761162384484,
+      "total_wave": 5.393750000000001
+    },
+    "item_recycling_machine": {
+      "best_wave": 13,
+      "pulls": 5,
+      "total_reward": 840.8529899325026,
+      "total_wave": 18.83010256174395
+    },
+    "item_reinforced_steel": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 369.3705107319729,
+      "total_wave": 9.952777777777778
+    },
+    "item_riposte": {
+      "best_wave": 12,
+      "pulls": 6,
+      "total_reward": 1301.9301486711818,
+      "total_wave": 24.067144260460797
+    },
+    "item_sad_tomato": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 1125.103585217715,
+      "total_wave": 18.181288077820618
+    },
+    "item_saltwater": {
+      "best_wave": 11,
+      "pulls": 7,
+      "total_reward": 1212.3981774865547,
+      "total_wave": 34.64027688379329
+    },
+    "item_scar": {
+      "best_wave": 14,
+      "pulls": 17,
+      "total_reward": 3106.6668314454632,
+      "total_wave": 78.59535576909943
+    },
+    "item_scared_sausage": {
+      "best_wave": 12,
+      "pulls": 7,
+      "total_reward": 922.7444538618201,
+      "total_wave": 22.302211538461542
+    },
+    "item_scope": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 549.6719422372859,
+      "total_wave": 13.0
+    },
+    "item_shackles": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 788.0617398267564,
+      "total_wave": 11.880298631931502
+    },
+    "item_shady_potion": {
+      "best_wave": 14,
+      "pulls": 5,
+      "total_reward": 1444.4946948429001,
+      "total_wave": 12.057775157232705
+    },
+    "item_sharp_bullet": {
+      "best_wave": 14,
+      "pulls": 10,
+      "total_reward": 1601.8319457893538,
+      "total_wave": 40.24595554370372
+    },
+    "item_shmoop": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 835.2882807898606,
+      "total_wave": 9.015
+    },
+    "item_silver_bullet": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 393.75633141187416,
+      "total_wave": 4.296951219512195
+    },
+    "item_small_fish": {
+      "best_wave": 12,
+      "pulls": 7,
+      "total_reward": 1373.9186440083843,
+      "total_wave": 35.40827561617129
+    },
+    "item_small_magazine": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 1257.0504339990448,
+      "total_wave": 24.538049949231834
+    },
+    "item_snake": {
+      "best_wave": 14,
+      "pulls": 7,
+      "total_reward": 1722.4461808295475,
+      "total_wave": 42.81879715931996
+    },
+    "item_snowball": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 682.5693511960874,
+      "total_wave": 19.41756358078858
+    },
+    "item_spyglass": {
+      "best_wave": 11,
+      "pulls": 7,
+      "total_reward": 1249.1015830740732,
+      "total_wave": 28.689571829415687
+    },
+    "item_strange_book": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 491.59310199971145,
+      "total_wave": 4.375
+    },
+    "item_sunglasses": {
+      "best_wave": 13,
+      "pulls": 4,
+      "total_reward": 1086.6845424015778,
+      "total_wave": 15.966004573170732
+    },
+    "item_sunken_bell": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 200.2588579432067,
+      "total_wave": 6.784631944444444
+    },
+    "item_tardigrade": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 353.3008635133619,
+      "total_wave": 3.833823529411765
+    },
+    "item_terrified_onion": {
+      "best_wave": 10,
+      "pulls": 11,
+      "total_reward": 1280.2205990450682,
+      "total_wave": 43.09611620164249
+    },
+    "item_toxic_sludge": {
+      "best_wave": 13,
+      "pulls": 7,
+      "total_reward": 1450.3627094764593,
+      "total_wave": 22.971153846153847
+    },
+    "item_tractor": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 42.17763346027357,
+      "total_wave": 4.0
+    },
+    "item_tree": {
+      "best_wave": 13,
+      "pulls": 16,
+      "total_reward": 3170.3334453433713,
+      "total_wave": 84.901186879405
+    },
+    "item_triangle_of_power": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 491.209731826404,
+      "total_wave": 4.375
+    },
+    "item_turret": {
+      "best_wave": 13,
+      "pulls": 12,
+      "total_reward": 1594.840054522161,
+      "total_wave": 52.03535097704239
+    },
+    "item_turret_flame": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 964.7588800875608,
+      "total_wave": 18.689808467741937
+    },
+    "item_turret_healing": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 940.2617042748623,
+      "total_wave": 19.218327347067863
+    },
+    "item_turret_laser": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 188.53010591374118,
+      "total_wave": 1.0
+    },
+    "item_tyler": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 771.8777120107229,
+      "total_wave": 15.821801107020065
+    },
+    "item_ugly_tooth": {
+      "best_wave": 13,
+      "pulls": 10,
+      "total_reward": 1839.4962469990842,
+      "total_wave": 41.83518727362536
+    },
+    "item_vigilante_ring": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": -32.01738887357047,
+      "total_wave": 3.0
+    },
+    "item_warrior_helmet": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 101.69675031669426,
+      "total_wave": 3.2724358974358974
+    },
+    "item_weird_food": {
+      "best_wave": 12,
+      "pulls": 13,
+      "total_reward": 2512.5925566932115,
+      "total_wave": 59.33618798195084
+    },
+    "item_weird_ghost": {
+      "best_wave": 12,
+      "pulls": 23,
+      "total_reward": 4870.126302510905,
+      "total_wave": 116.31504990655341
+    },
+    "item_wheelbarrow": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 478.8172005014371,
+      "total_wave": 9.500871212121211
+    },
+    "item_whistle": {
+      "best_wave": 13,
+      "pulls": 17,
+      "total_reward": 2575.164500785751,
+      "total_wave": 80.37021351080797
+    },
+    "item_white_flag": {
+      "best_wave": 12,
+      "pulls": 6,
+      "total_reward": 815.2303587631732,
+      "total_wave": 25.314581279809218
+    },
+    "item_wings": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 263.31847288092183,
+      "total_wave": 1.0
+    },
+    "item_wisdom": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 281.09172380154223,
+      "total_wave": 3.3539473684210526
+    },
+    "javelin": {
+      "best_wave": 14,
+      "pulls": 64,
+      "total_reward": 11674.642384679162,
+      "total_wave": 604.3292580253917
+    },
+    "javelin_ii": {
+      "best_wave": 12,
+      "pulls": 7,
+      "total_reward": 1143.0996224510807,
+      "total_wave": 45.7637021693988
+    },
+    "jerky": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 238.50576747334154,
+      "total_wave": 5.25375
+    },
+    "jousting_lance": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": 15.50918948291504,
+      "total_wave": 5.0
+    },
+    "knife": {
+      "best_wave": 8,
+      "pulls": 4,
+      "total_reward": 272.9313021946357,
+      "total_wave": 28.91346782206309
+    },
+    "knife_ii": {
+      "best_wave": 12,
+      "pulls": 2,
+      "total_reward": 331.9189643750186,
+      "total_wave": 18.57331084516989
+    },
+    "landmines": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 141.1943064499411,
+      "total_wave": 2.991
+    },
+    "laser_gun": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 162.94294936878987,
+      "total_wave": 14.25736966284083
+    },
+    "laser_turret": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 173.51997182690357,
+      "total_wave": 1.0
+    },
+    "lemonade": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 151.14841730153293,
+      "total_wave": 1.0
+    },
+    "lens": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 161.42763846319744,
+      "total_wave": 3.2236486486486484
+    },
+    "lightning_shiv": {
+      "best_wave": 7,
+      "pulls": 3,
+      "total_reward": 256.51744844071186,
+      "total_wave": 16.16071739130435
+    },
+    "little_muscley_dude": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 924.5277432671091,
+      "total_wave": 12.677272727272728
+    },
+    "lost_duck": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 259.7464129966166,
+      "total_wave": 3.815
+    },
+    "lumberjack_shirt": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 179.19446802469415,
+      "total_wave": 1.0
+    },
+    "lute": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 209.8011170617253,
+      "total_wave": 15.705310887482083
+    },
+    "lute_ii": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 380.67634932539545,
+      "total_wave": 3.0345744680851063
+    },
+    "mastery": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 173.51997182690357,
+      "total_wave": 5.135019841269841
+    },
+    "medal": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 272.3601962204102,
+      "total_wave": 2.0
+    },
+    "medical_gun": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 170.89982762695834,
+      "total_wave": 16.51567571875
+    },
+    "metal_detector": {
+      "best_wave": 12,
+      "pulls": 3,
+      "total_reward": 829.5920799640716,
+      "total_wave": 8.567158088235294
+    },
+    "metal_plate": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 646.2870145732873,
+      "total_wave": 6.909883720930233
+    },
+    "missile": {
+      "best_wave": 14,
+      "pulls": 2,
+      "total_reward": 698.7528993019655,
+      "total_wave": 9.39375
+    },
+    "mouse": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 420.68849697395945,
+      "total_wave": 3.9898148148148147
+    },
+    "mushroom": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 133.42392937584188,
+      "total_wave": 1.0
+    },
+    "mutation": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 828.7944488853416,
+      "total_wave": 15.874066751102355
+    },
+    "pencil": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 537.0347874060412,
+      "total_wave": 8.180592105263159
+    },
+    "pile_of_books": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 252.42773971664352,
+      "total_wave": 3.9178571428571427
+    },
+    "pistol": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -17.767218703195795,
+      "total_wave": 3.0
+    },
+    "plant": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 775.1258403606453,
+      "total_wave": 15.861999623700054
+    },
+    "plastic_explosive": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 331.46709818909443,
+      "total_wave": 2.9178571428571427
+    },
+    "pocket_factory": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 233.62835899424434,
+      "total_wave": 8.089657390873015
+    },
+    "pruner": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 590.0794324923183,
+      "total_wave": 28.23381697923787
+    },
+    "pruner_ii": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 101.83294864146468,
+      "total_wave": 5.0
+    },
+    "revolver": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": -4.573621512509652,
+      "total_wave": 3.0
+    },
+    "ricochet": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 317.36999796561065,
+      "total_wave": 3.375
+    },
+    "riposte": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 501.8375129065114,
+      "total_wave": 10.0
+    },
+    "rock": {
+      "best_wave": 10,
+      "pulls": 18,
+      "total_reward": 2280.807690746195,
+      "total_wave": 144.85975048917268
+    },
+    "rock_ii": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 507.5117447890252,
+      "total_wave": 18.662472692042414
+    },
+    "scar": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 117.78952781967335,
+      "total_wave": 1.0
+    },
+    "scared_sausage": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 400.29123983181813,
+      "total_wave": 2.8211538461538463
+    },
+    "scissors": {
+      "best_wave": 13,
+      "pulls": 7,
+      "total_reward": 1274.7004996788562,
+      "total_wave": 55.182701647168784
+    },
+    "scissors_ii": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 784.7619193722801,
+      "total_wave": 23.022929924804888
+    },
+    "scope": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 95.95430610558543,
+      "total_wave": 1.0
+    },
+    "screwdriver": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 140.54131249786764,
+      "total_wave": 11.916772222222223
+    },
+    "shady_potion": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 195.16121350548414,
+      "total_wave": 1.0
+    },
+    "sharp_bullet": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 210.82936492912717,
+      "total_wave": 4.787329858379229
+    },
+    "sharp_tooth": {
+      "best_wave": 13,
+      "pulls": 24,
+      "total_reward": 3704.9047154398772,
+      "total_wave": 198.1615496893472
+    },
+    "sharp_tooth_ii": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 983.8747304759437,
+      "total_wave": 35.6771499253125
+    },
+    "shredder": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -16.988037753723216,
+      "total_wave": 1.0
+    },
+    "shuriken": {
+      "best_wave": 7,
+      "pulls": 2,
+      "total_reward": 54.89034793744503,
+      "total_wave": 6.393750000000001
+    },
+    "shuriken_ii": {
+      "best_wave": 4,
+      "pulls": 1,
+      "total_reward": -46.42872780640217,
+      "total_wave": 3.0
+    },
+    "sickle": {
+      "best_wave": 14,
+      "pulls": 5,
+      "total_reward": 657.3975309542712,
+      "total_wave": 35.67840909090909
+    },
+    "sickle_ii": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 343.81060914016166,
+      "total_wave": 17.75257840068725
+    },
+    "silver_bullet": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 104.77489337056912,
+      "total_wave": 1.0
+    },
+    "slingshot": {
+      "best_wave": 10,
+      "pulls": 8,
+      "total_reward": 1182.1339479174494,
+      "total_wave": 60.61289256719707
+    },
+    "slingshot_ii": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 514.9546699333894,
+      "total_wave": 22.476002301105183
+    },
+    "small_magazine": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 777.3966616434755,
+      "total_wave": 12.584073888804992
+    },
+    "snowball": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 412.36451063554745,
+      "total_wave": 7.721808712121212
+    },
+    "spear": {
+      "best_wave": 12,
+      "pulls": 23,
+      "total_reward": 3352.1561061954335,
+      "total_wave": 220.89211263118509
+    },
+    "spear_ii": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 283.4869539389002,
+      "total_wave": 17.0
+    },
+    "spyglass": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 411.4196945777002,
+      "total_wave": 7.879382473966428
+    },
+    "stick": {
+      "best_wave": 13,
+      "pulls": 26,
+      "total_reward": 2848.3367587434805,
+      "total_wave": 216.8217579349861
+    },
+    "stick_ii": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 834.4012220443474,
+      "total_wave": 33.91522429566422
+    },
+    "taser": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 70.92284838851394,
+      "total_wave": 7.1096875
+    },
+    "taser_iii": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": 8.195837240174848,
+      "total_wave": 1.0
+    },
+    "terrified_onion": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 158.34488010005342,
+      "total_wave": 1.0
+    },
+    "thief_dagger": {
+      "best_wave": 7,
+      "pulls": 3,
+      "total_reward": 182.1447678751419,
+      "total_wave": 15.0
+    },
+    "thief_dagger_ii": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 259.78025987881404,
+      "total_wave": 16.199748852449634
+    },
+    "torch": {
+      "best_wave": 10,
+      "pulls": 10,
+      "total_reward": 1167.967382823328,
+      "total_wave": 77.5937246084078
+    },
+    "torch_ii": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 46.56892581727225,
+      "total_wave": 5.0
+    },
+    "toxic_sludge": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 476.41496704960855,
+      "total_wave": 6.821153846153846
+    },
+    "tree": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 140.54795585818223,
+      "total_wave": 4.0
+    },
+    "trident_ii": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 159.35273757787851,
+      "total_wave": 2.985810810810811
+    },
+    "turret": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": -129.66802308792396,
+      "total_wave": 4.0
+    },
+    "ugly_tooth": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 468.3277925795985,
+      "total_wave": 7.327339648664344
+    },
+    "vigilante_ring": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 281.09172380154223,
+      "total_wave": 5.375855263157895
+    },
+    "wand": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": 8.195837240174848,
+      "total_wave": 6.520547654338415
+    },
+    "weapon_anchor_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 111.14689004563974,
+      "total_wave": 1.0
+    },
+    "weapon_brick_1": {
+      "best_wave": 10,
+      "pulls": 10,
+      "total_reward": 847.3464376919903,
+      "total_wave": 60.42937070730819
+    },
+    "weapon_brick_2": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 502.62202096547617,
+      "total_wave": 16.005178571428573
+    },
+    "weapon_cacti_club_1": {
+      "best_wave": 14,
+      "pulls": 28,
+      "total_reward": 4510.656866975804,
+      "total_wave": 243.29717696616962
+    },
+    "weapon_cacti_club_2": {
+      "best_wave": 13,
+      "pulls": 8,
+      "total_reward": 2206.284781755033,
+      "total_wave": 54.30090613104953
+    },
+    "weapon_crossbow_1": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 124.83127494366533,
+      "total_wave": 7.0
+    },
+    "weapon_crossbow_2": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 521.3132492666847,
+      "total_wave": 2.0
+    },
+    "weapon_dagger_1": {
+      "best_wave": 13,
+      "pulls": 8,
+      "total_reward": 868.666811375805,
+      "total_wave": 41.69733882297203
+    },
+    "weapon_dagger_2": {
+      "best_wave": 9,
+      "pulls": 1,
+      "total_reward": 144.45249394109274,
+      "total_wave": 2.833823529411765
+    },
+    "weapon_double_barrel_shotgun_1": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 500.57356015403616,
+      "total_wave": 26.115357341490547
+    },
+    "weapon_fireball_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 117.78952781967335,
+      "total_wave": 1.0
+    },
+    "weapon_fist_1": {
+      "best_wave": 14,
+      "pulls": 10,
+      "total_reward": 1235.7972712633805,
+      "total_wave": 55.171010789133746
+    },
+    "weapon_fist_2": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 187.71190388370826,
+      "total_wave": 8.0
+    },
+    "weapon_flaming_brass_knuckles_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 333.5055628662017,
+      "total_wave": 14.119593344155845
+    },
+    "weapon_ghost_axe_1": {
+      "best_wave": 8,
+      "pulls": 5,
+      "total_reward": 502.1981383857768,
+      "total_wave": 31.69054956896552
+    },
+    "weapon_ghost_axe_2": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 574.868662870743,
+      "total_wave": 12.995586925287355
+    },
+    "weapon_ghost_flint_1": {
+      "best_wave": 9,
+      "pulls": 11,
+      "total_reward": 686.3682166551293,
+      "total_wave": 49.914993045120035
+    },
+    "weapon_ghost_flint_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 232.60134917744276,
+      "total_wave": 12.39375
+    },
+    "weapon_ghost_scepter_1": {
+      "best_wave": 9,
+      "pulls": 6,
+      "total_reward": 575.575280005105,
+      "total_wave": 31.38283802338865
+    },
+    "weapon_hammer_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 123.58654118796491,
+      "total_wave": 1.0
+    },
+    "weapon_hand_1": {
+      "best_wave": 11,
+      "pulls": 11,
+      "total_reward": 1337.2513275983583,
+      "total_wave": 63.79426065064388
+    },
+    "weapon_hand_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 121.80079079037498,
+      "total_wave": 7.0155698529411765
+    },
+    "weapon_harpoon_gun_2": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 81.84347687708325,
+      "total_wave": 1.0
+    },
+    "weapon_hiking_stick_1": {
+      "best_wave": 11,
+      "pulls": 11,
+      "total_reward": 1076.4069979322962,
+      "total_wave": 85.15690073858617
+    },
+    "weapon_hiking_stick_2": {
+      "best_wave": 7,
+      "pulls": 3,
+      "total_reward": 131.99373541025463,
+      "total_wave": 15.050892857142857
+    },
+    "weapon_icicle_1": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 484.9782142914223,
+      "total_wave": 17.624918343173963
+    },
+    "weapon_icicle_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 287.4869157190012,
+      "total_wave": 11.0
+    },
+    "weapon_javelin_1": {
+      "best_wave": 14,
+      "pulls": 123,
+      "total_reward": 21449.955533452343,
+      "total_wave": 1174.8145562283073
+    },
+    "weapon_javelin_2": {
+      "best_wave": 14,
+      "pulls": 13,
+      "total_reward": 2756.001635603475,
+      "total_wave": 71.14357005399634
+    },
+    "weapon_jousting_lance_1": {
+      "best_wave": 7,
+      "pulls": 3,
+      "total_reward": 180.3363968102581,
+      "total_wave": 18.0
+    },
+    "weapon_knife_1": {
+      "best_wave": 14,
+      "pulls": 8,
+      "total_reward": 1138.934724289836,
+      "total_wave": 50.95098094253663
+    },
+    "weapon_knife_2": {
+      "best_wave": 12,
+      "pulls": 4,
+      "total_reward": 621.9060238853747,
+      "total_wave": 21.46362334516989
+    },
+    "weapon_laser_gun_1": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 261.0935694438521,
+      "total_wave": 4.375
+    },
+    "weapon_laser_gun_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 151.26970100080948,
+      "total_wave": 5.092797619047619
+    },
+    "weapon_lightning_shiv_1": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 631.3430387778737,
+      "total_wave": 35.160717391304345
+    },
+    "weapon_lightning_shiv_2": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 262.73154701233216,
+      "total_wave": 1.0
+    },
+    "weapon_lute_1": {
+      "best_wave": 10,
+      "pulls": 8,
+      "total_reward": 774.5130409191223,
+      "total_wave": 47.279313712010854
+    },
+    "weapon_lute_2": {
+      "best_wave": 11,
+      "pulls": 4,
+      "total_reward": 526.3276549916624,
+      "total_wave": 20.35960884308511
+    },
+    "weapon_medical_gun_1": {
+      "best_wave": 10,
+      "pulls": 3,
+      "total_reward": 502.3669258160528,
+      "total_wave": 28.88014193868014
+    },
+    "weapon_medical_gun_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 264.7192934133696,
+      "total_wave": 7.375
+    },
+    "weapon_pistol_1": {
+      "best_wave": 11,
+      "pulls": 7,
+      "total_reward": 784.0635970079306,
+      "total_wave": 40.67835146244041
+    },
+    "weapon_pistol_2": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 170.96019567693375,
+      "total_wave": 8.470267241379311
+    },
+    "weapon_plank_1": {
+      "best_wave": 13,
+      "pulls": 7,
+      "total_reward": 1213.9782217442535,
+      "total_wave": 35.68326166695692
+    },
+    "weapon_plank_2": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 317.36999796561065,
+      "total_wave": 5.117887931034483
+    },
+    "weapon_pruner_1": {
+      "best_wave": 13,
+      "pulls": 13,
+      "total_reward": 1807.1014073813344,
+      "total_wave": 87.70177015255693
+    },
+    "weapon_pruner_2": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 337.1422502502071,
+      "total_wave": 11.947125
+    },
+    "weapon_revolver_1": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 404.7665907337059,
+      "total_wave": 14.0
+    },
+    "weapon_revolver_2": {
+      "best_wave": 13,
+      "pulls": 3,
+      "total_reward": 714.8093463655729,
+      "total_wave": 13.705087500000001
+    },
+    "weapon_rock_1": {
+      "best_wave": 13,
+      "pulls": 37,
+      "total_reward": 4293.020083505744,
+      "total_wave": 270.4460504165174
+    },
+    "weapon_rock_2": {
+      "best_wave": 12,
+      "pulls": 6,
+      "total_reward": 1202.3225278840628,
+      "total_wave": 28.53350056920401
+    },
+    "weapon_scissors_1": {
+      "best_wave": 13,
+      "pulls": 12,
+      "total_reward": 1966.3888940796655,
+      "total_wave": 95.25238291423625
+    },
+    "weapon_scissors_2": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 300.66358041846945,
+      "total_wave": 16.353592641129033
+    },
+    "weapon_screwdriver_1": {
+      "best_wave": 8,
+      "pulls": 6,
+      "total_reward": 437.5953245623263,
+      "total_wave": 33.36609073508281
+    },
+    "weapon_screwdriver_2": {
+      "best_wave": 14,
+      "pulls": 1,
+      "total_reward": 479.7758908158911,
+      "total_wave": 5.0
+    },
+    "weapon_sharp_tooth_1": {
+      "best_wave": 13,
+      "pulls": 50,
+      "total_reward": 8290.33964325021,
+      "total_wave": 455.73696528778913
+    },
+    "weapon_sharp_tooth_2": {
+      "best_wave": 11,
+      "pulls": 8,
+      "total_reward": 1566.312074698184,
+      "total_wave": 39.466130753843046
+    },
+    "weapon_shredder_1": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 171.10444680628262,
+      "total_wave": 4.375
+    },
+    "weapon_shuriken_1": {
+      "best_wave": 10,
+      "pulls": 8,
+      "total_reward": 1013.6499926690299,
+      "total_wave": 43.819163280512
+    },
+    "weapon_shuriken_2": {
+      "best_wave": 14,
+      "pulls": 3,
+      "total_reward": 1082.1560665742709,
+      "total_wave": 18.0
+    },
+    "weapon_sickle_1": {
+      "best_wave": 10,
+      "pulls": 9,
+      "total_reward": 640.1318850618577,
+      "total_wave": 63.689431088493635
+    },
+    "weapon_sickle_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 134.21054977209363,
+      "total_wave": 1.0
+    },
+    "weapon_slingshot_1": {
+      "best_wave": 10,
+      "pulls": 13,
+      "total_reward": 1777.1677232121917,
+      "total_wave": 89.3076824129939
+    },
+    "weapon_slingshot_2": {
+      "best_wave": 13,
+      "pulls": 4,
+      "total_reward": 840.3452151945044,
+      "total_wave": 20.590724288810375
+    },
+    "weapon_smg_1": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 129.93737701351967,
+      "total_wave": 10.064568115942029
+    },
+    "weapon_smg_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 268.255945952442,
+      "total_wave": 9.506487432280656
+    },
+    "weapon_spear_1": {
+      "best_wave": 12,
+      "pulls": 26,
+      "total_reward": 3760.4604958173304,
+      "total_wave": 213.59634015907636
+    },
+    "weapon_spear_2": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 462.9339106246466,
+      "total_wave": 17.926852002583978
+    },
+    "weapon_stick_1": {
+      "best_wave": 13,
+      "pulls": 50,
+      "total_reward": 6754.651253768484,
+      "total_wave": 421.85870623274116
+    },
+    "weapon_stick_2": {
+      "best_wave": 12,
+      "pulls": 10,
+      "total_reward": 1447.8872578586156,
+      "total_wave": 58.75377865394143
+    },
+    "weapon_taser_1": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 810.6666975989019,
+      "total_wave": 38.10862807548696
+    },
+    "weapon_torch_1": {
+      "best_wave": 14,
+      "pulls": 27,
+      "total_reward": 3867.133781359731,
+      "total_wave": 213.83848219494885
+    },
+    "weapon_torch_2": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 435.421554238684,
+      "total_wave": 26.048094116023425
+    },
+    "weapon_trident_2": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 253.26103937546895,
+      "total_wave": 2.0
+    },
+    "weapon_wand_1": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 89.38925247452279,
+      "total_wave": 1.0
+    },
+    "weapon_wand_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 141.1943064499411,
+      "total_wave": 1.0
+    },
+    "weapon_wrench_1": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 704.889393785331,
+      "total_wave": 45.03005905766439
+    },
+    "weapon_wrench_2": {
+      "best_wave": 13,
+      "pulls": 4,
+      "total_reward": 662.7070998216615,
+      "total_wave": 27.105587177482356
+    },
+    "weird_food": {
+      "best_wave": 11,
+      "pulls": 2,
+      "total_reward": 414.82616865151897,
+      "total_wave": 9.0
+    },
+    "weird_ghost": {
+      "best_wave": 12,
+      "pulls": 5,
+      "total_reward": 1149.5562508690375,
+      "total_wave": 20.6798097147701
+    },
+    "white_flag": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 238.50576747334154,
+      "total_wave": 3.2102941176470585
+    },
+    "wings": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 79.79885879287907,
+      "total_wave": 1.0
+    },
+    "wrench": {
+      "best_wave": 5,
+      "pulls": 1,
+      "total_reward": -4.573621512509652,
+      "total_wave": 6.0
+    },
+    "wrench_ii": {
+      "best_wave": 7,
+      "pulls": 1,
+      "total_reward": 103.62454675027142,
+      "total_wave": 5.218892857142857
+    }
+  },
+  "upgrade": {
+    "back": {
+      "best_wave": 13,
+      "pulls": 64,
+      "total_reward": 7562.486220496554,
+      "total_wave": 411.2182716131925
+    },
+    "back_ii": {
+      "best_wave": 13,
+      "pulls": 18,
+      "total_reward": 3341.4628434407455,
+      "total_wave": 115.66488654908505
+    },
+    "back_iii": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 1040.0530560096192,
+      "total_wave": 21.91184210526316
+    },
+    "brain": {
+      "best_wave": 7,
+      "pulls": 4,
+      "total_reward": 109.83443648995483,
+      "total_wave": 15.39375
+    },
+    "brain_ii": {
+      "best_wave": 8,
+      "pulls": 5,
+      "total_reward": 329.70637169017107,
+      "total_wave": 25.055
+    },
+    "brain_iii": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 643.6037735825323,
+      "total_wave": 19.067307692307693
+    },
+    "chest": {
+      "best_wave": 14,
+      "pulls": 154,
+      "total_reward": 22268.256924605048,
+      "total_wave": 1277.7173340923005
+    },
+    "chest_ii": {
+      "best_wave": 14,
+      "pulls": 66,
+      "total_reward": 10744.916479055057,
+      "total_wave": 416.140598594054
+    },
+    "chest_iii": {
+      "best_wave": 12,
+      "pulls": 10,
+      "total_reward": 1919.7684299991727,
+      "total_wave": 40.91213194444444
+    },
+    "eyes": {
+      "best_wave": 8,
+      "pulls": 17,
+      "total_reward": 743.3589559378908,
+      "total_wave": 91.32521766732486
+    },
+    "eyes_ii": {
+      "best_wave": 14,
+      "pulls": 20,
+      "total_reward": 3022.5761345010706,
+      "total_wave": 114.7043392427762
+    },
+    "eyes_iii": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 607.3321199957884,
+      "total_wave": 13.0
+    },
+    "fingers": {
+      "best_wave": 14,
+      "pulls": 49,
+      "total_reward": 5926.815106183127,
+      "total_wave": 303.22749872485474
+    },
+    "fingers_ii": {
+      "best_wave": 14,
+      "pulls": 27,
+      "total_reward": 4601.292734751043,
+      "total_wave": 149.56678856666485
+    },
+    "fingers_iii": {
+      "best_wave": 14,
+      "pulls": 6,
+      "total_reward": 1295.3171188529398,
+      "total_wave": 25.0
+    },
+    "forearms": {
+      "best_wave": 13,
+      "pulls": 54,
+      "total_reward": 9388.562384262008,
+      "total_wave": 378.8803783505189
+    },
+    "forearms_ii": {
+      "best_wave": 13,
+      "pulls": 31,
+      "total_reward": 4799.704465636699,
+      "total_wave": 185.46063203668766
+    },
+    "forearms_iii": {
+      "best_wave": 12,
+      "pulls": 7,
+      "total_reward": 1829.5384661851456,
+      "total_wave": 31.76073717948718
+    },
+    "forearms_iv": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 147.99502585199053,
+      "total_wave": 1.0
+    },
+    "hands": {
+      "best_wave": 14,
+      "pulls": 129,
+      "total_reward": 17677.47192441939,
+      "total_wave": 1044.707110751341
+    },
+    "hands_ii": {
+      "best_wave": 14,
+      "pulls": 41,
+      "total_reward": 5655.421177560059,
+      "total_wave": 244.04403414818967
+    },
+    "hands_iii": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 484.07280218591956,
+      "total_wave": 19.055500000000002
+    },
+    "heart": {
+      "best_wave": 13,
+      "pulls": 118,
+      "total_reward": 15991.072152647072,
+      "total_wave": 789.0046998615258
+    },
+    "heart_ii": {
+      "best_wave": 10,
+      "pulls": 10,
+      "total_reward": 1533.4075330271307,
+      "total_wave": 48.98761352650816
+    },
+    "heart_iii": {
+      "best_wave": 12,
+      "pulls": 7,
+      "total_reward": 1783.9216426220214,
+      "total_wave": 27.780188621497896
+    },
+    "legs": {
+      "best_wave": 7,
+      "pulls": 16,
+      "total_reward": 727.9013979657116,
+      "total_wave": 83.0
+    },
+    "legs_ii": {
+      "best_wave": 12,
+      "pulls": 21,
+      "total_reward": 2878.2882234122417,
+      "total_wave": 120.61505255128397
+    },
+    "legs_iii": {
+      "best_wave": 12,
+      "pulls": 8,
+      "total_reward": 1551.0006910826862,
+      "total_wave": 33.92138157894737
+    },
+    "lungs": {
+      "best_wave": 14,
+      "pulls": 111,
+      "total_reward": 17599.366342376547,
+      "total_wave": 886.9155768875029
+    },
+    "lungs_ii": {
+      "best_wave": 13,
+      "pulls": 53,
+      "total_reward": 7518.800798141226,
+      "total_wave": 316.18057359495054
+    },
+    "lungs_iii": {
+      "best_wave": 10,
+      "pulls": 2,
+      "total_reward": 363.8080666531074,
+      "total_wave": 2.0
+    },
+    "nose": {
+      "best_wave": 4,
+      "pulls": 3,
+      "total_reward": 64.50108506893685,
+      "total_wave": 10.0
+    },
+    "nose_ii": {
+      "best_wave": 11,
+      "pulls": 24,
+      "total_reward": 3019.0446741324918,
+      "total_wave": 158.95368201131504
+    },
+    "nose_iii": {
+      "best_wave": 13,
+      "pulls": 8,
+      "total_reward": 1833.2186143786682,
+      "total_wave": 40.285255681818185
+    },
+    "reflexes": {
+      "best_wave": 13,
+      "pulls": 116,
+      "total_reward": 16052.872446647107,
+      "total_wave": 867.4753384406524
+    },
+    "reflexes_ii": {
+      "best_wave": 12,
+      "pulls": 24,
+      "total_reward": 4041.7663404472582,
+      "total_wave": 135.3086984268609
+    },
+    "reflexes_iii": {
+      "best_wave": 13,
+      "pulls": 11,
+      "total_reward": 2188.4302068657807,
+      "total_wave": 47.09253942740335
+    },
+    "reflexes_iv": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 400.29123983181813,
+      "total_wave": 7.801059316724942
+    },
+    "shoulders": {
+      "best_wave": 12,
+      "pulls": 57,
+      "total_reward": 7089.932584639222,
+      "total_wave": 367.07977534891063
+    },
+    "shoulders_ii": {
+      "best_wave": 14,
+      "pulls": 14,
+      "total_reward": 2366.2038602412435,
+      "total_wave": 71.83824454689237
+    },
+    "shoulders_iii": {
+      "best_wave": 14,
+      "pulls": 12,
+      "total_reward": 2631.969228721658,
+      "total_wave": 53.917857142857144
+    },
+    "shoulders_iv": {
+      "best_wave": 12,
+      "pulls": 1,
+      "total_reward": 233.62835899424434,
+      "total_wave": 3.375
+    },
+    "skull": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": 2.6799999999999375,
+      "total_wave": 2.0
+    },
+    "skull_ii": {
+      "best_wave": 13,
+      "pulls": 24,
+      "total_reward": 3436.3985573407736,
+      "total_wave": 156.722142385744
+    },
+    "skull_iii": {
+      "best_wave": 13,
+      "pulls": 4,
+      "total_reward": 853.6313915206395,
+      "total_wave": 21.433074596774194
+    },
+    "teeth": {
+      "best_wave": 11,
+      "pulls": 31,
+      "total_reward": 4201.7218855259935,
+      "total_wave": 177.7933824178176
+    },
+    "teeth_ii": {
+      "best_wave": 14,
+      "pulls": 31,
+      "total_reward": 4057.4987462193794,
+      "total_wave": 168.72999205732629
+    },
+    "teeth_iii": {
+      "best_wave": 14,
+      "pulls": 11,
+      "total_reward": 2880.84965636813,
+      "total_wave": 52.07984539319535
+    },
+    "triceps": {
+      "best_wave": 10,
+      "pulls": 5,
+      "total_reward": 359.7681823686514,
+      "total_wave": 17.375
+    },
+    "triceps_ii": {
+      "best_wave": 4,
+      "pulls": 2,
+      "total_reward": 32.084864824717464,
+      "total_wave": 7.0
+    },
+    "triceps_iii": {
+      "best_wave": 13,
+      "pulls": 7,
+      "total_reward": 1475.0962062770288,
+      "total_wave": 29.728947368421053
+    },
+    "triceps_iv": {
+      "best_wave": 13,
+      "pulls": 2,
+      "total_reward": 730.7048241070777,
+      "total_wave": 11.899363407258065
+    }
+  },
+  "upgrade_reroll": {
+    "keep_mid": {
+      "best_wave": 13,
+      "pulls": 155,
+      "total_reward": 23568.646706765878,
+      "total_wave": 1545.319886969983
+    },
+    "keep_strong": {
+      "best_wave": 13,
+      "pulls": 141,
+      "total_reward": 21940.392009006853,
+      "total_wave": 1212.5029919397841
+    },
+    "keep_weak": {
+      "best_wave": 13,
+      "pulls": 30,
+      "total_reward": 5706.937719769449,
+      "total_wave": 156.820357861947
+    },
+    "reroll_mid": {
+      "best_wave": 13,
+      "pulls": 81,
+      "total_reward": 13307.877628916569,
+      "total_wave": 585.1164324431054
+    },
+    "reroll_weak": {
+      "best_wave": 12,
+      "pulls": 100,
+      "total_reward": 16558.598106935766,
+      "total_wave": 579.2095190109666
+    }
+  },
+  "weapon": {
+    "item_builder_turret_0": {
+      "best_wave": 7,
+      "pulls": 2,
+      "total_reward": 104.77266584292857,
+      "total_wave": 10.0
+    },
+    "item_fish_hook": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": -3.495555555555551,
+      "total_wave": 2.0
+    },
+    "item_spyglass": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": 2.729999999999939,
+      "total_wave": 2.0
+    },
+    "weapon_anchor_2": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": 2.6799999999999375,
+      "total_wave": 2.0
+    },
+    "weapon_blunderbuss_2": {
+      "best_wave": 2,
+      "pulls": 2,
+      "total_reward": -5.127072152238778,
+      "total_wave": 4.0
+    },
+    "weapon_brick_1": {
+      "best_wave": 7,
+      "pulls": 7,
+      "total_reward": 212.11212490962703,
+      "total_wave": 31.0
+    },
+    "weapon_cacti_club_1": {
+      "best_wave": 10,
+      "pulls": 8,
+      "total_reward": 644.2920807798978,
+      "total_wave": 49.0
+    },
+    "weapon_crossbow_1": {
+      "best_wave": 7,
+      "pulls": 7,
+      "total_reward": 175.50298973706805,
+      "total_wave": 30.0
+    },
+    "weapon_dagger_1": {
+      "best_wave": 2,
+      "pulls": 2,
+      "total_reward": -35.31156568626962,
+      "total_wave": 3.0
+    },
+    "weapon_double_barrel_shotgun_1": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 117.19163307641108,
+      "total_wave": 12.0
+    },
+    "weapon_fist_1": {
+      "best_wave": 7,
+      "pulls": 7,
+      "total_reward": 233.21680543115298,
+      "total_wave": 34.0
+    },
+    "weapon_ghost_axe_1": {
+      "best_wave": 4,
+      "pulls": 3,
+      "total_reward": 27.37858561457592,
+      "total_wave": 8.0
+    },
+    "weapon_ghost_flint_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": 2.293076923076864,
+      "total_wave": 2.0
+    },
+    "weapon_ghost_scepter_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": 3.843001876172554,
+      "total_wave": 2.0
+    },
+    "weapon_hand_1": {
+      "best_wave": 4,
+      "pulls": 5,
+      "total_reward": 40.16973621853502,
+      "total_wave": 15.0
+    },
+    "weapon_hiking_stick_1": {
+      "best_wave": 6,
+      "pulls": 2,
+      "total_reward": 31.07222055869431,
+      "total_wave": 8.0
+    },
+    "weapon_icicle_1": {
+      "best_wave": 6,
+      "pulls": 5,
+      "total_reward": 92.73563051201359,
+      "total_wave": 17.0
+    },
+    "weapon_javelin_1": {
+      "best_wave": 14,
+      "pulls": 143,
+      "total_reward": 23542.681756025922,
+      "total_wave": 1233.0
+    },
+    "weapon_jousting_lance_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": 2.264545454545404,
+      "total_wave": 2.0
+    },
+    "weapon_knife_1": {
+      "best_wave": 4,
+      "pulls": 3,
+      "total_reward": 78.89913464064499,
+      "total_wave": 12.0
+    },
+    "weapon_laser_gun_1": {
+      "best_wave": 3,
+      "pulls": 1,
+      "total_reward": 4.717272727272608,
+      "total_wave": 3.0
+    },
+    "weapon_lightning_shiv_1": {
+      "best_wave": 3,
+      "pulls": 1,
+      "total_reward": 22.721964285714137,
+      "total_wave": 3.0
+    },
+    "weapon_lute_1": {
+      "best_wave": 4,
+      "pulls": 3,
+      "total_reward": -17.220334317628502,
+      "total_wave": 8.0
+    },
+    "weapon_medical_gun_1": {
+      "best_wave": 7,
+      "pulls": 5,
+      "total_reward": 178.42713815590253,
+      "total_wave": 22.0
+    },
+    "weapon_pistol_1": {
+      "best_wave": 7,
+      "pulls": 5,
+      "total_reward": 72.3358433419742,
+      "total_wave": 17.0
+    },
+    "weapon_plank_1": {
+      "best_wave": 2,
+      "pulls": 2,
+      "total_reward": -19.18247840765865,
+      "total_wave": 4.0
+    },
+    "weapon_pruner_1": {
+      "best_wave": 4,
+      "pulls": 4,
+      "total_reward": 23.187508081153567,
+      "total_wave": 11.0
+    },
+    "weapon_revolver_1": {
+      "best_wave": 7,
+      "pulls": 4,
+      "total_reward": 92.37451492208349,
+      "total_wave": 15.0
+    },
+    "weapon_rock_1": {
+      "best_wave": 12,
+      "pulls": 21,
+      "total_reward": 2116.353309103431,
+      "total_wave": 156.0
+    },
+    "weapon_scissors_1": {
+      "best_wave": 6,
+      "pulls": 3,
+      "total_reward": 95.64455377955449,
+      "total_wave": 11.0
+    },
+    "weapon_screwdriver_1": {
+      "best_wave": 4,
+      "pulls": 1,
+      "total_reward": 26.96763236763243,
+      "total_wave": 4.0
+    },
+    "weapon_sharp_tooth_1": {
+      "best_wave": 10,
+      "pulls": 10,
+      "total_reward": 1265.859687813014,
+      "total_wave": 74.0
+    },
+    "weapon_shredder_1": {
+      "best_wave": 3,
+      "pulls": 2,
+      "total_reward": -7.728391971519492,
+      "total_wave": 5.0
+    },
+    "weapon_shuriken_1": {
+      "best_wave": 2,
+      "pulls": 2,
+      "total_reward": -7.034954368919662,
+      "total_wave": 4.0
+    },
+    "weapon_sickle_1": {
+      "best_wave": 2,
+      "pulls": 1,
+      "total_reward": 10.419999999999927,
+      "total_wave": 2.0
+    },
+    "weapon_slingshot_1": {
+      "best_wave": 10,
+      "pulls": 11,
+      "total_reward": 1450.76809316559,
+      "total_wave": 83.0
+    },
+    "weapon_smg_1": {
+      "best_wave": 3,
+      "pulls": 1,
+      "total_reward": 18.60702380952366,
+      "total_wave": 3.0
+    },
+    "weapon_spear_1": {
+      "best_wave": 10,
+      "pulls": 34,
+      "total_reward": 3390.2507496062562,
+      "total_wave": 227.0
+    },
+    "weapon_stick_1": {
+      "best_wave": 11,
+      "pulls": 13,
+      "total_reward": 208.40846441981128,
+      "total_wave": 85.0
+    },
+    "weapon_taser_1": {
+      "best_wave": 3,
+      "pulls": 2,
+      "total_reward": -8.896266695808732,
+      "total_wave": 5.0
+    },
+    "weapon_torch_1": {
+      "best_wave": 10,
+      "pulls": 8,
+      "total_reward": 612.7908503210801,
+      "total_wave": 48.0
+    },
+    "weapon_trident_2": {
+      "best_wave": 1,
+      "pulls": 1,
+      "total_reward": -4.659999999999998,
+      "total_wave": 1.0
+    },
+    "weapon_wand_1": {
+      "best_wave": 6,
+      "pulls": 3,
+      "total_reward": 16.39237638975066,
+      "total_wave": 11.0
+    },
+    "weapon_wrench_1": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 73.23660491427876,
+      "total_wave": 9.0
+    }
+  },
+  "weapon_set": {
+    "blunt_2": {
+      "best_wave": 12,
+      "pulls": 21,
+      "total_reward": 2676.1890125044956,
+      "total_wave": 192.8367553866404
+    },
+    "blunt_4": {
+      "best_wave": 11,
+      "pulls": 3,
+      "total_reward": 606.5479329479776,
+      "total_wave": 21.595633060544095
+    },
+    "elemental_2": {
+      "best_wave": 11,
+      "pulls": 18,
+      "total_reward": 2940.147077712253,
+      "total_wave": 98.8982339237689
+    },
+    "elemental_4": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 262.4821108267113,
+      "total_wave": 2.0
+    },
+    "ethereal_2": {
+      "best_wave": 8,
+      "pulls": 3,
+      "total_reward": 361.3398415914048,
+      "total_wave": 14.3307572944054
+    },
+    "gun_2": {
+      "best_wave": 10,
+      "pulls": 8,
+      "total_reward": 936.2028836017516,
+      "total_wave": 47.57995982203684
+    },
+    "gun_4": {
+      "best_wave": 9,
+      "pulls": 2,
+      "total_reward": 178.60112393950845,
+      "total_wave": 9.224324375
+    },
+    "heavy_2": {
+      "best_wave": 12,
+      "pulls": 9,
+      "total_reward": 1855.7799605257514,
+      "total_wave": 67.03271303478198
+    },
+    "medical_2": {
+      "best_wave": 10,
+      "pulls": 4,
+      "total_reward": 910.7948752128357,
+      "total_wave": 39.0038779464665
+    },
+    "medieval_2": {
+      "best_wave": 11,
+      "pulls": 1,
+      "total_reward": 281.09172380154223,
+      "total_wave": 1.0
+    },
+    "musical_2": {
+      "best_wave": 8,
+      "pulls": 1,
+      "total_reward": 158.34488010005342,
+      "total_wave": 8.325034375
+    },
+    "precise_2": {
+      "best_wave": 13,
+      "pulls": 41,
+      "total_reward": 6633.359247333036,
+      "total_wave": 277.73357298818104
+    },
+    "precise_4": {
+      "best_wave": 10,
+      "pulls": 6,
+      "total_reward": 969.9761094564974,
+      "total_wave": 43.82839478113141
+    },
+    "precise_6": {
+      "best_wave": 10,
+      "pulls": 1,
+      "total_reward": 245.9340985760125,
+      "total_wave": 10.662042797475962
+    },
+    "primitive_2": {
+      "best_wave": 13,
+      "pulls": 149,
+      "total_reward": 23527.840497469308,
+      "total_wave": 1589.048016872604
+    },
+    "primitive_4": {
+      "best_wave": 13,
+      "pulls": 123,
+      "total_reward": 21314.404391796048,
+      "total_wave": 1109.068799367597
+    },
+    "primitive_6": {
+      "best_wave": 13,
+      "pulls": 56,
+      "total_reward": 11614.251791504672,
+      "total_wave": 466.1807790458884
+    },
+    "support_2": {
+      "best_wave": 11,
+      "pulls": 11,
+      "total_reward": 1484.536103021612,
+      "total_wave": 73.62325596341317
+    },
+    "support_4": {
+      "best_wave": 6,
+      "pulls": 1,
+      "total_reward": 27.408584195058005,
+      "total_wave": 5.064338235294118
+    },
+    "tool_2": {
+      "best_wave": 8,
+      "pulls": 2,
+      "total_reward": 113.66271870884619,
+      "total_wave": 15.291523235082801
+    },
+    "unarmed_2": {
+      "best_wave": 11,
+      "pulls": 5,
+      "total_reward": 717.5990578199295,
+      "total_wave": 19.803219601297727
+    }
+  }
+}

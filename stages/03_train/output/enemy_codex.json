@@ -1,0 +1,134 @@
+{
+  "enemies_by_type": {
+    "enemy": {
+      "avg_damage": 1.75,
+      "avg_hp": 3.62,
+      "avg_proj_damage": 0.0,
+      "avg_speed": 323.75,
+      "elite_rate": 0.0,
+      "max_hp": 97.0,
+      "max_wave": 9.0,
+      "min_wave": 1.0,
+      "samples": 65008.0
+    }
+  },
+  "waves": {
+    "1": {
+      "avg_damage": 1.0,
+      "avg_hp": 3.0,
+      "avg_speed": 249.26,
+      "deaths": 0.0,
+      "elite_rate": 0.0,
+      "max_damage": 1.0,
+      "max_hit_taken": 1.0,
+      "max_hp": 3.0,
+      "peak_enemies": 8.17,
+      "peak_projectiles": 0.0,
+      "runs": 6.0
+    },
+    "2": {
+      "avg_damage": 2.0,
+      "avg_hp": 3.29,
+      "avg_speed": 321.67,
+      "deaths": 0.0,
+      "elite_rate": 0.0,
+      "max_damage": 2.0,
+      "max_hit_taken": 1.83,
+      "max_hp": 5.0,
+      "peak_enemies": 11.17,
+      "peak_projectiles": 0.0,
+      "runs": 6.0
+    },
+    "3": {
+      "avg_damage": 2.0,
+      "avg_hp": 6.59,
+      "avg_speed": 263.0,
+      "deaths": 0.0,
+      "elite_rate": 0.0,
+      "max_damage": 3.0,
+      "max_hit_taken": 2.0,
+      "max_hp": 60.0,
+      "peak_enemies": 13.6,
+      "peak_projectiles": 0.0,
+      "runs": 5.0
+    },
+    "4": {
+      "avg_damage": 3.0,
+      "avg_hp": 9.54,
+      "avg_speed": 233.52,
+      "deaths": 0.0,
+      "elite_rate": 0.0,
+      "max_damage": 3.0,
+      "max_hit_taken": 2.6,
+      "max_hp": 11.0,
+      "peak_enemies": 15.0,
+      "peak_projectiles": 2.6,
+      "runs": 5.0
+    },
+    "5": {
+      "avg_damage": 3.0,
+      "avg_hp": 9.41,
+      "avg_speed": 280.52,
+      "deaths": 0.0,
+      "elite_rate": 0.0,
+      "max_damage": 3.0,
+      "max_hit_taken": 3.5,
+      "max_hp": 12.0,
+      "peak_enemies": 23.0,
+      "peak_projectiles": 1.75,
+      "runs": 4.0
+    },
+    "6": {
+      "avg_damage": 4.37,
+      "avg_hp": 11.45,
+      "avg_speed": 355.6,
+      "deaths": 0.0,
+      "elite_rate": 0.0,
+      "max_damage": 5.0,
+      "max_hit_taken": 4.5,
+      "max_hp": 16.0,
+      "peak_enemies": 25.75,
+      "peak_projectiles": 0.0,
+      "runs": 4.0
+    },
+    "7": {
+      "avg_damage": 5.21,
+      "avg_hp": 15.78,
+      "avg_speed": 277.34,
+      "deaths": 1.0,
+      "elite_rate": 0.0,
+      "max_damage": 6.0,
+      "max_hit_taken": 5.5,
+      "max_hp": 19.0,
+      "peak_enemies": 36.5,
+      "peak_projectiles": 4.25,
+      "runs": 4.0
+    },
+    "8": {
+      "avg_damage": 6.01,
+      "avg_hp": 43.51,
+      "avg_speed": 253.31,
+      "deaths": 2.0,
+      "elite_rate": 0.0,
+      "max_damage": 8.0,
+      "max_hit_taken": 7.0,
+      "max_hp": 97.0,
+      "peak_enemies": 32.33,
+      "peak_projectiles": 4.33,
+      "runs": 3.0
+    },
+    "9": {
+      "avg_damage": 6.27,
+      "avg_hp": 10.99,
+      "avg_speed": 382.65,
+      "deaths": 1.0,
+      "elite_rate": 0.0,
+      "max_damage": 8.0,
+      "max_hit_taken": 7.0,
+      "max_hp": 24.0,
+      "peak_enemies": 19.0,
+      "peak_projectiles": 0.0,
+      "runs": 1.0
+    }
+  }
+}
