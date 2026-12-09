@@ -4,6 +4,24 @@ Chronological record of architecture milestones, root-cause fixes, and measured 
 
 ---
 
+## v0.6 — Wave-20 Convex Shaping, Residual Dueling RL, 10-Run Fair Trial & Multi-Character Wave 17
+
+### Added & Fixed
+- **Wave-20 Convex Reward Curve (`src/shop_agent.py`, `src/train_live_ppo.py`, `src/build_bandit.py`):**
+  - Raised strategic discount factor $\gamma: 0.85 \to 0.92$ with progressive wave-clear credit, a **Wave 20 Boss Victory jackpot**, and tiered death penalties (`W1–6` harsh, `W7–13` mid, `W14–19` lighter).
+  - Added progressive PPO wave-clear bonus (`+5.0 + 0.5 * wave` + `+2.0` no-hit bonus + `+35.0` Wave 20 Victory), sharper Wave 7+ hit penalties, and **anti-coin-greed gating** (coins pay only when `HP >= 65%` and clear of enemies/bullets within `140px`).
+  - Exported `RunData.is_run_won` and real enemy scene species (`e.filename.get_file().get_basename()`) in `mod_main.gd` (`21` real enemy species learned live).
+- **Fixed Shop `hoard_death` Bug, Reroll-Spam & 6/6 `COMBINE` Guard (`src/shop_agent.py`):**
+  - Replaced combat-gold-at-death with true `last_shop_gold_left` captured at `SAVE_GO` (archived poisoned replay to `_archive/shop_hoard_bug/`), added escalating `wasteful_reroll` penalties, boosted Tier 3/4 `LOCK` and `COMBINE`, and guarded `RECYCLE`/`COMBINE` so runs no longer drop to `5/6` weapons on Wave 13–14.
+- **Residual Dueling `CardValueNet` & Higher-Rarity Scaling (`src/card_value_net.py`, `src/build_bandit.py`):**
+  - Fixed Wave-8 baseline collapse (`V(Wave 8) ≈ 0.9` crushing Tier 3/4 cards) by scoring via wave-deconfounded Dueling Advantage (`prior + alpha * clip(2 * A(s, c), -4, +4)`) with `3x` faster `value_head` LR (`3e-3` vs `8e-4`).
+  - Expanded `_shared/tactics.md` with full Wave-20 stat checkpoints, Brotato Armor/DPS math, Tier 2/3/4 rarity scaling, and **Engineering archetype** support.
+- **Anti-Monopoly Bandit (`src/build_bandit.py`) & CLI Dashboard (`src/check_stats.py`):**
+  - Implemented **strict 1-run no-back-to-back character cap**, **10-run fair trial** for newly unlocked characters, **70% Top-5 / 25% Mid-10 / 5% Tail** weighted sampling, and floored Recency-Weighted UCB (`c = 2.2`, `decay = 0.992`, `eff_pulls >= 1.5`) to prevent `eff_pulls -> 0` UCB explosions.
+  - Added `src/check_stats.py` for instant one-command progress inspection.
+
+---
+
 ## v0.5 — Self-Learned Enemy Stats, Dueling `CardValueNet`, Early-Death Shaping & ICM Sync
 
 ### Added
@@ -57,8 +75,9 @@ Chronological record of architecture milestones, root-cause fixes, and measured 
 
 ## Measured Live Training Progress (Snapshot)
 
-| Milestone | Runs | Mean Wave | Best Wave | Notes |
-|---|---:|---:|---:|---|
-| Early Live PPO (Runs 1–25) | 25 | `2.76` | `6` | Initial post-sim transfer |
-| Mid Live RL (Runs 150–250) | 100 | `6.8+` | `12` | 177-dim radar + 7-action Shop DQN + active-wave shaping |
-| Recent Live RL (Last 25 of 311 runs) | 25 | **`8.16`** | **`14`** | 446 PPO updates, 162 Shop DQN updates (4,000 replay), `EnemyCodex` + `CardValueNet` live |
+| Milestone | Runs | Mean Wave | `<= W6` | `>= W10` | Best Wave | Notes |
+|---|---:|---:|---:|---:|---:|---|
+| Early Live PPO (Runs 1–30) | 30 | `2.73` | `97%` | `0%` | `7` | Initial post-sim transfer |
+| Wildling Era (Runs 287–346) | 60 | `7.90` | `12%` | `25%` | `14` | Wildling Tier-2 monopoly (`87%`) |
+| Multi-Char Exploration (Runs 347–726) | 380 | `6.13` | `52%` | `12%` | **`17`** | Unlocked 5 new characters (`32 -> 37`), `Cryptid` & `Old` hit **W17** |
+| **Post-UCB Fix (Last 50 of 779 runs)** | **50** | **`8.54`** | **`14%`** | **`36%`** | **`17`** | 1,266 PPO updates, 19 chars tested (`0` back-to-back), `122` T3 + `6` T4 buys |

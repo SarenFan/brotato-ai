@@ -37,7 +37,7 @@ LOG_CSV = OUT_DIR / "live_training_log.csv"
 TELEMETRY_CSV = OUT_DIR / "run_telemetry.csv"
 
 
-def append_telemetry(run_id: int, max_wave: int, rstats: dict) -> None:
+def append_telemetry(run_id: int, max_wave: int, rstats: dict, shop_gold_left: int | None = None) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     new_file = not TELEMETRY_CSV.exists()
     with TELEMETRY_CSV.open("a", newline="", encoding="utf-8") as f:
@@ -55,7 +55,7 @@ def append_telemetry(run_id: int, max_wave: int, rstats: dict) -> None:
             rstats.get("dodge", 0),
             rstats.get("life_steal", 0),
             rstats.get("hp_regen", 0),
-            rstats.get("gold", 0),
+            int(shop_gold_left) if shop_gold_left is not None else rstats.get("gold", 0),
         ])
 
 
@@ -209,6 +209,7 @@ def main() -> None:
     prev_crate_dist: float | None = None
     prev_crate_count: int = 0
     corner_streak: int = 0
+    wave_hits_taken: int = 0
     prev_wave: int = 0
     run_max_wave = 0
     run_frames = 0
@@ -252,52 +253,73 @@ def main() -> None:
             max_hp = max(1.0, float(p.get("max_hp", 1.0)))
             mats = int(p.get("materials", 0))
 
-            # Handle transition OUT of combat (wave clear or death!)
+            # Handle transition OUT of combat (wave clear, Wave 20 Victory, or death!)
             if in_combat and mode != "combat":
                 in_combat = False
                 end_hp_ratio = (prev_hp / max(1.0, prev_max_hp)) if prev_hp is not None else 0.5
+                won_run = bool(rstats.get("run_won", False) or last_run_stats.get("run_won", False))
+                if (not won_run) and mode == "dead" and max(prev_wave, run_max_wave) >= 20 and end_hp_ratio > 0.05:
+                    won_run = True
+
                 if ptr > 0:
-                    if mode == "dead":
+                    if mode == "dead" and won_run:
+                        # Wave 20 Boss Victory jackpot!
+                        win_r = 15.0 + 20.0 + (2.0 if wave_hits_taken == 0 else 0.0)
+                        buf_rew[ptr - 1] += win_r
+                        buf_done[ptr - 1] = 1.0
+                        run_reward += win_r
+                    elif mode == "dead":
                         dead_w_ppo = max(1, prev_wave, run_max_wave)
-                        # Punish dying below Wave 7 harder in combat PPO (W1: -10.1 -> W6: -5.85 -> W7+: -5.0)
-                        death_pen = 5.0 + max(0, 7 - dead_w_ppo) * 0.85
+                        # Tiered PPO death penalty: harsh below W7 (W1=-10.1..W6=-5.85), -5.0 W7-13, -3.5 W14-19
+                        if dead_w_ppo < 7:
+                            death_pen = 5.0 + (7 - dead_w_ppo) * 0.85
+                        elif dead_w_ppo <= 13:
+                            death_pen = 5.0
+                        else:
+                            death_pen = 3.5
                         buf_rew[ptr - 1] -= death_pen
                         buf_done[ptr - 1] = 1.0
                         run_reward -= death_pen
                     elif mode in ("level_up", "shop"):
-                        buf_rew[ptr - 1] += 5.0
+                        # Progressive wave-clear bonus + no-hit bonus!
+                        clear_r = 5.0 + 0.5 * max(1, prev_wave) + (2.0 if wave_hits_taken == 0 else 0.0)
+                        buf_rew[ptr - 1] += clear_r
                         buf_done[ptr - 1] = 1.0
-                        run_reward += 5.0
+                        run_reward += clear_r
 
                 if mode in ("level_up", "shop") and prev_wave > 0:
                     wave_outcomes.append((prev_wave, True, end_hp_ratio))
                     enemy_codex.finish_wave(prev_wave, cleared=True)
 
                 if mode == "dead":
-                    dead_w = max(1, prev_wave, run_max_wave)
-                    wave_outcomes.append((dead_w, False, 0.0))
-                    enemy_codex.finish_wave(dead_w, cleared=False)
+                    end_w = max(1, prev_wave, run_max_wave)
+                    wave_outcomes.append((end_w, won_run, end_hp_ratio if won_run else 0.0))
+                    enemy_codex.finish_wave(end_w, cleared=won_run)
                     enemy_codex.save()
-                    wret = compute_discounted_wave_returns(wave_outcomes, gamma=0.85)
+                    wret = compute_discounted_wave_returns(wave_outcomes, gamma=0.92, won_run=won_run)
                     run_id += 1
                     best_wave_ever = max(best_wave_ever, run_max_wave)
+                    shop_kept_g = int(shop_agent.last_shop_gold_left)
+                    combat_g = int(last_run_stats.get("gold", 0))
                     append_run_log(run_id, updates_done, run_max_wave, run_frames, run_reward)
-                    append_telemetry(run_id, run_max_wave, last_run_stats)
+                    append_telemetry(run_id, run_max_wave, last_run_stats, shop_gold_left=shop_kept_g)
                     run_weapon = bandit.active_weapon()
-                    bandit.record_run(run_max_wave, run_reward, wave_returns=wret)
-                    unspent_g = int(last_run_stats.get("gold", 0))
-                    shop_loss = shop_agent.record_run(run_max_wave, wave_returns=wret, unspent_gold_at_death=unspent_g)
+                    bandit.record_run(run_max_wave, run_reward, wave_returns=wret, won_run=won_run)
+                    shop_loss = shop_agent.record_run(
+                        run_max_wave, wave_returns=wret, unspent_gold_at_death=shop_kept_g, won_run=won_run
+                    )
                     card_loss = card_learner.record_run(run_max_wave, wave_returns=wret)
+                    status_tag = "WAVE 20 VICTORY!" if won_run else "ENDED"
                     print(
-                        f"  === RUN #{run_id} ENDED | max_wave={run_max_wave} (best={best_wave_ever}) "
+                        f"  === RUN #{run_id} {status_tag} | max_wave={run_max_wave} (best={best_wave_ever}) "
                         f"| hp={last_run_stats.get('max_hp', 0)} arm={last_run_stats.get('armor', 0)} "
                         f"ddg={last_run_stats.get('dodge', 0)} spd={last_run_stats.get('speed', 0)} "
-                        f"wep={len(last_run_stats.get('weapons', []))} unspent={unspent_g}g "
+                        f"wep={len(last_run_stats.get('weapons', []))} shop_kept={shop_kept_g}g (combat_g={combat_g}g) "
                         f"| shop_l={shop_loss:.2f} card_l={card_loss:.2f} (a={card_learner.blend_alpha:.2f}, n={len(card_learner.rep_y)}) ==="
                     )
-                    print(f"      Enemy Codex: {enemy_codex.wave_summary(dead_w)} | types={len(enemy_codex.enemies_by_type)}")
+                    print(f"      Enemy Codex: {enemy_codex.wave_summary(end_w)} | types={len(enemy_codex.enemies_by_type)}")
                     print(
-                        f"      Stat Needs : {card_learner.explain_lacking_stats(dead_w, last_run_stats, enemy_codex, fallback_weapon=run_weapon)}"
+                        f"      Stat Needs : {card_learner.explain_lacking_stats(end_w, last_run_stats, enemy_codex, fallback_weapon=run_weapon)}"
                     )
                     print(f"      Top Combos : {bandit.top_summary('char_weapon')}")
                     print(f"      Top Sets   : {bandit.top_summary('weapon_set')}")
@@ -307,6 +329,7 @@ def main() -> None:
                     run_reward = 0.0
                     prev_wave = 0
                     wave_outcomes = []
+                    last_run_stats = {}
 
                 prev_hp = None
                 prev_mats = None
@@ -315,6 +338,7 @@ def main() -> None:
                 prev_crate_dist = None
                 prev_crate_count = 0
                 corner_streak = 0
+                wave_hits_taken = 0
 
             if mode != "combat":
                 cur_scene = str(pkt.get("scene", ""))
@@ -381,8 +405,14 @@ def main() -> None:
                 if prev_hp is not None:
                     dhp = hp - prev_hp
                     if dhp < 0.0:
-                        # Strong unmistakable hit penalty (even 1-HP chip hurts ~10x a coin!)
-                        r -= 1.5 + 3.0 * (abs(dhp) / prev_max_hp)
+                        wave_hits_taken += 1
+                        # Sharper hit penalty on Wave 7+ and when already low HP (dodging strictly beats coin greed!)
+                        if wave >= 7:
+                            r -= 2.0 + 4.0 * (abs(dhp) / prev_max_hp)
+                            if (prev_hp / max(1.0, prev_max_hp)) < 0.50:
+                                r -= 0.6
+                        else:
+                            r -= 1.5 + 3.0 * (abs(dhp) / prev_max_hp)
                     elif dhp > 0.0 and wave_active:
                         # High healing reward ONLY during active wave (ignore post-wave auto-vacuum!)
                         prev_ratio = prev_hp / max(1.0, prev_max_hp)
@@ -392,10 +422,28 @@ def main() -> None:
                             r += 1.4
                         else:
                             r += 0.65
-                if wave_active and prev_mats is not None and mats > prev_mats:
-                    r += 0.15 * min(5, mats - prev_mats)
 
                 if wave_active:
+                    # Compute nearest enemy & bullet distances first so coin reward is gated on safety!
+                    enemies = pkt.get("enemies", [])
+                    projs = pkt.get("projectiles", [])
+                    spawns = pkt.get("spawns", [])
+                    min_enemy_d = 9999.0
+                    for e in enemies:
+                        d = float(np.hypot(float(e.get("x", 0.0)) - px, float(e.get("y", 0.0)) - py))
+                        if d < min_enemy_d:
+                            min_enemy_d = d
+                    min_proj_d = 9999.0
+                    for pr in projs:
+                        d = float(np.hypot(float(pr.get("x", 0.0)) - px, float(pr.get("y", 0.0)) - py))
+                        if d < min_proj_d:
+                            min_proj_d = d
+
+                    # Anti-coin-greed: only reward coin pickups when healthy (>=65% HP) and clear of immediate danger!
+                    if prev_mats is not None and mats > prev_mats:
+                        if (hp / max_hp) >= 0.65 and min_enemy_d >= 140.0 and min_proj_d >= 140.0:
+                            r += 0.05 * min(5, mats - prev_mats)
+
                     # Healing fruit & Crate approach + collection rewards (active wave only!)
                     pickups = pkt.get("pickups", [])
                     min_fruit_d = 9999.0
@@ -425,22 +473,8 @@ def main() -> None:
                     prev_crate_count = crate_count
 
                     # Dense dodge shaping: enemies, red bullets, FirePuddles, and imminent spawn Xs!
-                    enemies = pkt.get("enemies", [])
-                    projs = pkt.get("projectiles", [])
-                    spawns = pkt.get("spawns", [])
-                    min_enemy_d = 9999.0
-                    for e in enemies:
-                        d = float(np.hypot(float(e.get("x", 0.0)) - px, float(e.get("y", 0.0)) - py))
-                        if d < min_enemy_d:
-                            min_enemy_d = d
                     if min_enemy_d < 130.0:
                         r -= 0.07 * (1.0 - min_enemy_d / 130.0)
-
-                    min_proj_d = 9999.0
-                    for pr in projs:
-                        d = float(np.hypot(float(pr.get("x", 0.0)) - px, float(pr.get("y", 0.0)) - py))
-                        if d < min_proj_d:
-                            min_proj_d = d
                     if min_proj_d < 150.0:
                         r -= 0.14 * (1.0 - min_proj_d / 150.0)
 

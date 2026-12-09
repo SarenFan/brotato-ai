@@ -67,23 +67,35 @@ class ShopQNet(nn.Module):
 
 def compute_discounted_wave_returns(
     wave_outcomes: list[tuple[int, bool, float]],
-    gamma: float = 0.85,
+    gamma: float = 0.92,
+    won_run: bool = False,
 ) -> dict[int, float]:
-    """Compute discounted future return G_w for decisions made in the shop AFTER Wave w.
+    """Compute progressive discounted future return G_w for decisions made after Wave w.
 
-    `wave_outcomes`: list of `(wave_num, cleared, end_hp_ratio)` observed in combat.
-    A shop visit happens after Wave w and directly affects Wave w+1, w+2, ...
+    - Progressive wave clear: 0.55 + 0.06*w + 0.45*hp_ratio (late waves worth much more!)
+    - Wave 20 Victory jackpot: +6.5 bonus when clearing Wave 20!
+    - Tiered death penalties:
+        W1-6  : -(2.5 + (7 - w) * 0.75)  [W1=-7.0 .. W6=-3.25]
+        W7-13 : -3.2                     [discourage plateauing at W8-10]
+        W14-19: -2.0                     [lighter so AI pushes into elites/bosses]
     """
     per_wave_r: dict[int, float] = {}
     max_w = 0
     for w_num, cleared, hp_ratio in wave_outcomes:
-        max_w = max(max_w, w_num)
+        w_int = int(w_num)
+        max_w = max(max_w, w_int)
         if cleared:
-            per_wave_r[w_num] = 1.2 + 0.8 * max(0.0, min(1.0, hp_ratio))  # +1.2..+2.0 per cleared wave
+            r_w = 0.55 + 0.06 * w_int + 0.45 * max(0.0, min(1.0, hp_ratio))
+            if won_run and w_int >= 20:
+                r_w += 6.5  # Wave 20 Boss Victory jackpot!
+            per_wave_r[w_int] = r_w
         else:
-            # Punish dying below Wave 7 significantly harder (Wave 1: -7.0 -> Wave 6: -3.25 -> Wave 7+: -2.5)
-            early_pen = max(0, 7 - int(w_num)) * 0.75
-            per_wave_r[w_num] = -(2.5 + early_pen)
+            if w_int < 7:
+                per_wave_r[w_int] = -(2.5 + (7 - w_int) * 0.75)
+            elif w_int <= 13:
+                per_wave_r[w_int] = -3.2
+            else:
+                per_wave_r[w_int] = -2.0
 
     returns_after_wave: dict[int, float] = {}
     for w in range(1, max_w + 1):
@@ -93,7 +105,7 @@ def compute_discounted_wave_returns(
             if fut_w in per_wave_r:
                 g += disc * per_wave_r[fut_w]
                 disc *= gamma
-        # Shift by +3.5 baseline so positive G aligns cleanly with ~0..10 scale
+        # Shift by +3.5 baseline so positive G aligns cleanly with ~0..16 scale
         returns_after_wave[w] = g + 3.5
     return returns_after_wave
 
@@ -131,6 +143,8 @@ class ShopAgent:
         self._failed_combines_this_shop = 0
         self._last_combine_weapons_sig: tuple[str, ...] | None = None
         self._last_shop_wave: int = -1
+        # True gold remaining when exiting the last shop (NOT combat gold collected before death!)
+        self.last_shop_gold_left: int = 0
         # Escalating repeat-mistake streak counters (punishes repeating the same mistake harder each time!)
         self.mistake_streaks: dict[str, int] = {}
         self._load()
@@ -304,24 +318,31 @@ class ShopAgent:
                 if best_lock is None or sc > best_lock[0]:
                     best_lock = (sc, c)
 
-        # Candidate for COMBINE (lowest-tier combinable pair)
+        # Candidate for COMBINE (prefer upgrading highest-tier pair into Tier 3 Purple / Tier 4 Red!)
         combinable = [w for w in equipped if w.get("can_combine", False)]
-        combine_target = min(combinable, key=lambda w: int(w.get("tier", 1))) if combinable else None
+        combine_target = max(combinable, key=lambda w: int(w.get("tier", 1))) if combinable else None
 
         # Candidate for RECYCLE (weakest equipped weapon: off-archetype first, then lowest tier)
         recycle_target = None
         recycle_is_upgrade = False
+        recycle_upgrade_tier = 1
         if len(equipped) >= 2:
-            arch = infer_archetype([str(w["id"]) for w in equipped], bandit.active_weapon())
+            arch = infer_archetype(
+                [str(w["id"]) for w in equipped], bandit.active_weapon(), character=str(run_stats.get("character", ""))
+            )
             recycle_target = min(
                 equipped,
                 key=lambda w: (0 if card_archetype({"id": w["id"], "text": ""}) != arch else 1, int(w.get("tier", 1))),
             )
             if weapons_filled >= 6 and best_blocked_weapon is not None:
                 b_score, b_card = best_blocked_weapon
+                b_tier = int(b_card.get("tier", 1))
+                r_tier = int(recycle_target.get("tier", 1))
                 weak_off = card_archetype({"id": recycle_target["id"], "text": ""}) != arch
-                if (weak_off and b_score >= 5.8) or (int(b_card.get("tier", 1)) > int(recycle_target.get("tier", 1)) and b_score >= 6.0):
+                min_b_sc = 5.0 if b_tier >= 3 else 5.8
+                if (weak_off and b_score >= 5.5) or (b_tier > r_tier and b_score >= min_b_sc):
                     recycle_is_upgrade = True
+                    recycle_upgrade_tier = b_tier
 
         best_buy_score = best_buy[0] if best_buy else 0.0
         best_buy_price = int(best_buy[1].get("price", 0)) if best_buy else 0
@@ -352,11 +373,19 @@ class ShopAgent:
             and best_buy_score < 8.5
         ):
             legal.append(ACT_REROLL)
-        if best_lock is not None and best_lock_score >= 7.5 and self._locks_this_shop < 1:
+        best_lock_tier = int(best_lock[1].get("tier", 1)) if best_lock else 1
+        lock_worthy = (best_lock_score >= 7.5) or (best_lock_tier >= 3 and best_lock_score >= 6.2)
+        if best_lock is not None and lock_worthy and self._locks_this_shop < 1:
             legal.append(ACT_LOCK)
-        if combine_target is not None and self._failed_combines_this_shop < 1:
+        # Only COMBINE when we can refill/upgrade the freed slot (prevents walking into Wave 14 with 5/6 weapons!)
+        can_refill_after_combine = (
+            (weapons_filled >= 6 and (gold >= 30 or best_blocked_weapon is not None or any(c.get("is_weapon") and c.get("can_buy") for c in cards)))
+            or (weapons_filled < 6 and combine_target is not None and int(combine_target.get("tier", 1)) >= 2 and gold >= 45)
+        )
+        if combine_target is not None and can_refill_after_combine and self._failed_combines_this_shop < 1:
             legal.append(ACT_COMBINE)
-        if recycle_target is not None and self._recycles_this_shop < 2 and weapons_filled >= 6:
+        # Only allow RECYCLE when a better/higher-tier replacement weapon is ACTUALLY waiting in the shop (never strand at 5/6!)
+        if recycle_target is not None and recycle_is_upgrade and self._recycles_this_shop < 2 and weapons_filled >= 6:
             legal.append(ACT_RECYCLE)
         if worst_ban is not None and self._bans_this_shop < 2 and worst_ban_prior <= 4.0:
             legal.append(ACT_BAN)
@@ -400,7 +429,7 @@ class ShopAgent:
                 macro = ACT_RECYCLE
             elif ACT_BUY in legal and best_buy_score >= 4.6:
                 macro = ACT_BUY
-            elif ACT_LOCK in legal and best_lock_score >= 8.0:
+            elif ACT_LOCK in legal and (best_lock_score >= 8.0 or (best_lock_tier >= 3 and best_lock_score >= 6.5)):
                 macro = ACT_LOCK
             elif ACT_REROLL in legal and best_buy_score < 4.6 and reroll_cost <= int(0.30 * gold):
                 macro = ACT_REROLL
@@ -423,8 +452,11 @@ class ShopAgent:
             else:
                 self._clear_mistake("junk_buy")
                 self._clear_mistake("overspend_buy")
+                self._clear_mistake("wasteful_reroll")
                 if best_buy_score >= 7.0:
-                    shaping = +0.45
+                    shaping = +0.50
+                elif best_buy_score >= 5.5:
+                    shaping = +0.20
             bandit.track_shop_buy(card["id"], run_stats=run_stats, wave=wave)
             if explore and card_learner is not None:
                 card_learner.track_pick(
@@ -439,6 +471,16 @@ class ShopAgent:
 
         elif macro == ACT_REROLL:
             shaping = -0.6 * (reroll_cost / max(1.0, float(gold)))
+            # Waves 1-2 guarantee 2+ weapons per roll (`tactics.md`): allow cheap weapon-hunting rolls cleanly!
+            w12_wep_hunt = (
+                wave <= 2
+                and weapons_filled < 6
+                and reroll_cost <= 6
+                and (best_buy is None or not bool(best_buy[1].get("is_weapon", False)))
+            )
+            # Punish reroll-spamming past a solid affordable item!
+            if (not w12_wep_hunt) and best_buy is not None and best_buy_score >= 6.0:
+                shaping += self._mistake_penalty("wasteful_reroll", 0.65)
             self._last_reroll_prev_best = best_buy_score
             detail = f"REROLL (cost={reroll_cost}/{gold}g, best_now={best_buy_score:.1f})"
             out = ("reroll", -1, detail)
@@ -446,31 +488,35 @@ class ShopAgent:
         elif macro == ACT_LOCK and best_lock is not None:
             card = best_lock[1]
             self._locks_this_shop += 1
-            shaping = +0.25 if best_lock_score >= 7.5 else self._mistake_penalty("bad_lock", 0.6)
-            detail = f"LOCK {card['id']} (score={best_lock_score:.1f}, price={card.get('price', 0)}/{gold}g)"
+            shaping = (+0.55 if best_lock_tier >= 3 else +0.25) if lock_worthy else self._mistake_penalty("bad_lock", 0.6)
+            detail = f"LOCK {card['id']} (t{best_lock_tier}, score={best_lock_score:.1f}, price={card.get('price', 0)}/{gold}g)"
             out = ("lock", int(card["idx"]), detail)
 
         elif macro == ACT_COMBINE and combine_target is not None:
             self._last_combine_weapons_sig = cur_wep_sig
+            t_cur = int(combine_target.get("tier", 1))
+            t_new = t_cur + 1
             if weapons_filled >= 6:
-                shaping = +0.55
+                shaping = +1.20 if t_new >= 4 else (+0.95 if t_new == 3 else +0.60)
+                self._clear_mistake("premature_combine")
+            elif t_new >= 3 and gold >= 35:
+                shaping = +0.45
                 self._clear_mistake("premature_combine")
             elif gold < 25:
                 shaping = self._mistake_penalty("premature_combine", 1.0)
             else:
                 shaping = -0.20
-            t_cur = int(combine_target.get("tier", 1))
-            detail = f"COMBINE {combine_target['id']} (t{t_cur}->t{t_cur + 1}, slots={weapons_filled}/6)"
+            detail = f"COMBINE {combine_target['id']} (t{t_cur}->t{t_new}, slots={weapons_filled}/6)"
             out = ("combine", int(combine_target["idx"]), detail)
 
         elif macro == ACT_RECYCLE and recycle_target is not None:
             self._recycles_this_shop += 1
             if recycle_is_upgrade:
-                shaping = +0.45
+                shaping = +0.85 if recycle_upgrade_tier >= 3 else +0.45
                 self._clear_mistake("bad_recycle")
             else:
                 shaping = self._mistake_penalty("bad_recycle", 1.3)
-            detail = f"RECYCLE {recycle_target['id']} (t{recycle_target.get('tier', 1)}, upgrade_ready={recycle_is_upgrade})"
+            detail = f"RECYCLE {recycle_target['id']} (t{recycle_target.get('tier', 1)}->t{recycle_upgrade_tier}, upgrade_ready={recycle_is_upgrade})"
             out = ("recycle", int(recycle_target["idx"]), detail)
 
         elif macro == ACT_BAN and worst_ban is not None:
@@ -485,10 +531,15 @@ class ShopAgent:
             out = ("ban", int(b_item["idx"]), detail)
 
         else:
+            self.last_shop_gold_left = gold
             if gold >= 120:
                 # Escalating punishment for walking out of shop hoarding large gold!
                 base_h = 1.8 + min(3.0, (gold - 120.0) / 100.0)
                 shaping = self._mistake_penalty("hoard_shop", base_h)
+            elif gold < 40 and buys_used >= 2:
+                # Reward spending gold productively before leaving the shop!
+                shaping = +0.40
+                self._clear_mistake("hoard_shop")
             elif best_buy_score < 5.0 and gold < 90:
                 shaping = +0.25
                 self._clear_mistake("hoard_shop")
@@ -505,17 +556,21 @@ class ShopAgent:
         self,
         final_wave: int,
         wave_returns: dict[int, float] | None = None,
-        unspent_gold_at_death: int = 0,
+        unspent_gold_at_death: int | None = None,
+        won_run: bool = False,
     ) -> float:
         """Push discounted future-wave returns into persistent Experience Replay and train ShopQNet."""
         self._last_reroll_prev_best = None
         self._last_shop_wave = -1
+        # Use TRUE gold left behind when exiting the last shop (never combat coins picked up before death!)
+        shop_gold_left = int(self.last_shop_gold_left) if unspent_gold_at_death is None else int(unspent_gold_at_death)
+        self.last_shop_gold_left = 0
         if not self.episode_steps:
             return 0.0
 
         wret = wave_returns or {}
-        if unspent_gold_at_death > 80:
-            base_death_h = min(5.0, (float(unspent_gold_at_death) - 60.0) / 50.0)
+        if (not won_run) and shop_gold_left > 100:
+            base_death_h = min(4.0, (float(shop_gold_left) - 90.0) / 50.0)
             hoard_pen = self._mistake_penalty("hoard_death", base_death_h)
         else:
             hoard_pen = 0.0
@@ -527,7 +582,8 @@ class ShopAgent:
             [
                 float(wret.get(int(s["wave"]), float(final_wave)))
                 + float(s["shaping"])
-                + (hoard_pen if int(s["wave"]) >= final_wave - 1 else 0.0)
+                # Apply hoarding-before-death penalty ONLY to SAVE_GO steps, never to BUY/COMBINE!
+                + (hoard_pen if (int(s["action"]) == ACT_GO and int(s["wave"]) >= final_wave - 1) else 0.0)
                 for s in self.episode_steps
             ],
             dtype=np.float32,

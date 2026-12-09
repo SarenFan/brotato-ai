@@ -31,7 +31,7 @@ flowchart LR
 | Stage 01 Godot UDP Bridge | Stream rate / p95 parse latency | `29.6 Hz` / `0.289 ms` |
 | Stage 03 PyTorch Actor-Critic | Inference p95 latency (CUDA) | `0.251 ms` |
 | Stage 03 Sim Benchmark (30 waves) | Mean survival: Random vs. Heuristic vs. IL+PPO | `6.3s` → `13.4s` → `14.6s` |
-| Stage 03 Live Real Brotato (311 runs, 446 PPO updates) | Mean wave (Runs 1–25 → Last 25) / Best Wave | `2.76` → `8.16` / **Wave 14** |
+| Stage 03 Live Real Brotato (779 runs, 1,266 PPO updates) | Mean wave (Runs 1–30 → Last 50) / Best Wave | `2.73` → **`8.54`** / **Wave 17** |
 
 ![Live RL Learning Curve](stages/04_eval/output/learning_curve.svg)
 
@@ -54,7 +54,8 @@ python src/train_live_ppo.py --speed 4.0
 # 3. Watch the trained agent play greedily at 1x speed
 python src/play_live.py --mode ppo --ckpt stages/03_train/output/ppo_live.pt --speed 1.0
 
-# 4. Plot the live learning curve SVG
+# 4. Inspect live stats & plot the learning curve SVG
+python src/check_stats.py
 python src/plot_learning_curve.py
 ```
 

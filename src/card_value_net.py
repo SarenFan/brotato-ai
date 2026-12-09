@@ -90,7 +90,7 @@ def encode_card_deltas(
 
     equipped = [str(w) for w in (rs.get("weapons", []) or [])]
     equipped_bases = {weapon_base_name(w) for w in equipped}
-    arch = infer_archetype(equipped, fallback_weapon)
+    arch = infer_archetype(equipped, fallback_weapon, character=str(rs.get("character", "")))
 
     matches_wep = 0.0
     matches_set = 0.0
@@ -118,6 +118,7 @@ def encode_card_deltas(
     d_melee = _sum_signed_stat(txt, r"([+-]\d+)\s*%?\s*melee damage\b")
     d_ranged = _sum_signed_stat(txt, r"([+-]\d+)\s*%?\s*ranged damage\b")
     d_elem = _sum_signed_stat(txt, r"([+-]\d+)\s*%?\s*elemental damage\b")
+    d_eng = _sum_signed_stat(txt, r"([+-]\d+)\s*%?\s*engineering\b")
     d_pct_dmg = _sum_signed_stat(txt, r"([+-]\d+)\s*%\s*damage\b")
     d_speed = _sum_signed_stat(txt, r"([+-]\d+)\s*%?\s*speed\b")
     d_crit = _sum_signed_stat(txt, r"([+-]\d+)\s*%?\s*crit chance\b")
@@ -125,7 +126,9 @@ def encode_card_deltas(
     d_harv = _sum_signed_stat(txt, r"([+-]\d+)\s*%?\s*harvesting\b")
     d_luck = _sum_signed_stat(txt, r"([+-]\d+)\s*%?\s*luck\b")
 
-    if arch == "ranged":
+    if arch == "engineering":
+        d_primary = d_eng
+    elif arch == "ranged":
         d_primary = d_ranged
     elif arch == "elemental":
         d_primary = d_elem
@@ -217,7 +220,13 @@ class CardLearner:
         self.replay_cap = replay_cap
 
         self.model = CardValueNet(STATE_FEAT_DIM, CARD_DELTA_DIM).to(self.device)
-        self.optimizer = torch.optim.Adam(self.model.parameters(), lr=1e-3, weight_decay=1e-4)
+        # 3x higher LR on value_head so V(s) fully absorbs wave-death baselines (prevents Simpson's Paradox on Tier 3/4!)
+        self.optimizer = torch.optim.Adam(
+            [
+                {"params": self.model.value_head.parameters(), "lr": 3e-3, "weight_decay": 1e-4},
+                {"params": self.model.adv_head.parameters(), "lr": 8e-4, "weight_decay": 5e-4},
+            ]
+        )
         self.updates = 0
 
         self.rep_x = np.zeros((0, CARD_FEAT_DIM), dtype=np.float32)
@@ -289,7 +298,22 @@ class CardLearner:
         with torch.no_grad():
             t = torch.as_tensor(feat, dtype=torch.float32, device=self.device).unsqueeze(0)
             val = float(self.model(t).item())
-        return max(-3.0, min(12.0, val))
+        return max(-3.0, min(16.0, val))
+
+    def predict_advantage(
+        self,
+        card: dict[str, Any],
+        wave: int,
+        run_stats: dict[str, Any] | None,
+        enemy_codex: EnemyCodex | None,
+        fallback_weapon: str = "",
+    ) -> float:
+        """Wave-deconfounded marginal survival lift A(s, c) - A(s, 0)."""
+        feat = self.featurize(card, wave, run_stats, enemy_codex, fallback_weapon=fallback_weapon)
+        self.model.eval()
+        with torch.no_grad():
+            t = torch.as_tensor(feat, dtype=torch.float32, device=self.device).unsqueeze(0)
+            return float(self.model.advantage(t).item())
 
     def blend_score(
         self,
@@ -301,16 +325,21 @@ class CardLearner:
         fallback_weapon: str = "",
         explore: bool = False,
     ) -> float:
-        """Blend prior score with CardValueNet's learned stat/enemy prediction (+ exploration jitter)."""
+        """Residual Dueling RL score: prior_score + alpha * wave-deconfounded advantage A(s, c).
+
+        Using A(s, c) instead of V(s) + A(s, c) prevents Wave 8-10 death rates from collapsing
+        all late-game and Tier 3/4 card scores down to ~1.0!
+        """
         alpha = self.blend_alpha
         if alpha > 0.0:
-            pred = self.predict(card, wave, run_stats, enemy_codex, fallback_weapon=fallback_weapon)
-            score = (1.0 - alpha) * prior_score + alpha * pred
+            adv = self.predict_advantage(card, wave, run_stats, enemy_codex, fallback_weapon=fallback_weapon)
+            delta = max(-4.0, min(4.0, 2.0 * adv))
+            score = prior_score + alpha * delta
         else:
             score = prior_score
 
         if explore:
-            # Smooth exploration jitter so the AI tests Armor/Dodge/HP/Damage in varied stat contexts
+            # Smooth exploration jitter so the AI tests Armor/Dodge/HP/Damage/Tier-3-4 cards in varied contexts
             sigma = max(0.25, 0.85 * (0.985 ** self.updates))
             score += random.gauss(0.0, sigma)
         return max(0.0, score)

@@ -38,6 +38,8 @@ RANGED_WEAPONS = (
     "shredder", "medical_gun", "minigun", "laser", "taser", "harpoon",
 )
 ELEMENTAL_WEAPONS = ("wand", "torch", "lightning", "taser", "icicle", "plank", "flamethrower")
+ENGINEERING_WEAPONS = ("wrench", "screwdriver")
+ENGINEERING_CHARS = ("character_engineer", "character_builder")
 KNOWN_WEAPON_SETS = (
     "primitive", "precise", "gun", "medical", "blunt", "ethereal", "unarmed",
     "blade", "heavy", "medieval", "support", "tool", "elemental", "explosive", "naval", "legendary",
@@ -66,8 +68,11 @@ def weapon_base_name(weapon_id: str) -> str:
     return s
 
 
-def infer_archetype(weapons: list[str], fallback_weapon: str = "") -> str:
+def infer_archetype(weapons: list[str], fallback_weapon: str = "", character: str = "") -> str:
+    ch = character.lower().strip()
     joined = " ".join(weapons).lower() if weapons else fallback_weapon.lower()
+    if any(k in ch for k in ENGINEERING_CHARS) or any(k in joined for k in ENGINEERING_WEAPONS):
+        return "engineering"
     if not joined:
         return "melee"
     if any(k in joined for k in ELEMENTAL_WEAPONS):
@@ -80,6 +85,8 @@ def infer_archetype(weapons: list[str], fallback_weapon: str = "") -> str:
 def card_archetype(opt: dict[str, Any]) -> str:
     wid = str(opt.get("id", "")).lower()
     txt = str(opt.get("text", "")).lower()
+    if any(k in wid for k in ENGINEERING_WEAPONS) or "spawns a turret" in txt or "spawns a landmine" in txt:
+        return "engineering"
     if any(k in wid for k in ELEMENTAL_WEAPONS) or "elemental" in txt:
         return "elemental"
     if any(k in wid for k in RANGED_WEAPONS) or "(ranged)" in txt:
@@ -116,26 +123,31 @@ def tactics_prior(
     equipped: list[str] = [str(w) for w in rs.get("weapons", [])]
     equipped_bases = {weapon_base_name(w) for w in equipped}
     weapon_count = len(equipped)
-    arch = infer_archetype(equipped, fallback_weapon)
+    arch = infer_archetype(equipped, fallback_weapon, character=str(rs.get("character", "")))
+    tier = max(1, min(4, int(opt.get("tier", 1))))
 
     max_hp = int(rs.get("max_hp", 15))
     armor = int(rs.get("armor", 0))
     dodge = int(rs.get("dodge", 0))
     life_steal = int(rs.get("life_steal", 0))
     hp_regen = int(rs.get("hp_regen", 0))
+    atk_spd = int(rs.get("attack_speed", 0))
+    pct_dmg = int(rs.get("percent_damage", 0))
+    speed = int(rs.get("speed", 0))
     next_wave = wave + 1
     is_spike = next_wave in SPIKE_WAVES
 
     score = 4.0
 
-    # 1. Weapon matching, LEARNED set synergy tags, filling 6 slots, and merging tiers
+    # 1. Weapon matching, HIGHER-RARITY scaling (Tier 2/3/4), LEARNED set synergy tags, filling 6 slots
     if is_weapon:
         c_base = weapon_base_name(cid)
         c_arch = card_archetype(opt)
+        tier_wep_bonus = {1: 0.0, 2: 1.0, 3: 2.2, 4: 3.6}.get(tier, 0.0)
         if c_base in equipped_bases:
-            score += 4.2 if weapon_count < 6 else 3.0
+            score += (4.0 if weapon_count < 6 else 3.0) + tier_wep_bonus
         elif c_arch == arch:
-            score += 2.4 if weapon_count < 6 else 0.5
+            score += (2.4 if weapon_count < 6 else 1.0) + tier_wep_bonus * 0.85
         else:
             score -= 2.5
 
@@ -153,7 +165,6 @@ def tactics_prior(
                     bp_key = f"{tag}_{min(6, (new_cnt // 2) * 2)}" if new_cnt >= 2 else f"{tag}_2"
                     arm = stbl.get(bp_key)
                     if arm and arm.get("pulls", 0) > 0:
-                        # Shift bonus up/down based on whether this set actually survived more waves than baseline (4.5w)
                         emp_mean = float(arm["total_wave"]) / float(arm["pulls"])
                         learned_b = max(-1.0, min(4.0, (emp_mean - 3.0) * 0.55))
                         m = 3.0
@@ -171,52 +182,57 @@ def tactics_prior(
         if re.search(r"\+\d+\s*%?\s*xp gain", txt):
             score += 1.4
 
-    # 3. Live stat-deficit boosts & caps
-    need_healing = (life_steal + hp_regen) <= 1 and wave >= 4
-    need_hp = max_hp < int(18 + 2.5 * wave)
-    need_armor = armor < max(2, wave - 4)
+    # 3. Live Wave-20 stat-deficit boosts & caps (from `_shared/tactics.md`)
+    need_healing = (life_steal + hp_regen) <= 3 and wave >= 5
+    need_hp = max_hp < int(20 + 3.0 * wave)
+    need_armor = armor < max(2, wave - 3) and wave >= 4
+    need_speed = speed < 5 and wave >= 4
     dodge_capped = dodge >= 60
 
-    if re.search(r"\+\d+\s*%?\s*attack speed", txt):
-        score += 2.6 if wave >= 5 else 2.0
-    if re.search(r"\+\d+\s*%?\s*life steal", txt):
-        score += 3.6 if need_healing else (2.2 if wave >= 5 else 1.3)
+    if re.search(r"\+\d+\s*%?\s*attack speed", txt) and arch != "engineering":
+        score += 2.8 if (wave >= 5 and atk_spd < 15) else (2.4 if wave >= 5 else 2.0)
+    if re.search(r"\+\d+\s*%?\s*life steal", txt) and arch != "engineering":
+        fast_bonus = 0.5 if arch == "ranged" else 0.0
+        score += (3.6 if need_healing else (2.2 if wave >= 5 else 1.3)) + fast_bonus
     if re.search(r"\+\d+\s*%?\s*hp regeneration", txt):
-        score += 3.4 if need_healing else (2.0 if wave >= 5 else 1.2)
+        slow_bonus = 0.5 if arch in ("melee", "engineering") else 0.0
+        score += (3.6 if need_healing else (2.1 if wave >= 5 else 1.2)) + slow_bonus
     if re.search(r"\+\d+\s*%?\s*max hp", txt):
         w_hp = 2.8 if need_hp else 1.6
         score += w_hp + (0.8 if is_spike else 0.0)
     if re.search(r"\+\d+\s*%?\s*armor", txt):
-        w_arm = 3.2 if (need_armor or wave >= 9) else 1.7
+        w_arm = 3.4 if (need_armor or wave >= 7) else 1.8
         score += w_arm + (1.0 if is_spike else 0.0)
     if re.search(r"\+\d+\s*%?\s*dodge", txt) and not dodge_capped:
-        score += 2.8 if wave >= 10 else 0.9
-    if re.search(r"\+\d+\s*%?\s*damage\b", txt):
-        score += 1.9
-    if re.search(r"\+\d+\s*%?\s*crit chance", txt):
+        score += 3.0 if wave >= 9 else (1.5 if wave >= 6 else 0.9)
+    if re.search(r"\+\d+\s*%\s*damage\b", txt) and arch != "engineering":
+        score += 2.3 if (wave >= 5 and pct_dmg < 10) else 1.8
+    if re.search(r"\+\d+\s*%?\s*crit chance", txt) and arch != "engineering":
+        score += 1.5
+    if re.search(r"\+\d+\s*%?\s*speed\b", txt):
+        score += 2.4 if need_speed else 1.3
+    if re.search(r"\+\d+\s*%?\s*range\b", txt):
+        score += 1.6 if arch == "melee" else 0.7
+    if re.search(r"tree|pickup range|piercing|bounce", txt):
         score += 1.4
-    if re.search(r"\+\d+\s*%?\s*speed", txt):
-        score += 1.3
-    if re.search(r"\+\d+\s*%?\s*range", txt):
-        score += 1.5 if arch == "melee" else 0.7
-    if re.search(r"tree|pickup range", txt):
-        score += 1.2
 
-    # 4. Primary damage stat synergy
+    # 4. Primary damage stat synergy (including Engineering!)
     if arch == "melee" and re.search(r"\+\d+\s*%?\s*melee damage", txt):
-        score += 2.5
+        score += 2.6
     elif arch == "ranged" and re.search(r"\+\d+\s*%?\s*ranged damage", txt):
-        score += 2.5
+        score += 2.6
     elif arch == "elemental" and re.search(r"\+\d+\s*%?\s*elemental damage", txt):
-        score += 2.5
+        score += 2.6
+    elif arch == "engineering" and re.search(r"\+\d+\s*%?\s*engineering", txt):
+        score += 3.2
 
     # 5. Trap penalties
     for pat, pen in (
-        (r"-\d+\s*%?\s*armor", -2.8),
-        (r"-\d+\s*%?\s*attack speed", -2.6),
-        (r"-\d+\s*%?\s*max hp", -2.2),
-        (r"-\d+\s*%?\s*speed", -1.8),
-        (r"-\d+\s*%?\s*damage\b", -2.2),
+        (r"-\d+\s*%?\s*armor", -3.0),
+        (r"-\d+\s*%?\s*attack speed", -2.6 if arch != "engineering" else -0.5),
+        (r"-\d+\s*%?\s*max hp", -2.4),
+        (r"-\d+\s*%?\s*speed\b", -3.0 if need_speed else -1.9),
+        (r"-\d+\s*%\s*damage\b", -2.2 if arch != "engineering" else -0.3),
     ):
         if re.search(pat, txt):
             score += pen
@@ -226,14 +242,20 @@ def tactics_prior(
         score -= 3.2
     elif arch == "elemental" and re.search(r"-\d+\s*%?\s*elemental damage", txt):
         score -= 3.2
+    elif arch == "engineering" and re.search(r"-\d+\s*%?\s*engineering", txt):
+        score -= 3.5
 
-    return max(0.0, min(12.0, score))
+    # 6. Higher-rarity bonus for non-trap items (Tier 2/3/4 items carry bigger stats & unique passives!)
+    if (not is_weapon) and score >= 4.2 and tier >= 2:
+        score += {2: 0.6, 3: 1.5, 4: 2.6}.get(tier, 0.0)
+
+    return max(0.0, min(12.5, score))
 
 
 class BuildBandit:
     """Empirical-Bayes UCB1 bandit with learned combos, weapon sets, crate take/recycle, and level-up rerolls."""
 
-    def __init__(self, path: Path = BANDIT_PATH, c: float = 1.4, epsilon: float = 0.10) -> None:
+    def __init__(self, path: Path = BANDIT_PATH, c: float = 2.2, epsilon: float = 0.12) -> None:
         self.path = path
         self.c = c
         self.epsilon = epsilon
@@ -241,6 +263,7 @@ class BuildBandit:
         self.current_run_choices: dict[str, list[tuple[str, int, float]]] = {cat: [] for cat in CATEGORIES}
         self._upgrade_rerolls_used = 0
         self._last_upgrade_reroll_prev_best: float | None = None
+        self.last_character_id: str = ""
         self._load()
 
     def _load(self) -> None:
@@ -251,12 +274,35 @@ class BuildBandit:
             for cat in CATEGORIES:
                 if cat in data and isinstance(data[cat], dict):
                     self.stats[cat] = data[cat]
+            meta = data.get("_meta")
+            if isinstance(meta, dict):
+                self.last_character_id = str(meta.get("last_character", ""))
+            # Bootstrap/floor recency-weighted effective counts (Discounted UCB1) so stale arms never explode UCB
+            for cat in ("character", "weapon", "char_weapon"):
+                for arm in self.stats[cat].values():
+                    p = float(arm.get("pulls", 0))
+                    if p <= 0:
+                        continue
+                    if "eff_pulls" not in arm:
+                        ep = min(p, 18.0)
+                        mean_w = float(arm.get("total_wave", 0.0)) / p
+                        arm["eff_pulls"] = ep
+                        arm["eff_wave"] = mean_w * ep
+                    else:
+                        ep = float(arm["eff_pulls"])
+                        floor_p = min(p, 1.5)
+                        if ep < floor_p:
+                            mean_w = (float(arm.get("eff_wave", 0.0)) / ep) if ep > 1e-6 else (float(arm.get("total_wave", 0.0)) / p)
+                            arm["eff_pulls"] = floor_p
+                            arm["eff_wave"] = mean_w * floor_p
         except Exception:
             pass
 
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.stats, indent=2, sort_keys=True), encoding="utf-8")
+        payload: dict[str, Any] = dict(self.stats)
+        payload["_meta"] = {"last_character": self.last_character_id}
+        self.path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
 
     def active_character(self) -> str:
         cs = self.current_run_choices.get("character", [])
@@ -311,7 +357,10 @@ class BuildBandit:
 
         gold = max(1.0, float(rs.get("gold", 50)))
         price = float(card.get("price", 0))
-        price_pen = 0.6 * min(1.5, price / gold)
+        tier = max(1, min(4, int(card.get("tier", 1))))
+        # Never penalize Tier 3/4 purple/red upgrades merely because they cost more gold!
+        price_scale = 0.0 if tier >= 4 else (0.3 if tier == 3 else 1.0)
+        price_pen = 0.55 * price_scale * min(1.5, price / gold)
         bandit_score = max(0.0, post + bonus - price_pen)
 
         if card_learner is not None:
@@ -326,8 +375,7 @@ class BuildBandit:
                     explore=explore,
                 )
             )
-            alpha = float(getattr(card_learner, "blend_alpha", 0.0))
-            return max(0.0, blended - alpha * 0.5 * price_pen)
+            return max(0.0, blended)
         return bandit_score
 
     def track_shop_buy(self, item_id: str, run_stats: dict[str, Any] | None = None, wave: int = 1) -> None:
@@ -374,15 +422,20 @@ class BuildBandit:
 
             best_opt = options[0]
             best_score = -1e9
+            tot_eff = sum(float(v.get("eff_pulls", v.get("pulls", 0))) for v in pair_tbl.values()) + 2.0
             for o in options:
                 g_arm = table.get(o["id"])
-                g_mean = (float(g_arm["total_wave"]) / max(1.0, float(g_arm["pulls"]))) if g_arm else 4.0
+                if g_arm:
+                    gp = max(1e-6, float(g_arm.get("eff_pulls", g_arm.get("pulls", 0))))
+                    g_mean = float(g_arm.get("eff_wave", g_arm.get("total_wave", 0.0))) / gp
+                else:
+                    g_mean = 4.0
                 p_arm = pair_tbl.get(f"{char_id}+{o['id']}") if char_id else None
-                p_pulls = float(p_arm["pulls"]) if p_arm else 0.0
-                p_sum = float(p_arm["total_wave"]) if p_arm else 0.0
+                p_pulls = float(p_arm.get("eff_pulls", p_arm.get("pulls", 0))) if p_arm else 0.0
+                p_sum = float(p_arm.get("eff_wave", p_arm.get("total_wave", 0.0))) if p_arm else 0.0
                 m = 2.0
                 post = (p_sum + m * g_mean) / (p_pulls + m)
-                bonus = (self.c * math.sqrt(math.log(total_pulls) / (p_pulls + 1.0))) if explore else 0.0
+                bonus = (self.c * math.sqrt(math.log(max(2.0, tot_eff)) / (p_pulls + 1.0))) if explore else 0.0
                 score = post + bonus + random.uniform(0.0, 1e-4)
                 if score > best_score:
                     best_score = score
@@ -556,36 +609,64 @@ class BuildBandit:
                 )
             return best_opt
 
-        # ---- 4. Character selection: pure UCB1 (+ anti-lock-in re-exploration for Tier-4 chars) ----
-        if explore:
-            unseen = [o for o in options if table.get(o["id"], {}).get("pulls", 0) == 0]
+        # ---- 4. Character selection: 7-Run Fair Trial + 70/25/5 Tiered Sampling + STRICT no-back-to-back! ----
+        cand_opts = options
+        if explore and category == "character" and len(options) > 1 and self.last_character_id:
+            non_repeat = [o for o in options if o["id"] != self.last_character_id]
+            if non_repeat:
+                cand_opts = non_repeat
+
+        if explore and category == "character":
+            # Guarantee every newly unlocked or under-tested character gets a fair 10-run trial (tests multiple weapons!)
+            min_trial = 10
+            under_trial = [o for o in cand_opts if int(table.get(o["id"], {}).get("pulls", 0)) < min_trial]
+            if under_trial:
+                min_p = min(int(table.get(o["id"], {}).get("pulls", 0)) for o in under_trial)
+                least_tried = [o for o in under_trial if int(table.get(o["id"], {}).get("pulls", 0)) == min_p]
+                chosen = random.choice(least_tried)
+                self._track(category, chosen["id"], wave=0)
+                return chosen
+        elif explore:
+            unseen = [o for o in cand_opts if table.get(o["id"], {}).get("pulls", 0) == 0]
             if unseen:
                 chosen = random.choice(unseen)
                 self._track(category, chosen["id"], wave=0)
                 return chosen
-            tot_c_pulls = sum(int(v.get("pulls", 0)) for v in table.values())
-            max_c_share = (max((int(v.get("pulls", 0)) for v in table.values()), default=0) / tot_c_pulls) if tot_c_pulls > 0 else 0.0
-            eff_eps = 0.18 if (category == "character" and max_c_share > 0.45) else self.epsilon
-            if random.random() < eff_eps:
-                chosen = random.choice(options)
-                self._track(category, chosen["id"], wave=0)
-                return chosen
 
-        total_pulls = sum(int(v.get("pulls", 0)) for v in table.values()) + 1
-        best_opt = options[0]
-        best_score = -1e9
-        for o in options:
+        total_pulls = sum(float(v.get("eff_pulls", v.get("pulls", 0))) for v in table.values()) + 1.0
+        scored_opts: list[tuple[float, dict[str, Any]]] = []
+        for o in cand_opts:
             arm = table.get(o["id"])
-            if not arm or arm.get("pulls", 0) == 0:
+            if not arm or float(arm.get("eff_pulls", arm.get("pulls", 0))) <= 1e-6:
                 score = 0.0
             else:
-                pulls = float(arm["pulls"])
-                mean_w = float(arm["total_wave"]) / pulls
-                bonus = (self.c * math.sqrt(math.log(total_pulls) / pulls)) if explore else 0.0
+                pulls = float(arm.get("eff_pulls", arm.get("pulls", 0)))
+                mean_w = float(arm.get("eff_wave", arm.get("total_wave", 0.0))) / pulls
+                bonus = (self.c * math.sqrt(math.log(max(2.0, total_pulls)) / (pulls + 1.0))) if explore else 0.0
                 score = mean_w + bonus + random.uniform(0.0, 1e-4)
-            if score > best_score:
-                best_score = score
-                best_opt = o
+            scored_opts.append((score, o))
+        scored_opts.sort(key=lambda pair: pair[0], reverse=True)
+
+        if explore and category == "character" and len(scored_opts) > 1:
+            # 70% Top-5 (Softmax weighted), 25% Ranks 6-15 (late bloomers), 5% Full tail (nothing ever exiled!)
+            top5 = scored_opts[:5]
+            mid10 = scored_opts[5:15]
+            tail = scored_opts[15:]
+            roll = random.random()
+            if roll < 0.70 or not mid10:
+                # Softmax temperature T=1.5 over Top-5 UCB scores
+                max_s = top5[0][0]
+                weights = [math.exp((sc - max_s) / 1.5) for sc, _ in top5]
+                best_opt = random.choices([o for _, o in top5], weights=weights, k=1)[0]
+            elif roll < 0.95 or not tail:
+                best_opt = random.choice([o for _, o in mid10])
+            else:
+                best_opt = random.choice([o for _, o in tail])
+        elif explore and random.random() < self.epsilon:
+            best_opt = random.choice(cand_opts)
+        else:
+            best_opt = scored_opts[0][1]
+
         self._track(category, best_opt["id"], wave=0)
         return best_opt
 
@@ -593,10 +674,29 @@ class BuildBandit:
         if category in self.current_run_choices:
             self.current_run_choices[category].append((arm_id, int(wave), float(bonus)))
 
-    def record_run(self, max_wave: int, run_reward: float, wave_returns: dict[int, float] | None = None) -> None:
-        """Credit every decision using discounted future wave returns (removes survivorship bias!)."""
+    def record_run(
+        self,
+        max_wave: int,
+        run_reward: float,
+        wave_returns: dict[int, float] | None = None,
+        won_run: bool = False,
+    ) -> None:
+        """Credit every decision using discounted returns, recency decay, and convex Wave-20 credit."""
         mid_run_cats = {"upgrade", "upgrade_reroll", "crate_choice", "shop_item", "arch_item", "weapon_set"}
+        recency_cats = {"character", "weapon", "char_weapon"}
+        decay = 0.992
         wret = wave_returns or {}
+
+        # Gently decay old start-of-run arm weights (floored at >= 1.5 so skipped weak chars never explode UCB!)
+        for rcat in recency_cats:
+            for arm in self.stats.setdefault(rcat, {}).values():
+                if "eff_pulls" in arm and float(arm.get("pulls", 0)) > 0:
+                    old_ep = float(arm["eff_pulls"])
+                    new_ep = max(min(float(arm["pulls"]), 1.5), old_ep * decay)
+                    mean_w = (float(arm["eff_wave"]) / old_ep) if old_ep > 1e-6 else 0.0
+                    arm["eff_pulls"] = new_ep
+                    arm["eff_wave"] = mean_w * new_ep
+
         for cat, chosen_triples in self.current_run_choices.items():
             table = self.stats.setdefault(cat, {})
             earliest: dict[str, tuple[int, float]] = {}
@@ -606,17 +706,28 @@ class BuildBandit:
             for arm_id, (w_pick, bonus) in earliest.items():
                 arm = table.setdefault(arm_id, {"pulls": 0, "total_wave": 0.0, "total_reward": 0.0, "best_wave": 0})
                 if cat in mid_run_cats and w_pick > 0:
-                    # Use discounted future-wave return if provided, else future waves survived + 2
                     base = float(wret[w_pick]) if w_pick in wret else float(max(0, max_wave - w_pick) + 2)
                     credit = base + bonus
                 else:
-                    # Punish character/weapon combos that die below Wave 7 harder (W1: -2.0 -> W6: +5.5 -> W7+: unchanged)
-                    early_pen = max(0, 7 - int(max_wave)) * 0.5
-                    credit = float(max_wave) - early_pen + bonus
+                    # Convex Wave-20 credit: harsh below W7, quadratic boost above W10, +10 Wave-20 Victory jackpot!
+                    mw = int(max_wave)
+                    if mw < 7:
+                        credit = float(mw) - (7 - mw) * 0.5 + bonus
+                    elif mw <= 10:
+                        credit = float(mw) + bonus
+                    else:
+                        credit = float(mw) + 0.10 * float((mw - 10) ** 2) + (10.0 if won_run else 0.0) + bonus
                 arm["pulls"] = int(arm["pulls"]) + 1
                 arm["total_wave"] = float(arm["total_wave"]) + credit
                 arm["total_reward"] = float(arm["total_reward"]) + float(run_reward)
                 arm["best_wave"] = max(int(arm["best_wave"]), int(max_wave))
+                if cat in recency_cats:
+                    arm["eff_pulls"] = float(arm.get("eff_pulls", 0.0)) + 1.0
+                    arm["eff_wave"] = float(arm.get("eff_wave", 0.0)) + credit
+        # Remember last played character so the next run strictly never repeats it back-to-back!
+        finished_char = self.active_character()
+        if finished_char:
+            self.last_character_id = finished_char
         self.current_run_choices = {cat: [] for cat in CATEGORIES}
         self._upgrade_rerolls_used = 0
         self._last_upgrade_reroll_prev_best = None

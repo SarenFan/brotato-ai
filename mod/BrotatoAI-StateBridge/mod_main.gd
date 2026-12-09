@@ -218,7 +218,8 @@ func _read_run_stats() -> Dictionary:
 		"range": 0,
 		"speed": 0,
 		"luck": 0,
-		"harvesting": 0
+		"harvesting": 0,
+		"run_won": false
 	}
 	var rd = get_node_or_null("/root/RunData")
 	if rd == null:
@@ -226,6 +227,10 @@ func _read_run_stats() -> Dictionary:
 	var cw = rd.get("current_wave")
 	if cw != null:
 		stats["wave"] = int(cw)
+	if rd.has_method("is_run_won"):
+		stats["run_won"] = bool(rd.call("is_run_won"))
+	elif rd.get("is_run_won") != null:
+		stats["run_won"] = bool(rd.get("is_run_won"))
 	var pds = rd.get("players_data")
 	if not (pds is Array) or pds.empty():
 		return stats
@@ -1230,8 +1235,17 @@ func _serialize_enemy(e: Node2D) -> Dictionary:
 			var bd = st.get("base_damage")
 			if bd != null and float(bd) > 0.0:
 				dmg = float(bd)
-	var ename: String = str(e.name)
-	var ename_low: String = ename.to_lower()
+	var fpath: String = str(e.filename)
+	var etype: String = ""
+	if fpath != "":
+		etype = fpath.get_file().get_basename()
+	if etype == "" and st != null:
+		var srp = st.get("resource_path")
+		if srp != null and str(srp) != "":
+			etype = str(srp).get_file().get_basename()
+	if etype == "":
+		etype = str(e.name)
+	var ename_low: String = (etype + " " + fpath + " " + str(e.name)).to_lower()
 	var is_elite: bool = e.is_in_group("bosses") or e.is_in_group("elites") or ("boss" in ename_low) or ("elite" in ename_low) or (max_hp >= 300.0)
 	return {
 		"x": float(e.global_position.x),
@@ -1244,7 +1258,7 @@ func _serialize_enemy(e: Node2D) -> Dictionary:
 		"proj_damage": proj_dmg,
 		"speed": spd,
 		"is_elite": is_elite,
-		"type": ename
+		"type": etype
 	}
 
 
