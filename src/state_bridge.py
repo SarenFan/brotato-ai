@@ -142,7 +142,21 @@ def packet_to_obs(pkt: dict[str, Any]) -> list[float]:
         d = math.hypot(dx, dy)
         if d < RADAR_RANGE:
             s = _sector(dx, dy)
-            c = 1.0 - (d / RADAR_RANGE)
+            base_c = 1.0 - (d / RADAR_RANGE)
+            # Threat perception upgrade (in-place, OBS_DIM=177 preserved):
+            # Weight elites/bosses, heavy-damage enemies, and fast chargers closing toward player!
+            mult = 1.0
+            if bool(e.get("is_elite", False)) or float(e.get("max_hp", 0.0)) >= 300.0:
+                mult *= 1.25
+            if float(e.get("damage", 1.0)) >= 12.0:
+                mult *= 1.12
+            if d > 1e-3:
+                evx = float(e.get("vx", 0.0))
+                evy = float(e.get("vy", 0.0))
+                closing = (-dx * evx - dy * evy) / d
+                if closing > 120.0:
+                    mult *= 1.15
+            c = min(1.0, base_c * mult)
             if c > threat_radar[s]:
                 threat_radar[s] = c
 
@@ -152,7 +166,21 @@ def packet_to_obs(pkt: dict[str, Any]) -> list[float]:
         d = math.hypot(dx, dy)
         if d < RADAR_RANGE:
             s = _sector(dx, dy)
-            c = min(1.0, (1.0 - (d / RADAR_RANGE)) * 1.15)
+            base_c = 1.0 - (d / RADAR_RANGE)
+            # Velocity-aligned bullet threat: bullets flying AT you stand out (1.30x); bullets moving away fade (0.25x)!
+            p_mult = 1.15
+            pvx = float(pr.get("vx", 0.0))
+            pvy = float(pr.get("vy", 0.0))
+            pspd = math.hypot(pvx, pvy)
+            if d > 1e-3 and pspd > 1e-3:
+                cos_toward = (-dx * pvx - dy * pvy) / (d * pspd)
+                if cos_toward > 0.25:
+                    p_mult = 1.30
+                elif cos_toward < -0.20:
+                    p_mult = 0.25
+                else:
+                    p_mult = 0.85
+            c = min(1.0, base_c * p_mult)
             if c > threat_radar[s]:
                 threat_radar[s] = c
 
@@ -215,6 +243,27 @@ class StateReceiver:
             raw, _ = self.sock.recvfrom(65535)
         except socket.timeout:
             return None, 0.0
+        t0 = time.perf_counter()
+        pkt = json.loads(raw.decode("utf-8"))
+        parse_ms = (time.perf_counter() - t0) * 1000.0
+        return pkt, parse_ms
+
+    def recv_latest(self) -> tuple[dict[str, Any] | None, float]:
+        """Wait for a packet, then drain any queued stale UDP frames and return ONLY the newest packet."""
+        try:
+            raw, _ = self.sock.recvfrom(65535)
+        except socket.timeout:
+            return None, 0.0
+        prev_timeout = self.sock.gettimeout()
+        self.sock.settimeout(0.0)
+        try:
+            while True:
+                try:
+                    raw, _ = self.sock.recvfrom(65535)
+                except (BlockingIOError, socket.timeout, OSError):
+                    break
+        finally:
+            self.sock.settimeout(prev_timeout)
         t0 = time.perf_counter()
         pkt = json.loads(raw.decode("utf-8"))
         parse_ms = (time.perf_counter() - t0) * 1000.0

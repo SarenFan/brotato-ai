@@ -277,10 +277,19 @@ class ShopAgent:
             self._last_combine_weapons_sig = None
 
         # Score cards & identify best candidate for each macro-action
-        best_buy: tuple[float, dict[str, Any]] | None = None
+        best_buy: tuple[float, float, dict[str, Any]] | None = None  # (buy_priority, raw_score, card)
         best_lock: tuple[float, dict[str, Any]] | None = None
         best_blocked_weapon: tuple[float, dict[str, Any]] | None = None
         worst_ban: tuple[float, dict[str, Any]] | None = None
+
+        char_id = str(run_stats.get("character", "")).lower()
+        max_wep_tier = int(shop_state.get("max_weapon_tier", 2 if char_id == "character_wildling" else 4))
+        arch_now = infer_archetype(
+            [str(w["id"]) for w in equipped] if equipped else [str(w) for w in run_stats.get("weapons", [])],
+            bandit.active_weapon(),
+            character=char_id,
+        )
+        weakest_eq_tier = min((int(w.get("tier", 1)) for w in equipped), default=0)
 
         for c in cards:
             prior_sc = tactics_prior(
@@ -300,23 +309,42 @@ class ShopAgent:
                     )
                 )
             price = int(c.get("price", 0))
+            c_is_wep = bool(c.get("is_weapon", False))
+            c_tier = int(c.get("tier", 1))
+            tier_illegal = c_is_wep and (c_tier > max_wep_tier)
             affordable = bool(c.get("affordable", price <= gold)) and (price <= gold)
-            slot_blocked = bool(c.get("slot_blocked", False))
+            slot_blocked = bool(c.get("slot_blocked", False)) or tier_illegal
             can_buy = bool(c.get("can_buy", False)) and affordable and (not slot_blocked)
 
-            if c.get("can_ban", False) and (not c.get("is_weapon", False)):
+            if c.get("can_ban", False) and (not c_is_wep):
                 if worst_ban is None or ban_eval < worst_ban[0]:
                     worst_ban = (ban_eval, c)
 
             if can_buy:
-                if best_buy is None or sc > best_buy[0]:
-                    best_buy = (sc, c)
-            elif slot_blocked and affordable and c.get("is_weapon", False):
+                # Higher-tier-first buy ordering: secure affordable Purple (T3) / Red (T4) upgrades BEFORE spending
+                # gold on cheap White filler that could lock you out of the high-tier item!
+                tier_buy_lift = ({3: 1.4, 4: 2.4}.get(c_tier, 0.0) if sc >= 5.5 else 0.0)
+                buy_prio = sc + tier_buy_lift
+                if best_buy is None or buy_prio > best_buy[0]:
+                    best_buy = (buy_prio, sc, c)
+            elif slot_blocked and affordable and c_is_wep and (not tier_illegal):
                 if best_blocked_weapon is None or sc > best_blocked_weapon[0]:
                     best_blocked_weapon = (sc, c)
-            elif (not affordable) and c.get("can_lock", False) and not c.get("is_locked", False):
-                if best_lock is None or sc > best_lock[0]:
-                    best_lock = (sc, c)
+
+            # High-rarity weapons/items that can't be bought right now (unaffordable OR tier-3/4 slot-blocked)
+            # must be eligible for LOCK so they aren't wiped by REROLL or SAVE_GO!
+            lock_candidate = (
+                (not can_buy)
+                and (not tier_illegal)
+                and bool(c.get("can_lock", False))
+                and (not bool(c.get("is_locked", False)))
+                and ((not affordable) or (slot_blocked and c_is_wep and c_tier >= 3 and c_tier > weakest_eq_tier))
+            )
+            if lock_candidate:
+                # Prioritize higher-rarity matching weapon upgrades slightly when multiple cards are lockable
+                lock_rank = sc + (1.2 if (c_is_wep and c_tier >= 3 and c_tier > weakest_eq_tier and card_archetype(c) == arch_now) else 0.0)
+                if best_lock is None or lock_rank > best_lock[0]:
+                    best_lock = (lock_rank, c)
 
         # Candidate for COMBINE (prefer upgrading highest-tier pair into Tier 3 Purple / Tier 4 Red!)
         combinable = [w for w in equipped if w.get("can_combine", False)]
@@ -344,8 +372,8 @@ class ShopAgent:
                     recycle_is_upgrade = True
                     recycle_upgrade_tier = b_tier
 
-        best_buy_score = best_buy[0] if best_buy else 0.0
-        best_buy_price = int(best_buy[1].get("price", 0)) if best_buy else 0
+        best_buy_score = best_buy[1] if best_buy else 0.0
+        best_buy_price = int(best_buy[2].get("price", 0)) if best_buy else 0
         best_lock_score = best_lock[0] if best_lock else 0.0
         worst_ban_prior = worst_ban[0] if worst_ban else 99.0
         deficit = compute_survival_deficit(wave, run_stats)
@@ -374,8 +402,23 @@ class ShopAgent:
         ):
             legal.append(ACT_REROLL)
         best_lock_tier = int(best_lock[1].get("tier", 1)) if best_lock else 1
-        lock_worthy = (best_lock_score >= 7.5) or (best_lock_tier >= 3 and best_lock_score >= 6.2)
-        if best_lock is not None and lock_worthy and self._locks_this_shop < 1:
+        best_lock_is_wep = bool(best_lock[1].get("is_weapon", False)) if best_lock else False
+        best_lock_is_wep_upgrade = (
+            best_lock is not None
+            and best_lock_is_wep
+            and best_lock_tier >= 2
+            and best_lock_tier > weakest_eq_tier
+            and card_archetype(best_lock[1]) == arch_now
+            and best_lock_score >= 6.2
+        )
+        lock_worthy = (
+            best_lock_is_wep_upgrade
+            or (best_lock_tier >= 3 and best_lock_score >= 6.2)
+            or (best_lock_score >= 7.5)
+        )
+        # Allow up to 2 locks per shop if a 2nd high-rarity weapon/card shows up!
+        max_locks = 2 if (best_lock_is_wep_upgrade or best_lock_tier >= 3 or best_lock_score >= 8.2) else 1
+        if best_lock is not None and lock_worthy and self._locks_this_shop < max_locks:
             legal.append(ACT_LOCK)
         # Only COMBINE when we can refill/upgrade the freed slot (prevents walking into Wave 14 with 5/6 weapons!)
         can_refill_after_combine = (
@@ -390,9 +433,25 @@ class ShopAgent:
         if worst_ban is not None and self._bans_this_shop < 2 and worst_ban_prior <= 4.0:
             legal.append(ACT_BAN)
 
-        # Never allow walking out of the shop hoarding 120+ gold while a good buy or cheap reroll is available!
+        # Never wipe an unlocked Tier-3/4 matching weapon upgrade (or S-tier Tier-3/4 card) with REROLL or SAVE_GO!
+        # Locking is 100% free (0g) and preserves it across rerolls and into the next wave.
+        must_lock_high_rarity = (
+            ACT_LOCK in legal
+            and (
+                (best_lock_is_wep_upgrade and best_lock_tier >= 3)
+                or (best_lock_tier >= 4 and best_lock_score >= 7.0)
+            )
+        )
+        if must_lock_high_rarity:
+            if ACT_REROLL in legal:
+                legal.remove(ACT_REROLL)
+            if ACT_GO in legal:
+                legal.remove(ACT_GO)
+
+        # Never allow walking out hoarding gold while behind on Wave 6-20 HP/Armor/Dodge or >= 120g!
+        spend_thresh = 85 if (wave >= 6 and deficit >= 0.40) else 120
         must_spend = (
-            gold >= 120
+            gold >= spend_thresh
             and (
                 (ACT_BUY in legal and best_buy_score >= 5.5)
                 or (ACT_REROLL in legal and reroll_cost <= int(0.25 * gold))
@@ -415,10 +474,12 @@ class ShopAgent:
             next_danger=learned_danger,
         )
 
-        # Epsilon-greedy over 7-action ShopQNet (never random-explore SAVE_GO when a great affordable buy is sitting there!)
+        # Epsilon-greedy over 7-action ShopQNet (give LOCK healthy exploration share when lockable gear is present!)
         eps = max(0.06, 0.20 * (0.985 ** self.updates)) if explore else 0.0
         if explore and random.random() < eps:
             explore_pool = [a for a in legal if not (a == ACT_GO and gold >= 40 and best_buy_score >= 6.5)] or legal
+            if ACT_LOCK in explore_pool and (best_lock_is_wep_upgrade or best_lock_tier >= 3):
+                explore_pool = explore_pool + [ACT_LOCK, ACT_LOCK]
             macro = random.choice(explore_pool)
         elif self.updates < 15:
             if ACT_BAN in legal and worst_ban_prior <= 2.5:
@@ -442,8 +503,12 @@ class ShopAgent:
 
         # Principled immediate shaping + ESCALATING repeat-mistake penalties!
         shaping = 0.0
+        high_val_unlocked = (
+            ACT_LOCK in legal
+            and (best_lock_is_wep_upgrade or best_lock_tier >= 3 or best_lock_score >= 8.2)
+        )
         if macro == ACT_BUY and best_buy is not None:
-            card = best_buy[1]
+            card = best_buy[2]
             cost_ratio = best_buy_price / max(1.0, float(gold))
             if best_buy_score < 4.4:
                 shaping = self._mistake_penalty("junk_buy", 1.4)
@@ -476,11 +541,14 @@ class ShopAgent:
                 wave <= 2
                 and weapons_filled < 6
                 and reroll_cost <= 6
-                and (best_buy is None or not bool(best_buy[1].get("is_weapon", False)))
+                and (best_buy is None or not bool(best_buy[2].get("is_weapon", False)))
             )
             # Punish reroll-spamming past a solid affordable item!
             if (not w12_wep_hunt) and best_buy is not None and best_buy_score >= 6.0:
                 shaping += self._mistake_penalty("wasteful_reroll", 0.65)
+            # Punish wiping an unlocked high-value weapon/item with REROLL instead of locking it first!
+            if high_val_unlocked:
+                shaping += self._mistake_penalty("missed_lock", 1.8)
             self._last_reroll_prev_best = best_buy_score
             detail = f"REROLL (cost={reroll_cost}/{gold}g, best_now={best_buy_score:.1f})"
             out = ("reroll", -1, detail)
@@ -488,7 +556,16 @@ class ShopAgent:
         elif macro == ACT_LOCK and best_lock is not None:
             card = best_lock[1]
             self._locks_this_shop += 1
-            shaping = (+0.55 if best_lock_tier >= 3 else +0.25) if lock_worthy else self._mistake_penalty("bad_lock", 0.6)
+            if lock_worthy:
+                self._clear_mistake("missed_lock")
+                if best_lock_is_wep_upgrade and best_lock_tier >= 3:
+                    shaping = +1.35
+                elif best_lock_is_wep_upgrade or best_lock_tier >= 3:
+                    shaping = +0.95
+                else:
+                    shaping = +0.55
+            else:
+                shaping = self._mistake_penalty("bad_lock", 0.6)
             detail = f"LOCK {card['id']} (t{best_lock_tier}, score={best_lock_score:.1f}, price={card.get('price', 0)}/{gold}g)"
             out = ("lock", int(card["idx"]), detail)
 
@@ -532,7 +609,11 @@ class ShopAgent:
 
         else:
             self.last_shop_gold_left = gold
-            if gold >= 120:
+            if high_val_unlocked:
+                # Punish walking out of the shop without locking a high-rarity weapon/card (LOCK is free!)
+                shaping = self._mistake_penalty("missed_lock", 1.6)
+                self._clear_mistake("hoard_shop")
+            elif gold >= 120:
                 # Escalating punishment for walking out of shop hoarding large gold!
                 base_h = 1.8 + min(3.0, (gold - 120.0) / 100.0)
                 shaping = self._mistake_penalty("hoard_shop", base_h)

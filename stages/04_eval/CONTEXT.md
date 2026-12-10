@@ -12,12 +12,13 @@ Do NOT load: `stages/01_state-bridge/`, `stages/02_dataset/`, or raw checkpoint 
 
 ## Process
 1. Confirm `../03_train/output/check.md` starts with `pass` and `../03_train/output/ppo_live.pt` exists.
-2. Run `python src/plot_learning_curve.py` from the workspace root to generate `output/learning_curve.svg`.
-3. Copy `../../_templates/run-report.md` to `output/run-report.md` for the evaluation sweep.
-4. Verify the `F8` panic-stop hotkey works, then run `python src/play_live.py --mode ppo --speed 1.0` for at least 5 hands-free Danger 0 episodes and log mean wave reached, max wave cleared, learned stat priorities, and p95 inference latency.
+2. Run `python src/eval_benchmark.py` and `python src/plot_learning_curve.py` from the workspace root to generate `output/ablation-report.md` and `output/learning_curve.svg`.
+3. Verify the `F8` panic-stop hotkey works, then run `python src/eval_benchmark.py --live --episodes 5 --mode ppo --speed 1.0` (or `python src/play_live.py --mode ppo --speed 1.0`) for at least 5 hands-free Danger 0 episodes to write `output/run-report.md` (with mean wave, median wave, W10+/W20 rates, character breakdown, and p95 inference latency).
+4. Compare PPO against the reactive baseline via `python src/eval_benchmark.py --live --episodes 5 --mode reactive --speed 1.0`.
 5. Capture a short gameplay clip/GIF of the best run, document top failure modes in `output/run-report.md`, and update root `README.md` with the latest verified benchmark table.
 
 ## Outputs
+- `ablation-report.md` -> `output/`
 - `learning_curve.svg` -> `output/`
 - `run-report.md` -> `output/`
 - `check.md` -> `output/`

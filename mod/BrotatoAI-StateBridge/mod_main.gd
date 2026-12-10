@@ -219,7 +219,15 @@ func _read_run_stats() -> Dictionary:
 		"speed": 0,
 		"luck": 0,
 		"harvesting": 0,
-		"run_won": false
+		"run_won": false,
+		"owned_synergies": {
+			"total_items": 0,
+			"trees": 0,
+			"turrets": 0,
+			"burn": 0,
+			"explosive": 0,
+			"pierce_bounce": 0
+		}
 	}
 	var rd = get_node_or_null("/root/RunData")
 	if rd == null:
@@ -258,6 +266,40 @@ func _read_run_stats() -> Dictionary:
 							wsets.append(_slugify(str(s_obj.get("my_id"))))
 		stats["weapons"] = wlist
 		stats["weapon_sets"] = wsets
+	var owned = pd.get("items")
+	if owned is Array:
+		var syn_total: int = 0
+		var syn_trees: int = 0
+		var syn_turrets: int = 0
+		var syn_burn: int = 0
+		var syn_expl: int = 0
+		var syn_pierce: int = 0
+		for it in owned:
+			if it == null:
+				continue
+			syn_total += 1
+			var iid_raw = it.get("my_id")
+			if iid_raw == null:
+				continue
+			var iid: String = _slugify(str(iid_raw))
+			if "tree" in iid or "lumberjack" in iid or "pocket_factory" in iid:
+				syn_trees += 1
+			if "turret" in iid or "mine" in iid or "structure" in iid or "pocket_factory" in iid:
+				syn_turrets += 1
+			if "sausage" in iid or "snake" in iid or "fire" in iid or "burn" in iid or "eye_surgery" in iid:
+				syn_burn += 1
+			if "rip_and_tear" in iid or "spicy_sauce" in iid or "explos" in iid or "dynamite" in iid or "cyberball" in iid:
+				syn_expl += 1
+			if "bandana" in iid or "ricochet" in iid or "baby_with_a_beard" in iid or "pumpkin" in iid:
+				syn_pierce += 1
+		stats["owned_synergies"] = {
+			"total_items": syn_total,
+			"trees": syn_trees,
+			"turrets": syn_turrets,
+			"burn": syn_burn,
+			"explosive": syn_expl,
+			"pierce_bounce": syn_pierce
+		}
 	var eff = pd.get("effects")
 	var keys = get_node_or_null("/root/Keys")
 	if eff is Dictionary:

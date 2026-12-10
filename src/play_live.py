@@ -152,7 +152,7 @@ def main() -> None:
                 print("\n[F8] Panic-stop triggered! Stopping AI cleanly.")
                 break
 
-            pkt, _ = rx.recv()
+            pkt, _ = rx.recv_latest()
             if pkt is None:
                 continue
             if validate_packet(pkt):

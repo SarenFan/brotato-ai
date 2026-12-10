@@ -30,6 +30,7 @@ CATEGORIES = (
     "crate_choice",
     "shop_item",
     "arch_item",
+    "char_item",
 )
 SPIKE_WAVES = {9, 11, 12, 14, 15, 17, 20}
 
@@ -95,16 +96,30 @@ def card_archetype(opt: dict[str, Any]) -> str:
 
 
 def compute_survival_deficit(wave: int, run_stats: dict[str, Any] | None) -> float:
-    """Return normalized [0, 1] survival stat deficit (HP, Armor, Healing) for ShopQNet state."""
+    """Return normalized [0, 1] survival stat deficit (HP, Armor, Dodge, Healing) scaled all the way to Wave 20."""
     rs = run_stats or {}
+    ch = str(rs.get("character", "")).lower()
+    w = max(1, int(wave))
     max_hp = int(rs.get("max_hp", 15))
     armor = int(rs.get("armor", 0))
+    dodge = int(rs.get("dodge", 0))
     life_steal = int(rs.get("life_steal", 0))
     hp_regen = int(rs.get("hp_regen", 0))
-    d_hp = max(0.0, 1.0 - max_hp / max(18.0, 18.0 + 2.5 * wave))
-    d_arm = max(0.0, 1.0 - armor / max(2.0, float(wave - 2))) if wave >= 4 else 0.0
-    d_heal = 1.0 if (wave >= 4 and (life_steal + hp_regen) <= 1) else 0.0
-    return min(1.0, (d_hp + d_arm + d_heal) / 3.0)
+
+    target_hp = 20.0 + 3.5 * w
+    target_arm = max(2.0, 0.9 * (w - 2))
+    target_ddg = min(60.0, max(0.0, 3.8 * (w - 5)))
+    target_heal = max(2.0, 0.8 * w)
+
+    d_hp = max(0.0, min(1.0, (target_hp - max_hp) / max(15.0, target_hp)))
+    d_arm = max(0.0, min(1.0, (target_arm - armor) / max(4.0, target_arm))) if w >= 4 else 0.0
+    d_ddg = max(0.0, min(1.0, (target_ddg - dodge) / max(15.0, target_ddg))) if (w >= 7 and target_ddg > 0) else 0.0
+    if ch == "character_golem":
+        d_heal = 0.0
+    else:
+        eff_heal = max(0, hp_regen) + (0 if life_steal <= -50 else max(0, life_steal))
+        d_heal = max(0.0, min(1.0, (target_heal - eff_heal) / max(3.0, target_heal))) if w >= 4 else 0.0
+    return min(1.0, (d_hp * 1.2 + d_arm * 1.3 + d_ddg * 0.9 + d_heal * 0.9) / 3.8)
 
 
 def tactics_prior(
@@ -182,56 +197,86 @@ def tactics_prior(
         if re.search(r"\+\d+\s*%?\s*xp gain", txt):
             score += 1.4
 
-    # 3. Live Wave-20 stat-deficit boosts & caps (from `_shared/tactics.md`)
-    need_healing = (life_steal + hp_regen) <= 3 and wave >= 5
-    need_hp = max_hp < int(20 + 3.0 * wave)
-    need_armor = armor < max(2, wave - 3) and wave >= 4
-    need_speed = speed < 5 and wave >= 4
+    # 3. Continuous Wave 1 -> Wave 20 Defense (HP, Armor, Dodge, Sustain) & Multiplicative DPS Balance
+    ch = str(rs.get("character", "")).lower()
+    w_clamped = max(1, min(20, int(wave)))
+    target_hp = 20.0 + 3.5 * w_clamped
+    target_armor = max(2.0, 0.9 * (w_clamped - 2))
+    target_dodge = min(60.0, max(0.0, 3.8 * (w_clamped - 5)))
+    target_heal = max(2.0, 0.8 * w_clamped)
+    target_atk_spd = min(70.0, 2.8 * w_clamped)
+    target_pct_dmg = min(70.0, 2.5 * w_clamped)
+    target_prim = 1.6 * w_clamped
+
+    hp_gap = max(0.0, min(1.0, (target_hp - max_hp) / max(15.0, target_hp)))
+    arm_gap = max(0.0, min(1.0, (target_armor - armor) / max(4.0, target_armor))) if w_clamped >= 4 else 0.0
+    ddg_gap = max(0.0, min(1.0, (target_dodge - dodge) / max(15.0, target_dodge))) if (w_clamped >= 6 and target_dodge > 0) else 0.0
+    no_lifesteal = (life_steal <= -50) or (ch == "character_golem")
+    no_regen = (ch == "character_golem")
+    eff_heal = (0 if no_regen else max(0, hp_regen)) + (0 if no_lifesteal else max(0, life_steal))
+    heal_gap = max(0.0, min(1.0, (target_heal - eff_heal) / max(3.0, target_heal))) if (w_clamped >= 4 and not (no_lifesteal and no_regen)) else 0.0
+    need_speed = speed < min(18, 2 + w_clamped // 2) and w_clamped >= 4
     dodge_capped = dodge >= 60
 
+    if arch == "engineering":
+        cur_prim = int(rs.get("engineering", 0))
+    elif arch == "ranged":
+        cur_prim = int(rs.get("ranged_damage", 0))
+    elif arch == "elemental":
+        cur_prim = int(rs.get("elemental_damage", 0))
+    else:
+        cur_prim = int(rs.get("melee_damage", 0))
+    prim_gap = max(0.0, min(1.0, (target_prim - cur_prim) / max(6.0, target_prim)))
+    aspd_gap = max(0.0, min(1.0, (target_atk_spd - atk_spd) / max(15.0, target_atk_spd)))
+    pct_gap = max(0.0, min(1.0, (target_pct_dmg - pct_dmg) / max(15.0, target_pct_dmg)))
+
     if re.search(r"\+\d+\s*%?\s*attack speed", txt) and arch != "engineering":
-        score += 2.8 if (wave >= 5 and atk_spd < 15) else (2.4 if wave >= 5 else 2.0)
-    if re.search(r"\+\d+\s*%?\s*life steal", txt) and arch != "engineering":
+        score += 1.8 + 1.8 * aspd_gap
+    if re.search(r"\+\d+\s*%?\s*life steal", txt) and (not no_lifesteal) and arch != "engineering":
         fast_bonus = 0.5 if arch == "ranged" else 0.0
-        score += (3.6 if need_healing else (2.2 if wave >= 5 else 1.3)) + fast_bonus
-    if re.search(r"\+\d+\s*%?\s*hp regeneration", txt):
+        score += 1.2 + 2.8 * heal_gap + fast_bonus
+    if re.search(r"\+\d+\s*%?\s*hp regeneration", txt) and (not no_regen):
         slow_bonus = 0.5 if arch in ("melee", "engineering") else 0.0
-        score += (3.6 if need_healing else (2.1 if wave >= 5 else 1.2)) + slow_bonus
+        score += 1.2 + 2.8 * heal_gap + slow_bonus
     if re.search(r"\+\d+\s*%?\s*max hp", txt):
-        w_hp = 2.8 if need_hp else 1.6
-        score += w_hp + (0.8 if is_spike else 0.0)
+        score += 1.6 + 3.0 * hp_gap + (0.6 if is_spike else 0.0)
     if re.search(r"\+\d+\s*%?\s*armor", txt):
-        w_arm = 3.4 if (need_armor or wave >= 7) else 1.8
-        score += w_arm + (1.0 if is_spike else 0.0)
+        score += 1.8 + 3.0 * arm_gap + (0.7 if is_spike else 0.0)
     if re.search(r"\+\d+\s*%?\s*dodge", txt) and not dodge_capped:
-        score += 3.0 if wave >= 9 else (1.5 if wave >= 6 else 0.9)
+        score += 1.0 + 3.0 * ddg_gap
     if re.search(r"\+\d+\s*%\s*damage\b", txt) and arch != "engineering":
-        score += 2.3 if (wave >= 5 and pct_dmg < 10) else 1.8
+        score += 1.6 + 1.8 * pct_gap
     if re.search(r"\+\d+\s*%?\s*crit chance", txt) and arch != "engineering":
         score += 1.5
     if re.search(r"\+\d+\s*%?\s*speed\b", txt):
-        score += 2.4 if need_speed else 1.3
+        score += 2.4 if need_speed else 1.2
     if re.search(r"\+\d+\s*%?\s*range\b", txt):
         score += 1.6 if arch == "melee" else 0.7
-    if re.search(r"tree|pickup range|piercing|bounce", txt):
-        score += 1.4
+    if re.search(r"nullif|invulnerab|revive|extra life", txt):
+        score += 2.8
+    if re.search(r"pierc|bounce|ricochet|explod|explosion|burn|ignit|turret|landmine", txt):
+        score += 1.8
+    if re.search(r"tree|pickup range|piggy bank|coupon|gentle alien|crate", txt):
+        score += 1.5
 
-    # 4. Primary damage stat synergy (including Engineering!)
+    # 4. Primary damage stat synergy (scales continuously with Wave 1-20 DPS gap!)
+    prim_boost = 2.0 + 1.8 * prim_gap
     if arch == "melee" and re.search(r"\+\d+\s*%?\s*melee damage", txt):
-        score += 2.6
+        score += prim_boost
     elif arch == "ranged" and re.search(r"\+\d+\s*%?\s*ranged damage", txt):
-        score += 2.6
+        score += prim_boost
     elif arch == "elemental" and re.search(r"\+\d+\s*%?\s*elemental damage", txt):
-        score += 2.6
+        score += prim_boost
     elif arch == "engineering" and re.search(r"\+\d+\s*%?\s*engineering", txt):
-        score += 3.2
+        score += prim_boost + 0.6
 
-    # 5. Trap penalties
+    # 5. Trap penalties (now includes -Dodge so it never tanks Dodge to -26%!)
     for pat, pen in (
-        (r"-\d+\s*%?\s*armor", -3.0),
-        (r"-\d+\s*%?\s*attack speed", -2.6 if arch != "engineering" else -0.5),
-        (r"-\d+\s*%?\s*max hp", -2.4),
-        (r"-\d+\s*%?\s*speed\b", -3.0 if need_speed else -1.9),
+        (r"-\d+\s*%?\s*armor", -3.2 - 1.0 * arm_gap),
+        (r"-\d+\s*%?\s*max hp", -2.6 - 1.0 * hp_gap),
+        (r"-\d+\s*%?\s*dodge\b", -2.6 if (w_clamped >= 6 and dodge < target_dodge) else -1.4),
+        (r"-\d+\s*%?\s*attack speed", -2.6 if arch != "engineering" else -0.4),
+        (r"-\d+\s*%?\s*speed\b", -3.0 if need_speed else -1.8),
         (r"-\d+\s*%\s*damage\b", -2.2 if arch != "engineering" else -0.3),
     ):
         if re.search(pat, txt):
@@ -245,9 +290,9 @@ def tactics_prior(
     elif arch == "engineering" and re.search(r"-\d+\s*%?\s*engineering", txt):
         score -= 3.5
 
-    # 6. Higher-rarity bonus for non-trap items (Tier 2/3/4 items carry bigger stats & unique passives!)
-    if (not is_weapon) and score >= 4.2 and tier >= 2:
-        score += {2: 0.6, 3: 1.5, 4: 2.6}.get(tier, 0.0)
+    # 6. Higher-rarity bonus for all non-trap items (Tier 2/3/4 items carry bigger stats & unique passives!)
+    if (not is_weapon) and score >= 3.2 and tier >= 2:
+        score += {2: 0.7, 3: 1.8, 4: 3.0}.get(tier, 0.0)
 
     return max(0.0, min(12.5, score))
 
@@ -264,6 +309,8 @@ class BuildBandit:
         self._upgrade_rerolls_used = 0
         self._last_upgrade_reroll_prev_best: float | None = None
         self.last_character_id: str = ""
+        # Per-wave running mean return G_w for wave-centered arch_item/shop_item credit (no early-vs-late bias!)
+        self.wave_baseline: dict[str, dict[str, float]] = {}
         self._load()
 
     def _load(self) -> None:
@@ -277,6 +324,9 @@ class BuildBandit:
             meta = data.get("_meta")
             if isinstance(meta, dict):
                 self.last_character_id = str(meta.get("last_character", ""))
+            wb = data.get("_wave_baseline")
+            if isinstance(wb, dict):
+                self.wave_baseline = wb
             # Bootstrap/floor recency-weighted effective counts (Discounted UCB1) so stale arms never explode UCB
             for cat in ("character", "weapon", "char_weapon"):
                 for arm in self.stats[cat].values():
@@ -302,6 +352,7 @@ class BuildBandit:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload: dict[str, Any] = dict(self.stats)
         payload["_meta"] = {"last_character": self.last_character_id}
+        payload["_wave_baseline"] = self.wave_baseline
         self.path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
 
     def active_character(self) -> str:
@@ -335,7 +386,8 @@ class BuildBandit:
         enemy_codex: Any = None,
     ) -> float:
         rs = run_stats or {}
-        arch = infer_archetype([str(w) for w in rs.get("weapons", [])], self.active_weapon())
+        char_id = self.active_character() or str(rs.get("character", ""))
+        arch = infer_archetype([str(w) for w in rs.get("weapons", [])], self.active_weapon(), character=char_id)
         prior = tactics_prior(
             card,
             wave=wave,
@@ -344,16 +396,27 @@ class BuildBandit:
             set_stats=self.stats.get("weapon_set"),
         )
 
+        # 3-level Hierarchical Empirical Bayes: tactics_prior -> arch_item -> char_item (character x item combos!)
         pair_key = f"{arch}+{card['id']}"
         arch_tbl = self.stats.setdefault("arch_item", {})
         arm = arch_tbl.get(pair_key)
         pulls = float(arm["pulls"]) if arm else 0.0
         emp_sum = float(arm["total_wave"]) if arm else 0.0
         total_pulls = sum(int(v.get("pulls", 0)) for v in arch_tbl.values()) + 2
+        arch_post = (2.0 * prior + emp_sum) / (2.0 + pulls)
 
-        m = 2.0
-        post = (m * prior + emp_sum) / (m + pulls)
-        bonus = (0.7 * math.sqrt(math.log(total_pulls) / (pulls + 1.0))) if explore else 0.0
+        c_pulls = 0.0
+        post = arch_post
+        if char_id:
+            char_tbl = self.stats.setdefault("char_item", {})
+            c_arm = char_tbl.get(f"{char_id}+{card['id']}")
+            if c_arm:
+                c_pulls = float(c_arm["pulls"])
+                c_sum = float(c_arm["total_wave"])
+                post = (2.0 * arch_post + c_sum) / (2.0 + c_pulls)
+
+        eff_n = pulls + c_pulls
+        bonus = (0.7 * math.sqrt(math.log(total_pulls) / (eff_n + 1.0))) if explore else 0.0
 
         gold = max(1.0, float(rs.get("gold", 50)))
         price = float(card.get("price", 0))
@@ -380,9 +443,12 @@ class BuildBandit:
 
     def track_shop_buy(self, item_id: str, run_stats: dict[str, Any] | None = None, wave: int = 1) -> None:
         rs = run_stats or {}
-        arch = infer_archetype([str(w) for w in rs.get("weapons", [])], self.active_weapon())
+        char_id = self.active_character() or str(rs.get("character", ""))
+        arch = infer_archetype([str(w) for w in rs.get("weapons", [])], self.active_weapon(), character=char_id)
         self._track("shop_item", item_id, wave=wave)
         self._track("arch_item", f"{arch}+{item_id}", wave=wave)
+        if char_id:
+            self._track("char_item", f"{char_id}+{item_id}", wave=wave)
 
     def select(
         self,
@@ -682,10 +748,27 @@ class BuildBandit:
         won_run: bool = False,
     ) -> None:
         """Credit every decision using discounted returns, recency decay, and convex Wave-20 credit."""
-        mid_run_cats = {"upgrade", "upgrade_reroll", "crate_choice", "shop_item", "arch_item", "weapon_set"}
+        mid_run_cats = {"upgrade", "upgrade_reroll", "crate_choice", "shop_item", "arch_item", "char_item", "weapon_set"}
+        wave_centered_cats = {"shop_item", "arch_item", "char_item", "upgrade"}
         recency_cats = {"character", "weapon", "char_weapon"}
         decay = 0.992
         wret = wave_returns or {}
+
+        # Update per-wave baseline b(w) once per wave in this run (prior mean used for unbiased wave-centering)
+        wave_means_prior: dict[int, float] = {}
+        for w_int, raw_g in wret.items():
+            wk = str(int(w_int))
+            entry = self.wave_baseline.get(wk)
+            if entry is None:
+                self.wave_baseline[wk] = {"n": 1.0, "mean": float(raw_g)}
+                wave_means_prior[int(w_int)] = float(raw_g)
+            else:
+                old_m = float(entry.get("mean", raw_g))
+                n = float(entry.get("n", 1.0)) + 1.0
+                lr = max(0.03, 1.0 / n)
+                entry["n"] = n
+                entry["mean"] = old_m * (1.0 - lr) + float(raw_g) * lr
+                wave_means_prior[int(w_int)] = old_m
 
         # Gently decay old start-of-run arm weights (floored at >= 1.5 so skipped weak chars never explode UCB!)
         for rcat in recency_cats:
@@ -705,7 +788,12 @@ class BuildBandit:
                     earliest[arm_id] = (w_pick, bonus)
             for arm_id, (w_pick, bonus) in earliest.items():
                 arm = table.setdefault(arm_id, {"pulls": 0, "total_wave": 0.0, "total_reward": 0.0, "best_wave": 0})
-                if cat in mid_run_cats and w_pick > 0:
+                if cat in wave_centered_cats and w_pick > 0 and w_pick in wret:
+                    # Wave-centered item credit: 5.5 + (G_w - b(w)) so Wave 10 Purple items aren't penalized vs Wave 2 White!
+                    b_w = wave_means_prior.get(w_pick, float(wret[w_pick]))
+                    base = max(0.5, min(12.0, 5.5 + (float(wret[w_pick]) - b_w)))
+                    credit = base + bonus
+                elif cat in mid_run_cats and w_pick > 0:
                     base = float(wret[w_pick]) if w_pick in wret else float(max(0, max_wave - w_pick) + 2)
                     credit = base + bonus
                 else:

@@ -134,8 +134,10 @@ def ppo_update(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Online PPO training directly on real Brotato (F8 to stop).")
-    parser.add_argument("--speed", type=float, default=4.0, help="Godot Engine.time_scale during combat (default 4.0).")
-    parser.add_argument("--rollout", type=int, default=1024, help="Combat frames per PPO update (default 1024).")
+    parser.add_argument("--speed", type=float, default=4.0, help="Godot Engine.time_scale on early waves (default 4.0).")
+    parser.add_argument("--late-speed", type=float, default=2.0, help="Adaptive Engine.time_scale on late waves >= --late-wave (default 2.0).")
+    parser.add_argument("--late-wave", type=int, default=11, help="Wave threshold to switch to --late-speed for tighter boss dodging (default 11).")
+    parser.add_argument("--rollout", type=int, default=1024, help="Min combat frames per end-of-wave PPO update (default 1024).")
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--fresh", action="store_true", help="Ignore existing checkpoints and train from scratch.")
     parser.add_argument("--no-launch", action="store_true")
@@ -189,15 +191,17 @@ def main() -> None:
         f"Live Hierarchical RL active on {device} (PPO + Combo Bandit + ShopQNet upd={shop_agent.updates} "
         f"+ CardNet upd={card_learner.updates} a={card_learner.blend_alpha:.2f} "
         f"+ EnemyCodex w={len(enemy_codex.waves)} sp={len(enemy_codex.enemies_by_type)}) "
-        f"| speed={args.speed}x | rollout={args.rollout} | Press F8 to stop & save!"
+        f"| speed={args.speed}x (W{args.late_wave}+ -> {args.late_speed}x) | rollout={args.rollout} (end-of-wave) | Press F8 to stop & save!"
     )
 
-    buf_obs = np.zeros((args.rollout, OBS_DIM), dtype=np.float32)
-    buf_act = np.zeros(args.rollout, dtype=np.int64)
-    buf_logp = np.zeros(args.rollout, dtype=np.float32)
-    buf_rew = np.zeros(args.rollout, dtype=np.float32)
-    buf_done = np.zeros(args.rollout, dtype=np.float32)
-    buf_val = np.zeros(args.rollout, dtype=np.float32)
+    # Allocate 2x rollout capacity so PPO updates run cleanly BETWEEN waves (zero mid-bullet-swarm pauses!)
+    buf_cap = max(args.rollout * 2, 2048)
+    buf_obs = np.zeros((buf_cap, OBS_DIM), dtype=np.float32)
+    buf_act = np.zeros(buf_cap, dtype=np.int64)
+    buf_logp = np.zeros(buf_cap, dtype=np.float32)
+    buf_rew = np.zeros(buf_cap, dtype=np.float32)
+    buf_done = np.zeros(buf_cap, dtype=np.float32)
+    buf_val = np.zeros(buf_cap, dtype=np.float32)
     ptr = 0
 
     in_combat = False
@@ -237,7 +241,7 @@ def main() -> None:
                 print("\n[F8] Panic-stop triggered! Saving checkpoint and resetting game speed to 1.0x.")
                 break
 
-            pkt, _ = rx.recv()
+            pkt, _ = rx.recv_latest()
             if pkt is None:
                 continue
             if validate_packet(pkt):
@@ -290,6 +294,23 @@ def main() -> None:
                 if mode in ("level_up", "shop") and prev_wave > 0:
                     wave_outcomes.append((prev_wave, True, end_hp_ratio))
                     enemy_codex.finish_wave(prev_wave, cleared=True)
+
+                # Run PPO GPU update cleanly BETWEEN waves once >= args.rollout frames are collected!
+                if ptr >= args.rollout:
+                    tx.send_move(0, auto_ui=True, time_scale=1.0, bandit_ui=True)
+                    loss, ent = ppo_update(
+                        model, optimizer, device,
+                        buf_obs[:ptr], buf_act[:ptr], buf_logp[:ptr], buf_rew[:ptr], buf_done[:ptr], buf_val[:ptr],
+                        0.0,
+                    )
+                    updates_done += 1
+                    used_n = ptr
+                    ptr = 0
+                    save_ckpt()
+                    print(
+                        f"  *** PPO UPDATE #{updates_done} (between-wave, n={used_n}) | loss={loss:.3f} "
+                        f"| entropy={ent:.3f} | best_wave={best_wave_ever} | saved -> {LIVE_CKPT.name} ***"
+                    )
 
                 if mode == "dead":
                     end_w = max(1, prev_wave, run_max_wave)
@@ -533,22 +554,23 @@ def main() -> None:
                 buf_rew[ptr - 1] = r
                 run_reward += r
 
-            # If rollout buffer is full, pause inputs briefly and run PPO update on GPU!
-            if ptr >= args.rollout:
+            # Overflow safeguard only if a single extra-long wave reaches 2x rollout capacity
+            if ptr >= buf_cap:
                 tx.send_move(0, auto_ui=True, time_scale=1.0, bandit_ui=True)
                 with torch.no_grad():
                     _, last_v = model(torch.as_tensor(obs, dtype=torch.float32, device=device).unsqueeze(0))
                 loss, ent = ppo_update(
                     model, optimizer, device,
-                    buf_obs, buf_act, buf_logp, buf_rew, buf_done, buf_val,
+                    buf_obs[:ptr], buf_act[:ptr], buf_logp[:ptr], buf_rew[:ptr], buf_done[:ptr], buf_val[:ptr],
                     float(last_v.item()),
                 )
                 updates_done += 1
+                used_n = ptr
                 ptr = 0
                 save_ckpt()
                 print(
-                    f"  *** PPO UPDATE #{updates_done} | loss={loss:.3f} | entropy={ent:.3f} "
-                    f"| best_wave={best_wave_ever} | saved -> {LIVE_CKPT.name} ***"
+                    f"  *** PPO UPDATE #{updates_done} (overflow, n={used_n}) | loss={loss:.3f} "
+                    f"| entropy={ent:.3f} | best_wave={best_wave_ever} | saved -> {LIVE_CKPT.name} ***"
                 )
 
             # Sample next action from current policy
@@ -577,13 +599,14 @@ def main() -> None:
             run_max_wave = max(run_max_wave, wave)
             run_frames += 1
 
-            tx.send_move(a_int, auto_ui=True, time_scale=args.speed, bandit_ui=True)
+            cur_speed = args.late_speed if (wave >= args.late_wave and args.late_speed < args.speed) else args.speed
+            tx.send_move(a_int, auto_ui=True, time_scale=cur_speed, bandit_ui=True)
 
             now = time.perf_counter()
             if now - last_print >= 1.5:
                 last_print = now
                 print(
-                    f"  [TRAIN {args.speed:.0f}x] buf={ptr:4d}/{args.rollout} | wave={wave} t={pkt['time_left']:4.1f}s "
+                    f"  [TRAIN {cur_speed:.1f}x] buf={ptr:4d}/{args.rollout} | wave={wave} t={pkt['time_left']:4.1f}s "
                     f"| hp={hp:.0f}/{max_hp:.0f} E={len(pkt['enemies']):2d} | act={ACTION_NAMES[a_int]:4s} "
                     f"| upd={updates_done} best_w={best_wave_ever}"
                 )

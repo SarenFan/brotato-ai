@@ -25,7 +25,8 @@ Single source of truth for all data contracts between the Brotato Godot mod (`mo
     "max_hp": 48, "armor": 5, "dodge": 12, "life_steal": 4, "hp_regen": 5,
     "attack_speed": 20, "melee_damage": 12, "ranged_damage": 0, "elemental_damage": 0,
     "percent_damage": 15, "crit_chance": 8, "engineering": 0, "range": 10,
-    "speed": 6, "luck": 5, "harvesting": 12
+    "speed": 6, "luck": 5, "harvesting": 12, "run_won": false,
+    "owned_synergies": {"total_items": 6, "trees": 2, "turrets": 0, "burn": 0, "explosive": 0, "pierce_bounce": 1}
   },
   "ui_category": "",
   "ui_options": [],
@@ -54,11 +55,12 @@ Built by `src/state_bridge.py` (`OBS_DIM = 177`) in player-relative, arena-norma
 - **Nearest K=8 enemy projectiles (32):** `(dx, dy, vx, vy)`.
 - **Nearest K=6 spawn marks / FirePuddles (18):** `(dx, dy, ttl)`.
 - **Nearest K=8 pickups (24):** `(dx, dy, kind_flag)` (`material=0.25`, `fruit=0.75`, `crate=1.0`).
-- **16-Sector Compass Radar (48):** per 22.5° sector `[0, 1]` closeness for `(threat, wall_raycast, pickup)`.
+- **16-Sector Compass Radar (48):** per 22.5° sector `[0, 1]` closeness for `(threat, wall_raycast, pickup)` where `threat` is velocity- & elite-weighted (approaching bullets `1.30x`, receding bullets `0.25x`, elites/bosses `1.25x`, heavy hitters `1.12x`, fast closing chargers `1.15x`).
+- **Zero-lag UDP reception:** `StateReceiver.recv_latest()` drains queued stale frames so live policies always act on the newest state.
 - **Actions (9):** `0: idle, 1: N, 2: NE, 3: E, 4: SE, 5: S, 6: SW, 7: W, 8: NW` (Brotato auto-aims weapons).
 
 ## 4. Strategic RL Schemas (Shop, Stats & Enemies)
 
 - **EnemyCodex Forecast (6 floats, `src/enemy_codex.py`):** learned per-wave forecast for `wave + 1` — `log1p(avg_hp)`, `log1p(dmg_threat)`, `avg_speed`, `peak_enemies`, `peak_projectiles`, `max(elite_rate, death_rate)`.
 - **ShopQNet State (14 floats) & Actions (Discrete 7, `src/shop_agent.py`):** `[wave, next_danger, gold, reroll_cost, rerolls_used, buys_used, best_buy_score, cost_ratio, best_lock_score, weapons_filled, can_combine, can_recycle_upgrade, ban_urgency, survival_deficit]` -> `0: BUY, 1: REROLL, 2: LOCK, 3: SAVE_GO, 4: COMBINE, 5: RECYCLE, 6: BAN`.
-- **Dueling CardValueNet State (36 floats -> scalar $G_w$, `src/card_value_net.py`):** `player_stats (16)` + `enemy_forecast (6)` + signed `card_deltas (14)` with $Q(s, c) = V(s) + (A(s, c) - A(s, 0))$.
+- **Combo-Aware Dueling CardValueNet v3 (`src/card_value_net.py`):** `68` numeric floats (`player_stats 18` + `equipped_loadout_composition 18` [16 weapon sets, avg tier, weapon diversity] + `owned_synergies 6` [total items, trees, turrets, burn, explosive, pierce/bounce] + `enemy_forecast 6` + signed `card_deltas 20` [split `life_steal` vs `hp_regen`, `engineering`, passive flags]) + learned `8`-dim Character Embedding (`nn.Embedding`) -> $Q(s, \text{char}, c) = V(s, \text{char}) + (A(s, \text{char}, c) - A(s, \text{char}, 0))$, trained on wave-centered returns $5.0 + (G_w - b(w))$.

@@ -4,6 +4,27 @@ Chronological record of architecture milestones, root-cause fixes, and measured 
 
 ---
 
+## v0.7 — Velocity/Elite Radar, Zero-Lag Adaptive PPO, Combo-Aware `CardValueNet` v3 & Stage 04 Benchmark
+
+### Added & Fixed
+- **Velocity- & Elite-Weighted Threat Radar (`src/state_bridge.py`):**
+  - Upgraded the 16-sector `threat_radar` **in-place** (`OBS_DIM = 177` preserved — zero PPO weight reset!): approaching enemy projectiles stand out (`1.30x`), receding projectiles fade (`0.25x`), elites/bosses (`1.25x`), heavy-damage enemies (`1.12x`), and closing chargers (`1.15x`) register higher danger directly in the radar vector.
+- **Zero-Lag UDP Latest-Frame Drain, Between-Wave PPO Updates & Adaptive Speed (`src/state_bridge.py`, `src/train_live_ppo.py`, `src/play_live.py`):**
+  - Added `StateReceiver.recv_latest()` to drain stale queued UDP packets before every movement step so the agent never acts on stale frames during bullet-hell waves.
+  - Moved PPO GPU gradient updates out of active combat ticks to **end-of-wave / death boundaries** (with a `2x` buffer overflow safety valve), eliminating mid-wave dodge freezes.
+  - Added adaptive late-wave speed (`--speed 4.0 --late-speed 2.0 --late-wave 11`) so early waves train fast while Waves 11–20 run at `2.0x` for ~2x finer reaction granularity.
+- **Combo-Aware `CardValueNet` v3 + Owned-Item Synergies (`mod_main.gd`, `src/card_value_net.py`, `src/build_bandit.py`):**
+  - Exported 6 factual owned-item synergy counts from `RunData.players_data[0].items` (`total_items`, `trees`, `turrets`, `burn`, `explosive`, `pierce_bounce`).
+  - Upgraded `CardValueNet` to a **68-dim** Zero-Centered Dueling Residual MLP with an **8-dim learned Character Embedding**, 18 player stats, 18-dim equipped weapon-set mix, 6 owned-item synergy counts, 6 `EnemyCodex` forecast floats, and 20 signed card deltas with separated `d_lifesteal` vs `d_hp_regen`.
+  - Applied **Wave-Baseline Centering** (`5.0 + (G_w - b(w))`) across `CardValueNet` and `BuildBandit` to eliminate Simpson's Paradox (high-tier late-wave items no longer penalized for having fewer remaining waves).
+- **High-Rarity Locking, Purple-First Ordering & Wave 1–20 Defense/DPS Balance (`src/shop_agent.py`, `src/build_bandit.py`):**
+  - Enabled `LOCK` for unaffordable and `slot_blocked` Tier 3/4 weapons (`max_locks = 2`, wipe protection, escalating `missed_lock` penalty) and Higher-Tier-First purchase priority (`+1.4` T3, `+2.4` T4) plus passive item priors (*Tardigrade*, *Bandana*, etc.).
+  - Extended continuous Defense + DPS curve (`HP`, `Armor`, `Dodge`, `Healing`, `Offense`) from Wave 1 through Wave 20, including negative-Dodge trap deterrence, dead-healing suppression on Golem/Cryptid/Chunky, and `85g` `must_spend` trigger when behind on survival stats.
+- **Stage 04 Evaluation & Ablation Suite (`src/eval_benchmark.py`):**
+  - Generates `stages/04_eval/output/ablation-report.md` from live training/telemetry/codex logs and supports `--live --episodes N --mode ppo|reactive --speed 1.0` greedy evaluation writing `stages/04_eval/output/run-report.md`.
+
+---
+
 ## v0.6 — Wave-20 Convex Shaping, Residual Dueling RL, 10-Run Fair Trial & Multi-Character Wave 17
 
 ### Added & Fixed
@@ -80,4 +101,5 @@ Chronological record of architecture milestones, root-cause fixes, and measured 
 | Early Live PPO (Runs 1–30) | 30 | `2.73` | `97%` | `0%` | `7` | Initial post-sim transfer |
 | Wildling Era (Runs 287–346) | 60 | `7.90` | `12%` | `25%` | `14` | Wildling Tier-2 monopoly (`87%`) |
 | Multi-Char Exploration (Runs 347–726) | 380 | `6.13` | `52%` | `12%` | **`17`** | Unlocked 5 new characters (`32 -> 37`), `Cryptid` & `Old` hit **W17** |
-| **Post-UCB Fix (Last 50 of 779 runs)** | **50** | **`8.54`** | **`14%`** | **`36%`** | **`17`** | 1,266 PPO updates, 19 chars tested (`0` back-to-back), `122` T3 + `6` T4 buys |
+| **Post-UCB Fix (Last 50 of 779 runs)** | 50 | `8.54` | `14%` | `36%` | `17` | 1,266 PPO updates, 19 chars tested (`0` back-to-back), `122` T3 + `6` T4 buys |
+| **v0.7 Baseline (Last 50 of 997 runs)** | **50** | **`9.02`** | **`6%`** | **`48%`** | **`17`** | 1,822 PPO updates, 40 chars unlocked (`Doctor` 10.42 avg, `Cryptid` 10.30 avg, `0/49` repeats) |

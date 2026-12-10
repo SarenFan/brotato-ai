@@ -16,7 +16,7 @@ import numpy as np
 import torch
 
 from build_bandit import BuildBandit
-from card_value_net import CardLearner
+from card_value_net import CardLearner, STATE_FEAT_DIM
 from enemy_codex import EnemyCodex
 from shop_agent import SHOP_ACTION_NAMES, ShopAgent
 
@@ -115,8 +115,8 @@ def main() -> None:
         cnts = collections.Counter(int(a) for a in shop.rep_a[-500:])
         print("  Shop last 500 :", {SHOP_ACTION_NAMES[k]: v for k, v in sorted(cnts.items())})
     if len(cn.rep_y) > 0:
-        tiers = cn.rep_x[:, 23] * 4.0
-        is_wep = cn.rep_x[:, 22]
+        tiers = cn.rep_x[:, STATE_FEAT_DIM + 1] * 4.0
+        is_wep = cn.rep_x[:, STATE_FEAT_DIM]
         t_parts = []
         for t in (1, 2, 3, 4):
             m = np.abs(tiers - t) < 0.1
