@@ -4,13 +4,20 @@ An autonomous PyTorch **Hierarchical Reinforcement Learning** agent that launche
 
 > **Workspace architecture:** Structured with **ICM (Interpretable Context Methodology)**. Start at [AGENTS.md](AGENTS.md) or [CONTEXT.md](CONTEXT.md) to inspect every stage's contract, inputs, outputs, and pass/fail checks.
 
+## Autonomous Wave 20 Clear Demo (Real Brotato, Danger 0)
+
+![Autonomous Wave 20 Clear on Real Brotato](stages/04_eval/output/wave20_clear.gif)
+
+*Live `2.0x` adaptive-speed PPO combat (`upd=2508`, full `49/49` HP) dodging Wave 20 boss bullet rings and unlocking the victory achievement (`Trick or Treat? — Win a run without locking any items in the shop`), auto-clipped via [medal_clip.py](src/medal_clip.py).*  
+**Full 720p HD video (MP4 with audio):** [Download / Watch `wave20_clear_demo.mp4` (v0.8 Release)](https://github.com/SarenFan/brotato-ai/releases/download/v0.8/wave20_clear_demo.mp4)
+
 ## System Architecture
 
 ```mermaid
 flowchart LR
     Brotato["Real Brotato (Godot 3.7)"] -->|"UDP 5055 (~30 Hz): Coords, 16 Stats, Owned Synergies, Enemies, Shop UI"| Bridge["state_bridge.py (177-float + Velocity/Elite Radar + recv_latest)"]
     Bridge --> PPO["Combat PPO (177 -> 128 -> 128 -> 9)"]
-    Brotato --> Codex["EnemyCodex (Per-Wave & 21-Species Stats)"]
+    Brotato --> Codex["EnemyCodex (Per-Wave & 24-Species Stats)"]
     Codex --> CardNet["Combo Dueling CardValueNet v3 (68-dim + 8-dim Char Embedding)"]
     CardNet --> Shop["7-Action Shop Replay DQN + BuildBandit"]
     PPO -->|"UDP 5056: Native Movement + Adaptive time_scale"| Brotato
