@@ -4,6 +4,25 @@ Chronological record of architecture milestones, root-cause fixes, and measured 
 
 ---
 
+## v0.8 — First Wave 20 Boss Victory, Exact HP Fix, Shop Reroll/Combine Rebalance & Medal Auto-Clipper
+
+### Added & Fixed
+- **Milestone Achieved — First Autonomous Wave 20 Clear (Danger 0):**
+  - Reached **Wave 20 five times** (`1,309` live runs, `2,511` PPO updates) and achieved the **first autonomous Wave 20 clear** (unlocking `One-Armed`, `EnemyCodex` covering all **20 waves** and **24 species**).
+  - `Last 25` live exploration mean wave reached **`9.68`** (`median = 10.0`, `>= W10 = 56%`, `>= W12 = 28%`, `>= W15 = 16%`), and `CardValueNet` v3 (`311` updates) autonomously ranked **`Armor (+0.19)`** and **`Max HP (+0.11)`** as top Wave 14 needs.
+- **Exact `Max HP` Telemetry & Accurate W20 Tracking (`mod_main.gd`, `check_stats.py`, `eval_benchmark.py`, `build_bandit.py`):**
+  - Removed the `+10` offset from `stat_max_hp` in `mod_main.gd` so live telemetry matches the in-game Stats panel identically.
+  - Separated `W20_reached` vs `W20_wins` across `check_stats.py`, `eval_benchmark.py`, and `build_bandit.json` (`_meta.w20_wins`).
+- **Shop Reroll/Combine Rebalance, Weapon Coherence & Late Harvesting Stop (`shop_agent.py`, `build_bandit.py`):**
+  - Softened immediate `REROLL` cost penalty (`-0.6 -> -0.25`), stopped punishing the 1st/2nd shop roll for RNG, lowered `must_spend` to `65g` on Wave 8+ when holding a Tier-1 weapon or survival deficit, and restricted `RECYCLE` to in-archetype upgrades (`REROLL` jumped `15 -> 33`, `COMBINE` `2 -> 7`, `RECYCLE` thrashing dropped `59 -> 16`).
+  - Removed `character_builder` from wrench-only `ENGINEERING_CHARS` so Builder builds coherent 6-weapon loadouts while retaining `+Engineering` turret priority, and penalized pure `+Harvesting` after Wave 12.
+- **Popup-Safe End-of-Run Closeout (`train_live_ppo.py`, `eval_benchmark.py`):**
+  - Replaced single-frame `in_combat` exit checks with persistent `run_active` + `wave_pending_close` flags so `combat -> ChallengeCompletedUI popup -> EndRun` always closes the run cleanly and awards Wave-20 Victory credit to the right character.
+- **Medal.tv Wave 20 Auto-Clipper (`src/medal_clip.py`):**
+  - Added a zero-dependency Win32 `SendInput` Numpad 4 (`VK_NUMPAD4 = 0x64`, scan `0x4B`) trigger wired into `train_live_ppo.py`, `play_live.py`, and `eval_benchmark.py` to clip Wave 20 clears automatically.
+
+---
+
 ## v0.7 — Velocity/Elite Radar, Zero-Lag Adaptive PPO, Combo-Aware `CardValueNet` v3 & Stage 04 Benchmark
 
 ### Added & Fixed
@@ -102,4 +121,5 @@ Chronological record of architecture milestones, root-cause fixes, and measured 
 | Wildling Era (Runs 287–346) | 60 | `7.90` | `12%` | `25%` | `14` | Wildling Tier-2 monopoly (`87%`) |
 | Multi-Char Exploration (Runs 347–726) | 380 | `6.13` | `52%` | `12%` | **`17`** | Unlocked 5 new characters (`32 -> 37`), `Cryptid` & `Old` hit **W17** |
 | **Post-UCB Fix (Last 50 of 779 runs)** | 50 | `8.54` | `14%` | `36%` | `17` | 1,266 PPO updates, 19 chars tested (`0` back-to-back), `122` T3 + `6` T4 buys |
-| **v0.7 Baseline (Last 50 of 997 runs)** | **50** | **`9.02`** | **`6%`** | **`48%`** | **`17`** | 1,822 PPO updates, 40 chars unlocked (`Doctor` 10.42 avg, `Cryptid` 10.30 avg, `0/49` repeats) |
+| **v0.7 Baseline (Last 50 of 997 runs)** | 50 | `9.02` | `6%` | `48%` | `17` | 1,822 PPO updates, 40 chars unlocked (`Doctor` 10.42 avg, `Cryptid` 10.30 avg, `0/49` repeats) |
+| **v0.8 Wave 20 Clear (Last 25 of 1,309 runs)** | **25** | **`9.68`** | **`28%`** | **`56%`** | **`20 (WIN!)`** | 2,511 PPO updates, **5x W20 / 1st W20 Win**, `CardNet` v3 (`311` upd) self-discovered `Armor #1, HP #2` |

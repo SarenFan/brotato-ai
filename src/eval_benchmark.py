@@ -25,6 +25,7 @@ import torch
 from build_bandit import BuildBandit
 from card_value_net import CardLearner
 from enemy_codex import EnemyCodex
+from medal_clip import trigger_medal_clip
 from play_live import ModCommandSender, ensure_brotato_launched, is_f8_pressed
 from policies import ActorCritic, HeuristicPolicy, NUM_ACTIONS
 from shop_agent import ShopAgent
@@ -54,6 +55,15 @@ def generate_ablation_report() -> Path:
         raise FileNotFoundError(f"No runs found in {log_csv}")
 
     all_ws = [int(r["max_wave"]) for r in runs]
+    bandit_meta_wins = 0
+    bp = TRAIN_OUT / "build_bandit.json"
+    if bp.exists():
+        try:
+            bandit_meta_wins = int(json.loads(bp.read_text(encoding="utf-8")).get("_meta", {}).get("w20_wins", 0))
+        except Exception:
+            pass
+    w20_cx = codex.waves.get("20", {})
+    w20_wins = max(bandit_meta_wins, max(0, int(w20_cx.get("runs", 0)) - int(w20_cx.get("deaths", 0))))
     eras = [
         ("1. Early Sim-to-Real Transfer (Runs 1–30)", runs[:30]),
         ("2. 177-Dim Radar + Shop DQN (Runs 287–346)", runs[286:346]),
@@ -66,7 +76,7 @@ def generate_ablation_report() -> Path:
         "# Stage 04 — Hierarchical RL Ablation & Progression Report",
         "",
         f"- **Generated:** `{datetime.now().isoformat(timespec='seconds')}`",
-        f"- **Total Real-Brotato Runs:** `{len(runs)}` | **PPO Updates:** `{ppo_upd}` | **All-Time Best Wave:** `W{max(all_ws)}` | **Wave 20 Clears:** `{sum(w >= 20 for w in all_ws)}`",
+        f"- **Total Real-Brotato Runs:** `{len(runs)}` | **PPO Updates:** `{ppo_upd}` | **All-Time Best Wave:** `W{max(all_ws)}` | **Wave 20 Reached:** `{sum(w >= 20 for w in all_ws)}` | **Wave 20 Wins:** `{w20_wins}`",
         "",
         "## 1. Era-by-Era Progression (Ablation Timeline)",
         "",
@@ -101,9 +111,10 @@ def generate_ablation_report() -> Path:
     for ch, ws in sorted(by_char.items(), key=lambda kv: (len(kv[1]) >= 3, np.mean(kv[1])), reverse=True)[:10]:
         lines.append(f"| `{ch}` | {len(ws)} | `{np.mean(ws):.2f}` | {sum(w >= 10 for w in ws)} | W{max(ws)} |")
 
+    max_cx_w = max((int(k) for k in codex.waves), default=20)
     lines.extend([
         "",
-        "## 3. Live Self-Learned Enemy Difficulty Profile (`EnemyCodex`, Waves 8–17)",
+        f"## 3. Live Self-Learned Enemy Difficulty Profile (`EnemyCodex`, Waves 8–{max_cx_w})",
         "",
         "| Wave | Runs Seen | Death Rate | Avg / Max HP | Avg Dmg | Max Hit Taken | Peak Enemies | Peak Projectiles |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -154,11 +165,14 @@ def run_live_greedy_benchmark(mode: str, ckpt: Path, episodes: int, speed: float
 
     results: list[dict] = []
     infer_times: list[float] = []
-    in_combat = False
+    run_active = False
     run_max_wave = 0
     run_start_t = time.perf_counter()
     last_rstats: dict = {}
     last_pick_t = 0.0
+    prev_hp = 1.0
+    prev_max_hp = 1.0
+    w20_clipped_this_run = False
 
     print(f"Starting Stage 04 Live Greedy Benchmark: mode={mode}, episodes={episodes}, speed={speed}x (Press F8 to stop)")
     try:
@@ -176,9 +190,24 @@ def run_live_greedy_benchmark(mode: str, ckpt: Path, episodes: int, speed: float
             if rstats.get("character") or rstats.get("weapons"):
                 last_rstats = rstats
 
-            if in_combat and cur_mode == "dead":
-                in_combat = False
+            if cur_mode != "combat" and (not w20_clipped_this_run):
+                won_clip = bool(rstats.get("run_won", False) or last_rstats.get("run_won", False))
+                if (not won_clip) and run_active and run_max_wave >= 20 and (prev_hp / max(1.0, prev_max_hp)) > 0.05:
+                    won_clip = True
+                if won_clip:
+                    w20_clipped_this_run = True
+                    ch_lbl = str(last_rstats.get("character", "")).replace("character_", "") or "unknown"
+                    trigger_medal_clip(reason=f"Wave 20 cleared ({ch_lbl})")
+
+            if run_active and cur_mode == "dead":
+                run_active = False
                 won = bool(rstats.get("run_won", False) or last_rstats.get("run_won", False))
+                if (not won) and run_max_wave >= 20 and (prev_hp / max(1.0, prev_max_hp)) > 0.05:
+                    won = True
+                if won and (not w20_clipped_this_run):
+                    w20_clipped_this_run = True
+                    ch_lbl = str(last_rstats.get("character", "")).replace("character_", "") or "unknown"
+                    trigger_medal_clip(reason=f"Wave 20 cleared ({ch_lbl})")
                 dur = time.perf_counter() - run_start_t
                 ep_rec = {
                     "ep": len(results) + 1,
@@ -199,13 +228,22 @@ def run_live_greedy_benchmark(mode: str, ckpt: Path, episodes: int, speed: float
                 run_max_wave = 0
                 run_start_t = time.perf_counter()
                 last_rstats = {}
+                w20_clipped_this_run = False
 
             action = 0
             if cur_mode == "combat":
-                if not in_combat and run_max_wave == 0:
+                if not run_active and run_max_wave == 0:
                     run_start_t = time.perf_counter()
-                in_combat = True
+                if wave == 1:
+                    w20_clipped_this_run = False
+                    if run_max_wave >= 2:
+                        run_max_wave = 0
+                        run_start_t = time.perf_counter()
+                run_active = True
                 run_max_wave = max(run_max_wave, wave)
+                p_cur = pkt.get("player", {}) or {}
+                prev_hp = float(p_cur.get("hp", prev_hp))
+                prev_max_hp = max(1.0, float(p_cur.get("max_hp", prev_max_hp)))
                 t0 = time.perf_counter()
                 obs = np.asarray(packet_to_obs(pkt), dtype=np.float32)
                 action = policy_fn(obs)

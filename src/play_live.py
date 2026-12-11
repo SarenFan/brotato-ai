@@ -21,6 +21,7 @@ import torch
 from build_bandit import BuildBandit
 from card_value_net import CardLearner
 from enemy_codex import EnemyCodex
+from medal_clip import trigger_medal_clip
 from policies import ActorCritic, HeuristicPolicy, NUM_ACTIONS
 from shop_agent import ShopAgent
 from state_bridge import OBS_DIM, StateReceiver, UDP_HOST, packet_to_obs, validate_packet
@@ -146,6 +147,11 @@ def main() -> None:
 
     last_print = 0.0
     max_wave_seen = 0
+    in_combat = False
+    prev_wave = 0
+    prev_hp = 1.0
+    prev_max_hp = 1.0
+    w20_clipped_this_run = False
     try:
         while True:
             if is_f8_pressed():
@@ -162,6 +168,27 @@ def main() -> None:
             scene = pkt.get("scene", "")
             wave = int(pkt.get("wave", 0))
             max_wave_seen = max(max_wave_seen, wave)
+            rstats_now = pkt.get("run_stats", {}) or {}
+            p_now = pkt.get("player", {}) or {}
+
+            if mode == "combat":
+                if wave == 1:
+                    w20_clipped_this_run = False
+                in_combat = True
+                prev_wave = max(prev_wave, wave)
+                prev_hp = float(p_now.get("hp", prev_hp))
+                prev_max_hp = max(1.0, float(p_now.get("max_hp", prev_max_hp)))
+            else:
+                won_now = bool(rstats_now.get("run_won", False))
+                if (not won_now) and in_combat and prev_wave >= 20 and (prev_hp / max(1.0, prev_max_hp)) > 0.05:
+                    won_now = True
+                if won_now and (not w20_clipped_this_run):
+                    w20_clipped_this_run = True
+                    ch_lbl = str(rstats_now.get("character", "")).replace("character_", "") or "unknown"
+                    trigger_medal_clip(reason=f"Wave 20 cleared ({ch_lbl})")
+                in_combat = False
+                if mode == "dead":
+                    prev_wave = 0
 
             infer_ms = 0.0
             action = 0

@@ -23,6 +23,7 @@ from torch.distributions import Categorical
 from build_bandit import BuildBandit
 from card_value_net import CardLearner
 from enemy_codex import EnemyCodex
+from medal_clip import trigger_medal_clip
 from play_live import ACTION_NAMES, ModCommandSender, ensure_brotato_launched, is_f8_pressed
 from policies import ActorCritic, NUM_ACTIONS
 from shop_agent import ShopAgent, compute_discounted_wave_returns
@@ -205,6 +206,10 @@ def main() -> None:
     ptr = 0
 
     in_combat = False
+    run_active = False
+    wave_pending_close = False
+    last_end_hp_ratio: float = 0.5
+    last_wave_hits_taken: int = 0
     prev_hp: float | None = None
     prev_max_hp: float = 20.0
     prev_mats: int | None = None
@@ -219,6 +224,7 @@ def main() -> None:
     run_frames = 0
     run_reward = 0.0
     wave_outcomes: list[tuple[int, bool, float]] = []
+    w20_clipped_this_run = False
     last_print = 0.0
 
     def save_ckpt() -> None:
@@ -257,45 +263,52 @@ def main() -> None:
             max_hp = max(1.0, float(p.get("max_hp", 1.0)))
             mats = int(p.get("materials", 0))
 
-            # Handle transition OUT of combat (wave clear, Wave 20 Victory, or death!)
+            # Fresh Wave 1 safety guard: if a new run ever starts without seeing EndRun, clear stale run state!
+            if mode == "combat" and wave == 1:
+                w20_clipped_this_run = False
+                if run_max_wave >= 2:
+                    run_max_wave = 0
+                    run_frames = 0
+                    run_reward = 0.0
+                    prev_wave = 0
+                    wave_outcomes = []
+                    wave_pending_close = False
+
+            # Freeze end-of-wave combat snapshot when leaving combat (survives transient unlock popups!)
             if in_combat and mode != "combat":
                 in_combat = False
-                end_hp_ratio = (prev_hp / max(1.0, prev_max_hp)) if prev_hp is not None else 0.5
-                won_run = bool(rstats.get("run_won", False) or last_run_stats.get("run_won", False))
-                if (not won_run) and mode == "dead" and max(prev_wave, run_max_wave) >= 20 and end_hp_ratio > 0.05:
-                    won_run = True
+                last_end_hp_ratio = (prev_hp / max(1.0, prev_max_hp)) if prev_hp is not None else 0.5
+                last_wave_hits_taken = wave_hits_taken
+                prev_hp = None
+                prev_mats = None
+                prev_pos = None
+                prev_fruit_dist = None
+                prev_crate_dist = None
+                prev_crate_count = 0
+                corner_streak = 0
+                wave_hits_taken = 0
 
+            # One-shot Wave 20 Medal clip trigger (catches RunData.is_run_won() or surviving W20 even before EndRun!)
+            if mode != "combat" and (not w20_clipped_this_run):
+                won_clip = bool(rstats.get("run_won", False) or last_run_stats.get("run_won", False))
+                if (not won_clip) and run_active and max(prev_wave, run_max_wave) >= 20 and last_end_hp_ratio > 0.05:
+                    won_clip = True
+                if won_clip:
+                    w20_clipped_this_run = True
+                    ch_lbl = str(last_run_stats.get("character", "")).replace("character_", "") or "unknown"
+                    trigger_medal_clip(reason=f"Wave 20 cleared ({ch_lbl})")
+
+            # Wave clear closeout (survives combat -> ChallengeCompletedUI popup -> level_up/shop!)
+            if wave_pending_close and mode in ("level_up", "shop"):
+                wave_pending_close = False
                 if ptr > 0:
-                    if mode == "dead" and won_run:
-                        # Wave 20 Boss Victory jackpot!
-                        win_r = 15.0 + 20.0 + (2.0 if wave_hits_taken == 0 else 0.0)
-                        buf_rew[ptr - 1] += win_r
-                        buf_done[ptr - 1] = 1.0
-                        run_reward += win_r
-                    elif mode == "dead":
-                        dead_w_ppo = max(1, prev_wave, run_max_wave)
-                        # Tiered PPO death penalty: harsh below W7 (W1=-10.1..W6=-5.85), -5.0 W7-13, -3.5 W14-19
-                        if dead_w_ppo < 7:
-                            death_pen = 5.0 + (7 - dead_w_ppo) * 0.85
-                        elif dead_w_ppo <= 13:
-                            death_pen = 5.0
-                        else:
-                            death_pen = 3.5
-                        buf_rew[ptr - 1] -= death_pen
-                        buf_done[ptr - 1] = 1.0
-                        run_reward -= death_pen
-                    elif mode in ("level_up", "shop"):
-                        # Progressive wave-clear bonus + no-hit bonus!
-                        clear_r = 5.0 + 0.5 * max(1, prev_wave) + (2.0 if wave_hits_taken == 0 else 0.0)
-                        buf_rew[ptr - 1] += clear_r
-                        buf_done[ptr - 1] = 1.0
-                        run_reward += clear_r
-
-                if mode in ("level_up", "shop") and prev_wave > 0:
-                    wave_outcomes.append((prev_wave, True, end_hp_ratio))
+                    clear_r = 5.0 + 0.5 * max(1, prev_wave) + (2.0 if last_wave_hits_taken == 0 else 0.0)
+                    buf_rew[ptr - 1] += clear_r
+                    buf_done[ptr - 1] = 1.0
+                    run_reward += clear_r
+                if prev_wave > 0:
+                    wave_outcomes.append((prev_wave, True, last_end_hp_ratio))
                     enemy_codex.finish_wave(prev_wave, cleared=True)
-
-                # Run PPO GPU update cleanly BETWEEN waves once >= args.rollout frames are collected!
                 if ptr >= args.rollout:
                     tx.send_move(0, auto_ui=True, time_scale=1.0, bandit_ui=True)
                     loss, ent = ppo_update(
@@ -312,54 +325,89 @@ def main() -> None:
                         f"| entropy={ent:.3f} | best_wave={best_wave_ever} | saved -> {LIVE_CKPT.name} ***"
                     )
 
-                if mode == "dead":
-                    end_w = max(1, prev_wave, run_max_wave)
-                    wave_outcomes.append((end_w, won_run, end_hp_ratio if won_run else 0.0))
-                    enemy_codex.finish_wave(end_w, cleared=won_run)
-                    enemy_codex.save()
-                    wret = compute_discounted_wave_returns(wave_outcomes, gamma=0.92, won_run=won_run)
-                    run_id += 1
-                    best_wave_ever = max(best_wave_ever, run_max_wave)
-                    shop_kept_g = int(shop_agent.last_shop_gold_left)
-                    combat_g = int(last_run_stats.get("gold", 0))
-                    append_run_log(run_id, updates_done, run_max_wave, run_frames, run_reward)
-                    append_telemetry(run_id, run_max_wave, last_run_stats, shop_gold_left=shop_kept_g)
-                    run_weapon = bandit.active_weapon()
-                    bandit.record_run(run_max_wave, run_reward, wave_returns=wret, won_run=won_run)
-                    shop_loss = shop_agent.record_run(
-                        run_max_wave, wave_returns=wret, unspent_gold_at_death=shop_kept_g, won_run=won_run
-                    )
-                    card_loss = card_learner.record_run(run_max_wave, wave_returns=wret)
-                    status_tag = "WAVE 20 VICTORY!" if won_run else "ENDED"
-                    print(
-                        f"  === RUN #{run_id} {status_tag} | max_wave={run_max_wave} (best={best_wave_ever}) "
-                        f"| hp={last_run_stats.get('max_hp', 0)} arm={last_run_stats.get('armor', 0)} "
-                        f"ddg={last_run_stats.get('dodge', 0)} spd={last_run_stats.get('speed', 0)} "
-                        f"wep={len(last_run_stats.get('weapons', []))} shop_kept={shop_kept_g}g (combat_g={combat_g}g) "
-                        f"| shop_l={shop_loss:.2f} card_l={card_loss:.2f} (a={card_learner.blend_alpha:.2f}, n={len(card_learner.rep_y)}) ==="
-                    )
-                    print(f"      Enemy Codex: {enemy_codex.wave_summary(end_w)} | types={len(enemy_codex.enemies_by_type)}")
-                    print(
-                        f"      Stat Needs : {card_learner.explain_lacking_stats(end_w, last_run_stats, enemy_codex, fallback_weapon=run_weapon)}"
-                    )
-                    print(f"      Top Combos : {bandit.top_summary('char_weapon')}")
-                    print(f"      Top Sets   : {bandit.top_summary('weapon_set')}")
-                    print(f"      Top Items  : {bandit.top_summary('arch_item')}")
-                    run_max_wave = 0
-                    run_frames = 0
-                    run_reward = 0.0
-                    prev_wave = 0
-                    wave_outcomes = []
-                    last_run_stats = {}
+            # Run closeout on EndRun/RetryWave (works for combat->dead, combat->popup->dead, and combat->level_up->dead!)
+            if run_active and mode == "dead":
+                end_w = max(1, prev_wave, run_max_wave)
+                won_run = bool(rstats.get("run_won", False) or last_run_stats.get("run_won", False))
+                if (not won_run) and end_w >= 20 and last_end_hp_ratio > 0.05:
+                    won_run = True
+                if ptr > 0:
+                    if won_run:
+                        # Wave 20 Boss Victory jackpot (avoid double wave-clear bonus if level_up already paid it)
+                        win_r = (35.0 if wave_pending_close else 20.0) + (2.0 if (wave_pending_close and last_wave_hits_taken == 0) else 0.0)
+                        buf_rew[ptr - 1] += win_r
+                        buf_done[ptr - 1] = 1.0
+                        run_reward += win_r
+                    elif wave_pending_close:
+                        # Tiered PPO death penalty: harsh below W7 (W1=-10.1..W6=-5.85), -5.0 W7-13, -3.5 W14-19
+                        if end_w < 7:
+                            death_pen = 5.0 + (7 - end_w) * 0.85
+                        elif end_w <= 13:
+                            death_pen = 5.0
+                        else:
+                            death_pen = 3.5
+                        buf_rew[ptr - 1] -= death_pen
+                        buf_done[ptr - 1] = 1.0
+                        run_reward -= death_pen
 
-                prev_hp = None
-                prev_mats = None
-                prev_pos = None
-                prev_fruit_dist = None
-                prev_crate_dist = None
-                prev_crate_count = 0
-                corner_streak = 0
-                wave_hits_taken = 0
+                if wave_pending_close:
+                    wave_outcomes.append((end_w, won_run, last_end_hp_ratio if won_run else 0.0))
+                    enemy_codex.finish_wave(end_w, cleared=won_run)
+                    wave_pending_close = False
+
+                if ptr >= args.rollout:
+                    tx.send_move(0, auto_ui=True, time_scale=1.0, bandit_ui=True)
+                    loss, ent = ppo_update(
+                        model, optimizer, device,
+                        buf_obs[:ptr], buf_act[:ptr], buf_logp[:ptr], buf_rew[:ptr], buf_done[:ptr], buf_val[:ptr],
+                        0.0,
+                    )
+                    updates_done += 1
+                    used_n = ptr
+                    ptr = 0
+                    save_ckpt()
+                    print(
+                        f"  *** PPO UPDATE #{updates_done} (end-of-run, n={used_n}) | loss={loss:.3f} "
+                        f"| entropy={ent:.3f} | best_wave={best_wave_ever} | saved -> {LIVE_CKPT.name} ***"
+                    )
+
+                enemy_codex.save()
+                wret = compute_discounted_wave_returns(wave_outcomes, gamma=0.92, won_run=won_run)
+                run_id += 1
+                best_wave_ever = max(best_wave_ever, run_max_wave)
+                shop_kept_g = int(shop_agent.last_shop_gold_left)
+                combat_g = int(last_run_stats.get("gold", 0))
+                append_run_log(run_id, updates_done, run_max_wave, run_frames, run_reward)
+                append_telemetry(run_id, run_max_wave, last_run_stats, shop_gold_left=shop_kept_g)
+                run_weapon = bandit.active_weapon()
+                bandit.record_run(run_max_wave, run_reward, wave_returns=wret, won_run=won_run)
+                shop_loss = shop_agent.record_run(
+                    run_max_wave, wave_returns=wret, unspent_gold_at_death=shop_kept_g, won_run=won_run
+                )
+                card_loss = card_learner.record_run(run_max_wave, wave_returns=wret)
+                status_tag = "WAVE 20 VICTORY!" if won_run else "ENDED"
+                print(
+                    f"  === RUN #{run_id} {status_tag} | max_wave={run_max_wave} (best={best_wave_ever}) "
+                    f"| hp={last_run_stats.get('max_hp', 0)} arm={last_run_stats.get('armor', 0)} "
+                    f"ddg={last_run_stats.get('dodge', 0)} spd={last_run_stats.get('speed', 0)} "
+                    f"wep={len(last_run_stats.get('weapons', []))} shop_kept={shop_kept_g}g (combat_g={combat_g}g) "
+                    f"| shop_l={shop_loss:.2f} card_l={card_loss:.2f} (a={card_learner.blend_alpha:.2f}, n={len(card_learner.rep_y)}) ==="
+                )
+                print(f"      Enemy Codex: {enemy_codex.wave_summary(end_w)} | types={len(enemy_codex.enemies_by_type)}")
+                print(
+                    f"      Stat Needs : {card_learner.explain_lacking_stats(end_w, last_run_stats, enemy_codex, fallback_weapon=run_weapon)}"
+                )
+                print(f"      Top Combos : {bandit.top_summary('char_weapon')}")
+                print(f"      Top Sets   : {bandit.top_summary('weapon_set')}")
+                print(f"      Top Items  : {bandit.top_summary('arch_item')}")
+                run_active = False
+                run_max_wave = 0
+                run_frames = 0
+                run_reward = 0.0
+                prev_wave = 0
+                wave_outcomes = []
+                last_run_stats = {}
+                w20_clipped_this_run = False
 
             if mode != "combat":
                 cur_scene = str(pkt.get("scene", ""))
@@ -591,6 +639,8 @@ def main() -> None:
             ptr += 1
 
             in_combat = True
+            run_active = True
+            wave_pending_close = True
             prev_hp = hp
             prev_max_hp = max_hp
             prev_mats = mats

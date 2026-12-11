@@ -367,8 +367,9 @@ class ShopAgent:
                 b_tier = int(b_card.get("tier", 1))
                 r_tier = int(recycle_target.get("tier", 1))
                 weak_off = card_archetype({"id": recycle_target["id"], "text": ""}) != arch
+                b_in_arch = card_archetype(b_card) == arch
                 min_b_sc = 5.0 if b_tier >= 3 else 5.8
-                if (weak_off and b_score >= 5.5) or (b_tier > r_tier and b_score >= min_b_sc):
+                if (weak_off and b_in_arch and b_score >= 5.5) or (b_tier > r_tier and b_in_arch and b_score >= min_b_sc):
                     recycle_is_upgrade = True
                     recycle_upgrade_tier = b_tier
 
@@ -378,14 +379,17 @@ class ShopAgent:
         worst_ban_prior = worst_ban[0] if worst_ban else 99.0
         deficit = compute_survival_deficit(wave, run_stats)
 
-        # Credit/penalize the previous REROLL based on whether refreshed cards actually improved
+        # Credit/penalize the previous REROLL based on whether refreshed cards improved (don't punish early shop rolls!)
         if self._last_reroll_prev_best is not None and self.episode_steps:
             delta = best_buy_score - self._last_reroll_prev_best
-            if delta > 1.0:
+            if delta > 1.0 or (best_buy_score >= 6.8 and delta > 0.3):
                 self.episode_steps[-1]["shaping"] += 0.65
                 self._clear_mistake("bad_reroll")
-            elif delta <= 0.2:
-                self.episode_steps[-1]["shaping"] += self._mistake_penalty("bad_reroll", 0.50)
+            elif best_buy_score >= 6.0 and delta > 0.0:
+                self.episode_steps[-1]["shaping"] += 0.20
+                self._clear_mistake("bad_reroll")
+            elif rerolls_used >= 2 and delta <= 0.1:
+                self.episode_steps[-1]["shaping"] += self._mistake_penalty("bad_reroll", 0.30)
             self._last_reroll_prev_best = None
 
         # Legal action mask over all 7 actions
@@ -397,7 +401,7 @@ class ShopAgent:
             can_reroll_btn
             and rerolls_used < max_rerolls
             and gold > 0
-            and reroll_cost <= int(0.40 * gold)
+            and reroll_cost <= int(0.45 * gold)
             and best_buy_score < 8.5
         ):
             legal.append(ACT_REROLL)
@@ -448,13 +452,18 @@ class ShopAgent:
             if ACT_GO in legal:
                 legal.remove(ACT_GO)
 
-        # Never allow walking out hoarding gold while behind on Wave 6-20 HP/Armor/Dodge or >= 120g!
-        spend_thresh = 85 if (wave >= 6 and deficit >= 0.40) else 120
+        # Never allow walking out hoarding gold while behind on Wave 6-20 HP/Armor/Dodge or holding a White weapon late!
+        if wave >= 8 and (deficit >= 0.35 or weakest_eq_tier == 1):
+            spend_thresh = 65
+        elif wave >= 6 and deficit >= 0.40:
+            spend_thresh = 85
+        else:
+            spend_thresh = 120
         must_spend = (
             gold >= spend_thresh
             and (
                 (ACT_BUY in legal and best_buy_score >= 5.5)
-                or (ACT_REROLL in legal and reroll_cost <= int(0.25 * gold))
+                or (ACT_REROLL in legal and reroll_cost <= int(0.30 * gold))
             )
         )
         if must_spend and len(legal) > 1 and ACT_GO in legal:
@@ -480,6 +489,10 @@ class ShopAgent:
             explore_pool = [a for a in legal if not (a == ACT_GO and gold >= 40 and best_buy_score >= 6.5)] or legal
             if ACT_LOCK in explore_pool and (best_lock_is_wep_upgrade or best_lock_tier >= 3):
                 explore_pool = explore_pool + [ACT_LOCK, ACT_LOCK]
+            if ACT_COMBINE in explore_pool and weapons_filled >= 6:
+                explore_pool = explore_pool + [ACT_COMBINE]
+            if ACT_REROLL in explore_pool and best_buy_score < 6.0 and reroll_cost <= int(0.25 * gold):
+                explore_pool = explore_pool + [ACT_REROLL]
             macro = random.choice(explore_pool)
         elif self.updates < 15:
             if ACT_BAN in legal and worst_ban_prior <= 2.5:
@@ -535,7 +548,7 @@ class ShopAgent:
             out = ("buy", int(card["idx"]), detail)
 
         elif macro == ACT_REROLL:
-            shaping = -0.6 * (reroll_cost / max(1.0, float(gold)))
+            shaping = -0.25 * (reroll_cost / max(1.0, float(gold)))
             # Waves 1-2 guarantee 2+ weapons per roll (`tactics.md`): allow cheap weapon-hunting rolls cleanly!
             w12_wep_hunt = (
                 wave <= 2
@@ -543,8 +556,16 @@ class ShopAgent:
                 and reroll_cost <= 6
                 and (best_buy is None or not bool(best_buy[2].get("is_weapon", False)))
             )
-            # Punish reroll-spamming past a solid affordable item!
-            if (not w12_wep_hunt) and best_buy is not None and best_buy_score >= 6.0:
+            # Productive cheap roll when page 1 is weak and we need upgrades/defense!
+            if (
+                (not w12_wep_hunt)
+                and best_buy_score < 5.5
+                and reroll_cost <= int(0.20 * gold)
+                and (deficit >= 0.35 or (wave >= 8 and weakest_eq_tier == 1))
+            ):
+                shaping += 0.20
+            # Only punish reroll-spamming past a genuinely strong affordable item (>= 7.0)!
+            if (not w12_wep_hunt) and best_buy is not None and best_buy_score >= 7.0:
                 shaping += self._mistake_penalty("wasteful_reroll", 0.65)
             # Punish wiping an unlocked high-value weapon/item with REROLL instead of locking it first!
             if high_val_unlocked:
@@ -574,7 +595,7 @@ class ShopAgent:
             t_cur = int(combine_target.get("tier", 1))
             t_new = t_cur + 1
             if weapons_filled >= 6:
-                shaping = +1.20 if t_new >= 4 else (+0.95 if t_new == 3 else +0.60)
+                shaping = +1.45 if t_new >= 4 else (+1.15 if t_new == 3 else +0.75)
                 self._clear_mistake("premature_combine")
             elif t_new >= 3 and gold >= 35:
                 shaping = +0.45

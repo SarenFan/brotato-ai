@@ -22,7 +22,7 @@ flowchart LR
 - **4-Brain Hierarchical RL Stack (Shared Discounted Future-Wave Credit $G_w$, $\gamma=0.92$):**
   1. **Combat PPO (`src/train_live_ppo.py`):** 177-float spatial observation + 16-sector velocity- & elite-weighted threat/wall/pickup radar trained online directly in real Brotato with end-of-wave GPU updates, adaptive late-wave speed (`4.0x` W1–10 → `2.0x` W11–20), progressive wave-clear credit, and anti-coin-greed gating.
   2. **7-Action Shop Replay DQN (`src/shop_agent.py`):** Learns `BUY`, `REROLL`, `LOCK`, `SAVE_GO`, `COMBINE`, `RECYCLE`, and `BAN` over a 4,000-step persistent Experience Replay buffer with high-rarity weapon locking, guarded 6/6 `COMBINE`/`RECYCLE`, and escalating repeat-mistake penalties.
-  3. **Self-Learned Enemy Codex (`src/enemy_codex.py`):** Builds per-wave and per-species enemy stat profiles (`21` real species across Waves 1–17: `avg_hp`, `damage`, actual `max_hit_taken`, `speed`, `peak_enemies`, `peak_projectiles`, `elite_rate`, `death_rate`) purely from live combat.
+  3. **Self-Learned Enemy Codex (`src/enemy_codex.py`):** Builds per-wave and per-species enemy stat profiles (`24` real species across **all 20 waves** including the `32,175 HP` Wave 20 boss: `avg_hp`, `damage`, actual `max_hit_taken`, `speed`, `peak_enemies`, `peak_projectiles`, `elite_rate`, `death_rate`) purely from live combat.
   4. **Combo-Aware Dueling `CardValueNet` v3 (`src/card_value_net.py`) + Anti-Monopoly `BuildBandit` (`src/build_bandit.py`):** Zero-centered Dueling Residual MLP with an 8-dim learned Character Embedding, 18 live stats, 18-dim weapon-set mix, 6 owned-item synergy counts, 6 `EnemyCodex` forecast floats, and 20 signed card deltas trained with Wave-Baseline Centering (`5.0 + (G_w - b(w))`) to eliminate Simpson's Paradox.
 
 ## Verified Metrics (GTX 1660 Super)
@@ -31,7 +31,7 @@ flowchart LR
 | Stage 01 Godot UDP Bridge | Stream rate / p95 parse latency | `29.6 Hz` / `0.289 ms` |
 | Stage 03 PyTorch Actor-Critic | Inference p95 latency (CUDA) | `0.251 ms` |
 | Stage 03 Sim Benchmark (30 waves) | Mean survival: Random vs. Heuristic vs. IL+PPO | `6.3s` → `13.4s` → `14.6s` |
-| Stage 03 Live Training (997 runs, 1,822 PPO updates) | Mean wave (Runs 1–30 → Last 50) / `<= W6` Deaths / Best | `2.73` → **`9.02`** / **`6%`** / **Wave 17** |
+| Stage 03 Live Training (1,309 runs, 2,511 PPO updates) | Mean wave (Runs 1–30 → Last 25) / `>= W10` / Best | `2.73` → **`9.68`** / **`56%`** / **Wave 20 Cleared (5x W20, 1 Win)** |
 | **Stage 04 Live Greedy Eval (`1.0x`, `explore=False`, n=5)** | **Mean Wave / `>= W10` Rate / Best Wave / p95 Latency** | **`11.60`** / **`80%`** / **Wave 17** / **`4.966 ms`** |
 
 ![Live RL Learning Curve](stages/04_eval/output/learning_curve.svg)
@@ -59,6 +59,9 @@ python src/eval_benchmark.py --live --episodes 5 --mode ppo --speed 1.0
 python src/check_stats.py
 python src/eval_benchmark.py
 python src/plot_learning_curve.py
+
+# 5. Optional: test automatic Medal.tv Numpad 4 clipping on Wave 20 clears
+python src/medal_clip.py --test --delay 2.0
 ```
 
 ## ICM Workspace Integrity

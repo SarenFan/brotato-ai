@@ -55,7 +55,17 @@ def main() -> None:
         ppo_upd = int(d.get("updates", 0))
 
     all_ws = [int(r["max_wave"]) for r in runs]
-    print(f"=== BROTATO AI STATUS | runs={len(runs)} | ppo_updates={ppo_upd} | best=W{max(all_ws)} | W20_clears={sum(w >= 20 for w in all_ws)} ===")
+    bandit = BuildBandit()
+    codex = EnemyCodex()
+    w20_cx = codex.waves.get("20", {})
+    w20_wins = max(
+        int(getattr(bandit, "w20_wins", 0)),
+        max(0, int(w20_cx.get("runs", 0)) - int(w20_cx.get("deaths", 0))),
+    )
+    print(
+        f"=== BROTATO AI STATUS | runs={len(runs)} | ppo_updates={ppo_upd} "
+        f"| best=W{max(all_ws)} | W20_reached={sum(w >= 20 for w in all_ws)} | W20_wins={w20_wins} ==="
+    )
     if len(runs) >= 30:
         print(_era_line("First 30", runs[:30]))
     if len(runs) >= 100:
@@ -83,7 +93,6 @@ def main() -> None:
             cws = [int(r["max_wave"]) for r in rec if r["character"] == ch]
             print(f"    {ch.replace('character_', ''):16s}: n={cnt:2d}  mean={np.mean(cws):5.2f}  >=W10={sum(w >= 10 for w in cws):2d}  max=W{max(cws):2d}")
 
-    bandit = BuildBandit()
     chars = bandit.stats.get("character", {})
     if chars:
         tot = sum(float(v.get("eff_pulls", v.get("pulls", 0))) for v in chars.values()) + 1.0
@@ -109,7 +118,6 @@ def main() -> None:
 
     shop = ShopAgent(device=torch.device("cpu"))
     cn = CardLearner(device=torch.device("cpu"))
-    codex = EnemyCodex()
     print(f"\n=== LEARNERS | ShopQNet(upd={shop.updates}, rep={len(shop.rep_a)}) | CardNet(upd={cn.updates}, a={cn.blend_alpha:.2f}, rep={len(cn.rep_y)}) ===")
     if len(shop.rep_a) > 0:
         cnts = collections.Counter(int(a) for a in shop.rep_a[-500:])

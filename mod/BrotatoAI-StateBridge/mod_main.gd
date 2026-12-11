@@ -303,7 +303,8 @@ func _read_run_stats() -> Dictionary:
 	var eff = pd.get("effects")
 	var keys = get_node_or_null("/root/Keys")
 	if eff is Dictionary:
-		stats["max_hp"] = _read_effect_stat(eff, keys, "stat_max_hp") + 10
+		# RunData.effects["stat_max_hp"] already stores exact displayed Max HP (no +10 offset!)
+		stats["max_hp"] = max(1, _read_effect_stat(eff, keys, "stat_max_hp"))
 		stats["armor"] = _read_effect_stat(eff, keys, "stat_armor")
 		stats["dodge"] = _read_effect_stat(eff, keys, "stat_dodge")
 		stats["life_steal"] = _read_effect_stat(eff, keys, "stat_lifesteal")

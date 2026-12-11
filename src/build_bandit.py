@@ -40,7 +40,7 @@ RANGED_WEAPONS = (
 )
 ELEMENTAL_WEAPONS = ("wand", "torch", "lightning", "taser", "icicle", "plank", "flamethrower")
 ENGINEERING_WEAPONS = ("wrench", "screwdriver")
-ENGINEERING_CHARS = ("character_engineer", "character_builder")
+ENGINEERING_CHARS = ("character_engineer",)
 KNOWN_WEAPON_SETS = (
     "primitive", "precise", "gun", "medical", "blunt", "ethereal", "unarmed",
     "blade", "heavy", "medieval", "support", "tool", "elemental", "explosive", "naval", "legendary",
@@ -160,11 +160,11 @@ def tactics_prior(
         c_arch = card_archetype(opt)
         tier_wep_bonus = {1: 0.0, 2: 1.0, 3: 2.2, 4: 3.6}.get(tier, 0.0)
         if c_base in equipped_bases:
-            score += (4.0 if weapon_count < 6 else 3.0) + tier_wep_bonus
-        elif c_arch == arch:
-            score += (2.4 if weapon_count < 6 else 1.0) + tier_wep_bonus * 0.85
+            score += (4.5 if weapon_count < 6 else 3.4) + tier_wep_bonus
+        elif c_arch == arch or weapon_count == 0:
+            score += (2.5 if weapon_count < 6 else 1.1) + tier_wep_bonus * 0.85
         else:
-            score -= 2.5
+            score -= 3.5
 
         # Weapon Set Synergy: blend prior with LEARNED empirical wave performance of each set breakpoint!
         eq_sets_list = [_norm_set(str(s)) for s in rs.get("weapon_sets", [])]
@@ -190,12 +190,21 @@ def tactics_prior(
                         best_set_bonus = b
             score += best_set_bonus
 
-    # 2. Early economy (Waves 1-5)
+    # 2. Economy timing: Harvesting rocks early (W1-5), falls off hard late (W13-20)!
     if wave <= 5:
         if re.search(r"\+\d+\s*%?\s*harvesting", txt):
             score += 2.2
         if re.search(r"\+\d+\s*%?\s*xp gain", txt):
             score += 1.4
+    elif wave >= 13 and (not is_weapon) and re.search(r"\+\d+\s*%?\s*harvesting", txt):
+        has_combat_stat = bool(
+            re.search(
+                r"\+\d+\s*%?\s*(max hp|armor|dodge|attack speed|melee damage|ranged damage|elemental damage|engineering|crit chance)|\+\d+\s*%\s*damage\b",
+                txt,
+            )
+        )
+        if not has_combat_stat:
+            score -= 2.6 if wave >= 16 else 1.8
 
     # 3. Continuous Wave 1 -> Wave 20 Defense (HP, Armor, Dodge, Sustain) & Multiplicative DPS Balance
     ch = str(rs.get("character", "")).lower()
@@ -256,7 +265,9 @@ def tactics_prior(
         score += 2.8
     if re.search(r"pierc|bounce|ricochet|explod|explosion|burn|ignit|turret|landmine", txt):
         score += 1.8
-    if re.search(r"tree|pickup range|piggy bank|coupon|gentle alien|crate", txt):
+    if re.search(r"tree|pickup range|crate", txt):
+        score += 1.5
+    elif wave <= 14 and re.search(r"piggy bank|coupon|gentle alien", txt):
         score += 1.5
 
     # 4. Primary damage stat synergy (scales continuously with Wave 1-20 DPS gap!)
@@ -269,6 +280,12 @@ def tactics_prior(
         score += prim_boost
     elif arch == "engineering" and re.search(r"\+\d+\s*%?\s*engineering", txt):
         score += prim_boost + 0.6
+    # Builder keeps coherent equipped weapon scaling AND still values Engineering for its signature turret!
+    if ch == "character_builder" and arch != "engineering":
+        if re.search(r"\+\d+\s*%?\s*engineering", txt):
+            score += 2.4
+        if re.search(r"-\d+\s*%?\s*engineering", txt):
+            score -= 2.2
 
     # 5. Trap penalties (now includes -Dodge so it never tanks Dodge to -26%!)
     for pat, pen in (
@@ -309,6 +326,7 @@ class BuildBandit:
         self._upgrade_rerolls_used = 0
         self._last_upgrade_reroll_prev_best: float | None = None
         self.last_character_id: str = ""
+        self.w20_wins: int = 0
         # Per-wave running mean return G_w for wave-centered arch_item/shop_item credit (no early-vs-late bias!)
         self.wave_baseline: dict[str, dict[str, float]] = {}
         self._load()
@@ -324,6 +342,7 @@ class BuildBandit:
             meta = data.get("_meta")
             if isinstance(meta, dict):
                 self.last_character_id = str(meta.get("last_character", ""))
+                self.w20_wins = int(meta.get("w20_wins", 0))
             wb = data.get("_wave_baseline")
             if isinstance(wb, dict):
                 self.wave_baseline = wb
@@ -351,7 +370,7 @@ class BuildBandit:
     def save(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload: dict[str, Any] = dict(self.stats)
-        payload["_meta"] = {"last_character": self.last_character_id}
+        payload["_meta"] = {"last_character": self.last_character_id, "w20_wins": int(self.w20_wins)}
         payload["_wave_baseline"] = self.wave_baseline
         self.path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
 
@@ -816,6 +835,8 @@ class BuildBandit:
         finished_char = self.active_character()
         if finished_char:
             self.last_character_id = finished_char
+        if won_run:
+            self.w20_wins += 1
         self.current_run_choices = {cat: [] for cat in CATEGORIES}
         self._upgrade_rerolls_used = 0
         self._last_upgrade_reroll_prev_best = None
